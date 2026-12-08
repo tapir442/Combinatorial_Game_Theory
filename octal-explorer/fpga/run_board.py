@@ -478,10 +478,10 @@ def long_run(args):
             n += k
             done, el = n - n0, time.time() - t0
             eta = f", {(total - done) * el / done / 60:.1f} min left" if total else ""
-            # whole run (from --n0, across restarts) first, then this session
+            # values of the whole run (from --n0, across restarts)
             print(f"n = {n:,}: block crc {crc:08x}, G({n - 1}) = {last}, max {bmax} (run {gmax}), "
                   f"err = {err}, {k / (cycles / (mhz * 1e6)) / 1e6:.2f} M values/s, "
-                  f"{n - args.n0:,} values; this session {done:,} in {el:.0f} s{eta}",
+                  f"{n - args.n0:,} values{eta}",
                   flush=True)
             if err:
                 print("err: all 256 common values marked in this block -- the speculation failed here "
