@@ -19,11 +19,15 @@
 
 --no-check: long runs without octal (only the preload comes from octal).  After the
 preload, 'C' commands of --block values each run until --total values are done
-(0 = until Ctrl-C), printing n, the CRC, last value and maximum of each block and the rate,
-and a line for each new overall maximum with the heap where it first occurs.
+(0 = until Ctrl-C), printing n, the CRC, last value and maximum of each block, the
+minimum and maximum of its last DEPTH values (the dump: a sample of the block) and the
+rate, and a line for each new overall maximum with the heap where it first occurs.
 The board's state (next n, its history from 'D', the maximum so far and where it
-first occurs) is saved to --state (default build/board-state.bin, 41 KB) after
-every block and when the run ends.  Ctrl-C stops after the block in flight (at most
+first occurs, and a table of all blocks: end n, minimum and maximum of the dump) is
+saved to --state (default build/board-state.bin, 41 KB + 12 bytes per block) after
+every block and when the run ends.  An older state file (OFC2, no table) still loads:
+the blocks before its n are entered as --n0 + i * --block with min = max = 0, and the
+run continues from its n.  Ctrl-C stops after the block in flight (at most
 one block, 40 s for 1e9); a second Ctrl-C aborts without saving.  The next run
 continues from the state file, so a long run can be stopped and restarted any time
 and can go on past where octal can produce the preload; --fresh starts again from
@@ -59,10 +63,16 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-# state / checkpoint file: magic, next heap n, depth, maximum so far and the heap where
-# it first occurs, then G(n-depth .. n-1) as u16 LE
-CK_MAGIC = b"OFC2"
-CK_HEAD = "<4sQIHQ"
+# state / checkpoint file (OFC3): magic, next heap n, depth, maximum so far and the heap
+# where it first occurs, number of blocks; then G(n-depth .. n-1) as u16 LE; then per
+# block: end n (u64, the next heap after it), minimum and maximum of G(n-depth .. n-1),
+# the block's last values (u16 each).  OFC2 is the same without the block count and
+# the table (read only).
+CK_MAGIC = b"OFC3"
+CK_HEAD = "<4sQIHQQ"
+CK_MAGIC2 = b"OFC2"
+CK_HEAD2 = "<4sQIHQ"
+CK_BATCH = "<QHH"
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "board-state.bin")
 
 # 'C' reply: tag crc cycles last err max at
@@ -176,21 +186,42 @@ def dump(fd, depth):
     return list(struct.unpack(f"<{depth}H", r[:-1]))
 
 
-def save_checkpoint(path, n, hist, gmax=0, gmax_n=0):
+def save_checkpoint(path, n, hist, gmax=0, gmax_n=0, batches=()):
+    """batches: (end n, min, max of the history at the end) per block."""
     tmp = path + ".tmp"
     with open(tmp, "wb") as f:
-        f.write(struct.pack(CK_HEAD, CK_MAGIC, n, len(hist), gmax, gmax_n)
-                + struct.pack(f"<{len(hist)}H", *hist))
+        f.write(struct.pack(CK_HEAD, CK_MAGIC, n, len(hist), gmax, gmax_n, len(batches))
+                + struct.pack(f"<{len(hist)}H", *hist)
+                + b"".join(struct.pack(CK_BATCH, *b) for b in batches))
     os.replace(tmp, path)
 
 
-def read_checkpoint(path):
+def read_checkpoint(path, n0=50000, block=10**9):
+    """(n, hist, gmax, gmax_n, batches).  An OFC2 file has no block table: its blocks
+    are taken as n0 + i * block up to n (the last one shorter if need be), with
+    min = max = 0."""
     with open(path, "rb") as f:
         data = f.read()
-    magic, n, depth, gmax, gmax_n = struct.unpack_from(CK_HEAD, data)
-    if magic != CK_MAGIC:
+    magic = data[:4]
+    if magic == CK_MAGIC:
+        _, n, depth, gmax, gmax_n, nb = struct.unpack_from(CK_HEAD, data)
+        off = struct.calcsize(CK_HEAD)
+    elif magic == CK_MAGIC2:
+        _, n, depth, gmax, gmax_n = struct.unpack_from(CK_HEAD2, data)
+        off, nb = struct.calcsize(CK_HEAD2), None
+    else:
         sys.exit(f"{path}: not a state file")
-    return n, list(struct.unpack_from(f"<{depth}H", data, struct.calcsize(CK_HEAD))), gmax, gmax_n
+    hist = list(struct.unpack_from(f"<{depth}H", data, off))
+    off += 2 * depth
+    if nb is None:
+        batches = [(e, 0, 0) for e in range(n0 + block, n + 1, block)]
+        if n > n0 and (not batches or batches[-1][0] != n):
+            batches.append((n, 0, 0))
+    else:
+        if len(data) != off + nb * struct.calcsize(CK_BATCH):
+            sys.exit(f"{path}: truncated block table")
+        batches = list(struct.iter_unpack(CK_BATCH, data[off:]))
+    return n, hist, gmax, gmax_n, batches
 
 
 def main():
@@ -385,11 +416,15 @@ def long_run(args):
     print(f"board: fold {fold}, {mhz} MHz -> {mhz / fold:.2f} M values/s; no check against octal")
     start = args.resume or (None if args.fresh or not os.path.exists(args.state) else args.state)
     if start:
-        n0, hist, gmax, gmax_n = read_checkpoint(start)
+        with open(start, "rb") as f:
+            old = f.read(4) == CK_MAGIC2
+        n0, hist, gmax, gmax_n, batches = read_checkpoint(start, args.n0, block)
         if len(hist) != depth:
             sys.exit(f"{start}: history {len(hist)}, board {depth}")
         pre = hist[:2] + hist                    # the first two only pass through
-        print(f"continuing from {start}: n = {n0:,}, maximum so far G({gmax_n:,}) = {gmax}")
+        print(f"continuing from {start}: n = {n0:,}, maximum so far G({gmax_n:,}) = {gmax}, "
+              f"{len(batches):,} blocks recorded"
+              + (" (older state file: entered with min = max = 0)" if old else ""))
     else:
         n0 = args.n0
         if n0 < preload:
@@ -398,6 +433,7 @@ def long_run(args):
         pre = G[n0 - preload:]
         gmax = max(G)
         gmax_n = G.index(gmax)
+        batches = []
         print(f"starting at n = {n0:,} with octal's values; maximum so far G({gmax_n:,}) = {gmax}")
     load(fd, pre)
     set_display_max(fd, gmax)
@@ -452,11 +488,13 @@ def long_run(args):
                          f"(state file not updated: it still holds the start of this block)", flush=True)
                 sys.exit(3)
             hist = dump(fd, depth)
-            save_checkpoint(args.state, n, hist, gmax, gmax_n)
+            batches.append((n, min(hist), max(hist)))
+            print(f"  last {depth:,} values: min {min(hist)}, max {max(hist)}", flush=True)
+            save_checkpoint(args.state, n, hist, gmax, gmax_n, batches)
             if n_c is not None:
                 n_c, confirm = period_step(fd, n, hist, n_c, confirm)
             if args.checkpoint:
-                save_checkpoint(os.path.join(args.checkpoint, f"ckpt-{n}.bin"), n, hist, gmax, gmax_n)
+                save_checkpoint(os.path.join(args.checkpoint, f"ckpt-{n}.bin"), n, hist, gmax, gmax_n, batches)
     except KeyboardInterrupt:
         sys.exit(f"\naborted; the state file holds n = {n:,}.  A 'C' command in flight still finishes on "
                  f"the board (LED 0 goes off, at most {block / (mhz / fold * 1e6):.0f} s).")

@@ -238,7 +238,10 @@ common values are marked.
 
 Each `c` reply also carries the block's maximum and where it first occurs, so a
 long run logs every new overall maximum, e.g. `new maximum: G(19,739,543) = 325`
-(confirmed by octal: the first 325 and the maximum up to there).
+(confirmed by octal: the first 325 and the maximum up to there). Since 2026-12-08,
+the long run also logs, after each block, the minimum and maximum of the dumped
+history: the block's last 20,627 values, a sample of the block
+(`  last 20,627 values: min …, max …`).
 
 The new maxima of the long run so far (`fpga/build/board-run.log`; it started at
 n = 50,000 with maximum G(18,855) = 284 and was at n ≈ 7.97 · 10¹² on 2026-11-22):
@@ -265,10 +268,13 @@ of a dump restores the state (the first two only pass through). In check mode,
 `run_board.py` compares the dump with octal. It then runs 10⁶ values twice, once
 straight after the dump and once after reloading it, and both CRCs must match octal.
 
-With `--no-check`, the state (next n, history, maximum so far and its heap) is
-saved to `fpga/build/board-state.bin` (41 KB) after every block. The next run
-continues from it, unless `--fresh` is given, so runs can go past where octal can
-produce the preload. The first Ctrl-C stops after the block in flight and saves;
+With `--no-check`, the state (next n, history, maximum so far and its heap, and a
+table of every block's end n and the minimum and maximum of its dump) is saved to
+`fpga/build/board-state.bin` (41 KB plus 12 bytes per block, format `OFC3`) after
+every block. An older `OFC2` state file still loads. Its earlier blocks
+(`--n0` + i · `--block`) are entered with min = max = 0, and the run goes on from
+its n. The next run continues from the state file, unless `--fresh` is given, so
+runs can go past where octal can produce the preload. The first Ctrl-C stops after the block in flight and saves;
 a second one aborts. `--checkpoint DIR` keeps a copy per block.
 
 **Service.** `fpga/officers-board.service` (systemd user service; `make -C fpga
