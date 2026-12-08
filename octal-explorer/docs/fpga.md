@@ -239,9 +239,9 @@ common values are marked.
 Each `c` reply also carries the block's maximum and where it first occurs, so a
 long run logs every new overall maximum, e.g. `new maximum: G(19,739,543) = 325`
 (confirmed by octal: the first 325 and the maximum up to there). Since 2026-12-08,
-the long run also logs, after each block, the minimum and maximum of the dumped
-history: the block's last 20,627 values, a sample of the block
-(`  last 20,627 values: min …, max …`).
+the long run also logs the minimum and maximum of the dumped history: the block's
+last 20,627 values, a sample of the block. They go at the end of the block's line
+(`…, sample min 2, max 278`).
 
 The new maxima of the long run so far (`fpga/build/board-run.log`; it started at
 n = 50,000 with maximum G(18,855) = 284 and was at n ≈ 7.97 · 10¹² on 2026-11-22):
@@ -258,6 +258,29 @@ n = 50,000 with maximum G(18,855) = 284 and was at n ≈ 7.97 · 10¹² on 2026-
 
 All seven lie below 1.4 · 10¹⁴, so Grossman's computation confirms that there are
 no new rare values up to there, and these speculated values are the true G(n).
+
+**Why large values are rare.** The histogram of the values up to 10⁹ (`octal .6 -n
+1000000000 --rare -p`, 4.5 min on 24 threads, counted from the stream) explains the
+slow growth of the maximum:
+
+![Value frequencies of Officers up to 10⁹, log scale](img/officers-histogram-1e9.png)
+
+| G | count | about 1 value in |
+|---|---:|---:|
+| ≥ 260 | 12,853,607 | 78 |
+| ≥ 280 | 148,699 | 6,700 |
+| ≥ 300 | 1,216 | 820,000 |
+| ≥ 320 | 34 | 29 million |
+
+Each value is either common, with 10⁶ to 4 · 10⁷ hits, or rare, with 1 to 100.
+Nothing falls in between. Up to about 255 the common values are spread out, and the
+largest bars are 255 and 256 (3.5 · 10⁷ each). Above that, the common values thin
+out by roughly a factor of 10 every 10 steps of G: about 10⁶ near 265, 10⁴ near 285,
+10³ near 296, 10² near 305 and tens at 320–325. They come in small groups (290–293,
+296/297, 302/303, 306–309, 312/313, 318/319, 322–325) with gaps between them. Only
+280 different values occur, and the largest is 325. So a block of 10⁹ values holds
+about 1,200 values of 300 or more, and its maximum lands in the 320s or 330s. The
+20,627-value sample at the end of a block usually tops out at 280–292.
 
 **Checkpoints.** The board needs only its history, the last 20,627 values. `D`
 dumps it in 0.2 s. The history shift register is rotated once around through the
