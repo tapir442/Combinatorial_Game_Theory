@@ -478,18 +478,18 @@ def long_run(args):
             n += k
             done, el = n - n0, time.time() - t0
             eta = f", {(total - done) * el / done / 60:.1f} min left" if total else ""
-            # values of the whole run (from --n0, across restarts)
+            hist = None if err else dump(fd, depth)
+            # values of the whole run (from --n0, across restarts); sample = the block's last depth values
             print(f"n = {n:,}: block crc {crc:08x}, G({n - 1}) = {last}, max {bmax} (run {gmax}), "
                   f"err = {err}, {k / (cycles / (mhz * 1e6)) / 1e6:.2f} M values/s, "
-                  f"{n - args.n0:,} values{eta}",
+                  f"{n - args.n0:,} values{eta}"
+                  + (f", sample min {min(hist)}, max {max(hist)}" if hist else ""),
                   flush=True)
             if err:
                 print("err: all 256 common values marked in this block -- the speculation failed here "
                          f"(state file not updated: it still holds the start of this block)", flush=True)
                 sys.exit(3)
-            hist = dump(fd, depth)
             batches.append((n, min(hist), max(hist)))
-            print(f"  last {depth:,} values: min {min(hist)}, max {max(hist)}", flush=True)
             save_checkpoint(args.state, n, hist, gmax, gmax_n, batches)
             if n_c is not None:
                 n_c, confirm = period_step(fd, n, hist, n_c, confirm)
