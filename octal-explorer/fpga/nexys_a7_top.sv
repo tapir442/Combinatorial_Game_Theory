@@ -28,8 +28,9 @@
 // comparing whole windows ('D') p values apart.
 // S, C and D continue from where the previous command stopped.
 // LEDs: 0 busy, 1 err, 2 MMCM locked, 3 period-search hit, 15..8 progress (top bits of the count).
-// 7-segment display: the highest nim-value so far (preloaded or computed), in decimal;
-// cleared by each 'L', raised by 'M'.
+// 7-segment display, in decimal: right group the highest nim-value so far (preloaded or
+// computed; cleared by each 'L', raised by 'M'); left group the highest value of the
+// current batch (an 'S' or 'C' block; back to 0 once its reply has been sent).
 `include "folded_info.svh"   // FOLD_P, FOLD_S, FOLD_DEPTH (gen_folded.py)
 `default_nettype none
 module nexys_a7_top #(
@@ -119,6 +120,8 @@ module nexys_a7_top #(
     reg        bv_q, bv_q2, bgt;        // bgt: bval_q > bmax, registered (values are 8 clocks apart)
     reg [8:0]  bval_q, bval_q2, bmax;
     reg [31:0] bcnt, bmax_at;
+    reg [8:0]  lmax = 9'd0;            // the batch maximum on the display (left group)
+    reg        lclr = 1'b0;            // clear it once the batch's reply has left the UART
     reg [7:0]  rep [0:39];
     reg [5:0]  rep_n, rep_i;
     reg        gset = 1'b0;             // 'M': raise gmax to gset_v
@@ -256,7 +259,7 @@ module nexys_a7_top #(
         RUN: begin
             if (bv_q2) begin                     // the last value lands 1 clock before all_out2
                 bcnt <= bcnt + 1;
-                if (bgt) begin bmax <= bval_q2; bmax_at <= bcnt; end
+                if (bgt) begin bmax <= bval_q2; bmax_at <= bcnt; lmax <= bval_q2; end
             end
             if (l_nz) {cyc_c, cyc_lo} <= {1'b0, cyc_lo} + 33'd1;
             if (shifting) begin
@@ -293,12 +296,18 @@ module nexys_a7_top #(
             q_wr <= 1'b1; q_d <= {7'd0, ld_data[8]};
             left <= left - 1; l_nz <= left != 1; st <= D_ROT;
         end
-        REPLY: if (rep_i == rep_n) st <= IDLE;
+        REPLY: if (rep_i == rep_n) begin
+                   st <= IDLE;
+                   if (cmd == "S" || cmd == "C") lclr <= 1'b1;   // the batch's reply is queued
+               end
                else if (rep_room_q) begin q_wr <= 1'b1; q_d <= rep[rep_i]; rep_i <= rep_i + 1; end
         default: st <= IDLE;
         endcase
         // the high byte of a streamed value goes one clock after the low byte
         if (st == RUN && cmd == "S" && hi_pending) begin q_wr <= 1'b1; q_d <= {7'd0, hi_bit}; end
+        // the reply has been sent (FIFO empty, last stop bit done): the display's batch
+        // maximum goes back to 0
+        if (lclr && f_empty && !tx_busy && !q_wr) begin lmax <= 9'd0; lclr <= 1'b0; end
     end
 
     // ---- highest nim-value so far (loaded and computed), on the 7-segment display ----
@@ -320,7 +329,7 @@ module nexys_a7_top #(
     window_fp #(.DEPTH(`FOLD_DEPTH)) u_fp (.clk(clk), .ev(g_new_q), .comp(g_comp_q), .v(g_val_q),
                                            .fp(fp), .upd(), .upd_comp(fp_upd_comp));
 
-    seg7_dec3 u_seg (.clk(clk), .value(gmax), .seg(SEG), .dp(DP), .an(AN));
+    seg7_dec3x2 u_seg (.clk(clk), .value_r(gmax), .value_l(lmax), .seg(SEG), .dp(DP), .an(AN));
 
     assign LED[0] = st != IDLE;
     assign LED[1] = err;
@@ -330,43 +339,51 @@ module nexys_a7_top #(
     assign LED[15:8] = done[31:24];
 endmodule
 
-// A value 0..511 in decimal on the right three digits (leading zeros blank),
-// multiplexed at about 140 Hz per digit cycle.
-module seg7_dec3 (
+// Two values 0..511 in decimal, each on the right three digits of its group of four
+// (value_r on digits 2..0, value_l on 6..4; leading zeros blank), multiplexed at about
+// 140 Hz per digit cycle.
+module seg7_dec3x2 (
     input  wire       clk,
-    input  wire [8:0] value,
+    input  wire [8:0] value_r,
+    input  wire [8:0] value_l,
     output reg  [6:0] seg,
     output wire       dp,
     output reg  [7:0] an
 );
     // sequential double dabble (no division logic in the 200 MHz domain): 9 shifts,
     // then the result is latched and the next conversion starts
-    reg [11:0] bcd = 0, acc = 0;
-    reg [8:0]  sh = 0;
+    reg [11:0] bcd [0:1], acc [0:1];    // [0] right, [1] left
+    reg [8:0]  sh [0:1];
     reg [3:0]  it = 0;
+    initial for (int g = 0; g < 2; g++) begin bcd[g] = 0; acc[g] = 0; sh[g] = 0; end
     always @(posedge clk) begin
         if (it == 0) begin
-            bcd <= acc; sh <= value; acc <= 0; it <= 9;
+            bcd[0] <= acc[0]; bcd[1] <= acc[1];
+            sh[0] <= value_r; sh[1] <= value_l;
+            acc[0] <= 0; acc[1] <= 0; it <= 9;
         end else begin
-            logic [11:0] a;
-            a = acc;
-            for (int k = 0; k < 3; k++) if (a[4*k +: 4] >= 5) a[4*k +: 4] = a[4*k +: 4] + 4'd3;
-            acc <= {a[10:0], sh[8]};
-            sh  <= {sh[7:0], 1'b0};
-            it  <= it - 1;
+            for (int g = 0; g < 2; g++) begin
+                logic [11:0] a;
+                a = acc[g];
+                for (int k = 0; k < 3; k++) if (a[4*k +: 4] >= 5) a[4*k +: 4] = a[4*k +: 4] + 4'd3;
+                acc[g] <= {a[10:0], sh[g][8]};
+                sh[g]  <= {sh[g][7:0], 1'b0};
+            end
+            it <= it - 1;
         end
     end
     reg [19:0] cnt = 0;
     always @(posedge clk) cnt <= cnt + 1;
     wire [2:0] d = cnt[19:17];
+    wire [11:0] b = bcd[d[2]];          // digits 3..0 the right value, 7..4 the left
     reg  [3:0] nib;
     reg        on;
     always @(*) begin
-        case (d)
-            3'd0:    begin nib = bcd[3:0];  on = 1'b1; end
-            3'd1:    begin nib = bcd[7:4];  on = bcd[11:4] != 0; end
-            3'd2:    begin nib = bcd[11:8]; on = bcd[11:8] != 0; end
-            default: begin nib = 4'd0;      on = 1'b0; end
+        case (d[1:0])
+            2'd0:    begin nib = b[3:0];  on = 1'b1; end
+            2'd1:    begin nib = b[7:4];  on = b[11:4] != 0; end
+            2'd2:    begin nib = b[11:8]; on = b[11:8] != 0; end
+            default: begin nib = 4'd0;    on = 1'b0; end
         endcase
     end
     always @(posedge clk) begin
