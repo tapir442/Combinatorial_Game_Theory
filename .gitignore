@@ -11,3 +11,6 @@ flycheck_*.el
 
 # third-party papers: kept locally, not redistributed
 literature/*.pdf
+
+# research proposals: kept locally, not in git
+proposals/
