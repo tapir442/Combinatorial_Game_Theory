@@ -21,13 +21,22 @@
 //                            flags:u8 hit_at:u64  (flags bit 0 hit, bit 1 checkpoint set;
 //                            since = values computed since 'K'; hit_at = since at the
 //                            first computed value after which fp == chk: the period)
+//   'Z' j0:u32 12 x (w:u48 p:u48)   demodulation (demod.sv): channel k gets frequency word
+//                            w (f = w / 2^48) and phase p = (n w + 2^35) mod 2^48 for the
+//                            heap n of the next computed value; j0 = n mod 2^18, its
+//                            position in the sub-block (j0 = 0xFFFFFFFF: off)   -> 'y'
+//                            While on, every completed sub-block of 2^18 computed values
+//                            gives a record, sent during the next 'C' run before its 'c':
+//                            'z' seq:u32 flags:u8 12 x (s1re:i48 s1im:i48 s2re:i64 s2im:i64)
+//                            (flags bit 0: a record was lost; see demod.sv for the sums)
 // Period search: window_fp.sv keeps a 64-bit fingerprint of the core's history window
 // (the last DEPTH values, which determine everything that follows).  After each
 // computed value it is compared with the checkpoint; the first match is latched
 // (sticky until the next 'K').  The core is never stopped; the host confirms a hit by
 // comparing whole windows ('D') p values apart.
 // S, C and D continue from where the previous command stopped.
-// LEDs: 0 busy, 1 err, 2 MMCM locked, 3 period-search hit, 15..8 progress (top bits of the count).
+// LEDs: 0 busy, 1 err, 2 MMCM locked, 3 period-search hit, 4 demodulation on, 5 a record
+// was lost, 15..8 progress (top bits of the count).
 // 7-segment display, in decimal: right group the highest nim-value so far (preloaded or
 // computed; cleared by each 'L', raised by 'M'); left group the highest value of the
 // current batch (an 'S' or 'C' block; back to 0 once its reply has been sent).
@@ -99,7 +108,8 @@ module nexys_a7_top #(
     endfunction
 
     // ---- command FSM ----
-    typedef enum logic [3:0] {IDLE, PRE, DECODE, ARG, LOAD_LO, LOAD_HI, LOAD_PUT, RUN, REPLY, D_ROT, D_LO, D_HI} st_t;
+    typedef enum logic [3:0] {IDLE, PRE, DECODE, ARG, LOAD_LO, LOAD_HI, LOAD_PUT, RUN, REPLY, D_ROT, D_LO, D_HI,
+                              Z_DATA} st_t;
     st_t st;
     reg [7:0]  cmd;
     reg [31:0] n, left, done;
@@ -138,6 +148,22 @@ module nexys_a7_top #(
     reg  [63:0] hit_at = 64'd0;         // since at the first hit = the period
     reg         fp_eq = 1'b0, fp_cmp = 1'b0, fp_cmp2 = 1'b0;   // compare stages (registered)
     reg         k_go = 1'b0;            // 'K' decoded: latch the checkpoint in the next clock
+    // demodulation (demod.sv below) and its record sender
+    reg         dm_we = 1'b0, dm_start = 1'b0, dm_on_set = 1'b0;
+    reg  [3:0]  dm_ch = 4'd0;
+    reg  [3:0]  zb = 4'd0;              // 'Z': byte of the current channel (0 .. 11)
+    reg  [95:0] zsh = 96'd0;            // 'Z': {p, w} of the current channel, shifted in
+    reg  [17:0] dm_j = 18'd0;
+    wire        rec_ready, rec_ovf, dm_on;
+    wire [31:0] rec_seq;
+    wire [223:0] rec_data;
+    reg         em_busy = 1'b0;         // a record is being sent
+    reg         em_hdr = 1'b0;          // ... its header
+    reg         em_load = 1'b0;         // load the next channel's sums
+    reg  [3:0]  em_ch = 4'd0;
+    reg  [4:0]  em_b = 5'd0;            // bytes left of the header or the channel
+    reg  [223:0] em_sh = 224'd0;
+    reg         rec_ack = 1'b0;
 
     reg hi_pending = 0, hi_bit;          // high byte of a streamed value, one clock later
     always @(posedge clk) begin
@@ -145,6 +171,7 @@ module nexys_a7_top #(
         hi_bit <= out_data[8];
     end
 
+    wire run_end = !l_nz && all_out2;    // RUN: all values are out
     // the core runs in RUN while values are left and there is room for its output;
     // in LOAD_PUT until the slow-loaded value has been shifted in
     wire [31:0] arg = {rx_d, n[31:8]};
@@ -170,7 +197,10 @@ module nexys_a7_top #(
         all_out <= (done == n);              // one clock late; done only grows during a run
         all_out2 <= all_out;                 // the block maximum needs one clock more
         c_I <= cmd == "I"; c_K <= cmd == "K"; c_H <= cmd == "H"; c_D <= cmd == "D";
-        c_arg <= cmd == "L" || cmd == "S" || cmd == "C" || cmd == "M";
+        c_arg <= cmd == "L" || cmd == "S" || cmd == "C" || cmd == "M" || cmd == "Z";
+        dm_we <= 1'b0;
+        dm_start <= 1'b0;
+        rec_ack <= 1'b0;
         cyc_hi <= cyc_hi + cyc_c;            // (ARG below overrides these on a new command)
         cyc_c <= 1'b0;
         bv_q <= (st == RUN) && out_valid;
@@ -239,6 +269,9 @@ module nexys_a7_top #(
                 if (cmd == "M") begin
                     gset <= 1'b1; gset_v <= arg[8:0];
                     rep[0] <= "m"; rep_n <= 1; rep_i <= 0; st <= REPLY;
+                end else if (cmd == "Z") begin
+                    dm_j <= arg[17:0]; dm_on_set <= arg != 32'hFFFFFFFF;
+                    dm_ch <= 4'd0; zb <= 4'd0; st <= Z_DATA;
                 end else st <= (cmd == "L") ? LOAD_LO : RUN;
             end
         end
@@ -272,7 +305,7 @@ module nexys_a7_top #(
                 done <= done + 1;
                 if (cmd == "S") begin q_wr <= 1'b1; q_d <= out_data[7:0]; end
             end
-            if (!l_nz && all_out2) begin
+            if (run_end && !em_busy) begin
                 if (cmd == "S") begin rep[0] <= "s"; rep[1] <= {7'd0, err}; rep_n <= 2; end
                 else begin
                     rep[0] <= "c";
@@ -296,6 +329,16 @@ module nexys_a7_top #(
             q_wr <= 1'b1; q_d <= {7'd0, ld_data[8]};
             left <= left - 1; l_nz <= left != 1; st <= D_ROT;
         end
+        // 'Z': 12 bytes per channel, {p, w} little-endian; then restart the demodulation
+        Z_DATA: if (dm_we && dm_ch == 4'd11) begin
+                    dm_start <= 1'b1;
+                    rep[0] <= "y"; rep_n <= 1; rep_i <= 0; st <= REPLY;
+                end else if (dm_we) dm_ch <= dm_ch + 1'b1;
+                else if (rx_v) begin
+                    zsh <= {rx_d, zsh[95:8]};
+                    zb  <= (zb == 4'd11) ? 4'd0 : zb + 1'b1;
+                    if (zb == 4'd11) dm_we <= 1'b1;
+                end
         REPLY: if (rep_i == rep_n) begin
                    st <= IDLE;
                    if (cmd == "S" || cmd == "C") lclr <= 1'b1;   // the batch's reply is queued
@@ -303,6 +346,25 @@ module nexys_a7_top #(
                else if (rep_room_q) begin q_wr <= 1'b1; q_d <= rep[rep_i]; rep_i <= rep_i + 1; end
         default: st <= IDLE;
         endcase
+        // record sender: only during a 'C' run (nothing else writes to the UART then),
+        // never started when the run is about to end; the run waits until it is done
+        if (!em_busy) begin
+            // !rec_ack: the record just sent is cleared in demod.sv one clock after the ack
+            if (st == RUN && cmd == "C" && rec_ready && !rec_ack && !run_end) begin
+                em_busy <= 1'b1; em_hdr <= 1'b1; em_b <= 5'd6;
+                em_sh[47:0] <= {7'd0, rec_ovf, rec_seq, 8'h7A};      // 'z' seq flags
+            end
+        end else if (em_load) begin
+            em_sh <= rec_data; em_b <= 5'd28; em_load <= 1'b0;
+        end else if (rep_room_q && !q_wr) begin
+            q_wr <= 1'b1; q_d <= em_sh[7:0]; em_sh <= em_sh >> 8;
+            em_b <= em_b - 1'b1;
+            if (em_b == 5'd1) begin
+                if (em_hdr) begin em_hdr <= 1'b0; em_ch <= 4'd0; em_load <= 1'b1; end
+                else if (em_ch == 4'd11) begin em_busy <= 1'b0; rec_ack <= 1'b1; end
+                else begin em_ch <= em_ch + 1'b1; em_load <= 1'b1; end
+            end
+        end
         // the high byte of a streamed value goes one clock after the low byte
         if (st == RUN && cmd == "S" && hi_pending) begin q_wr <= 1'b1; q_d <= {7'd0, hi_bit}; end
         // the reply has been sent (FIFO empty, last stop bit done): the display's batch
@@ -331,11 +393,20 @@ module nexys_a7_top #(
 
     seg7_dec3x2 u_seg (.clk(clk), .value_r(gmax), .value_l(lmax), .seg(SEG), .dp(DP), .an(AN));
 
+    // ---- demodulation of the computed values (registered copies, off the core) ----
+    demod #(.NCH(12), .HLOG(18), .TABLE("demod_table.hex")) u_dm (
+        .clk(clk), .rst(rst), .cfg_we(dm_we), .cfg_ch(dm_ch), .cfg_w(zsh[47:0]), .cfg_p(zsh[95:48]),
+        .cfg_start(dm_start), .cfg_on(dm_on_set), .cfg_j(dm_j), .v_valid(bv_q), .v(bval_q),
+        .rec_ready(rec_ready), .rec_seq(rec_seq), .rec_ovf(rec_ovf), .rd_ch(em_ch), .rd_data(rec_data),
+        .rec_ack(rec_ack), .on(dm_on));
+
     assign LED[0] = st != IDLE;
     assign LED[1] = err;
     assign LED[2] = locked;
     assign LED[3] = hit;
-    assign LED[7:4] = 4'd0;
+    assign LED[4] = dm_on;
+    assign LED[5] = rec_ovf;
+    assign LED[7:6] = 2'd0;
     assign LED[15:8] = done[31:24];
 endmodule
 

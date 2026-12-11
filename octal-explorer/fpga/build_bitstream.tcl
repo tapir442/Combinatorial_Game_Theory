@@ -1,5 +1,5 @@
 # Synthesis, implementation and bitstream in the project (run create_project.tcl first).
-#   cd fpga && vivado -mode batch -source build_bitstream.tcl [-tclargs keep]   (or: make bit)
+#   cd fpga && vivado -mode batch -source build_bitstream.tcl [-tclargs [keep] [strategy NAME]]   (or: make bit)
 #
 # Always rebuilds from synthesis.  Fails (exit 1) instead of reusing old results when
 #   - a run left behind by a killed Vivado cannot be reset (stale run directories are
@@ -40,6 +40,11 @@ open_project "$here/vivado/officers.xpr"
 foreach r {impl_1 synth_1} {
     if {[catch {reset_run $r} err]} { fail "reset_run $r: $err" }
 }
+
+# "strategy NAME": implementation strategy of impl_1 (kept in the project)
+set si [lsearch $argv strategy]
+if {$si >= 0} { set_property strategy [lindex $argv [expr {$si + 1}]] [get_runs impl_1] }
+puts "impl_1 strategy: [get_property strategy [get_runs impl_1]]"
 
 launch_runs impl_1 -to_step write_bitstream -jobs 8
 wait_on_run synth_1

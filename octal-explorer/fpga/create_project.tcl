@@ -9,7 +9,7 @@
 # core, simulation set sim_full only: it needs a Virtex-7 690T-class part).
 #
 # Filesets:
-#   sources_1  nexys_a7_top (UART + folded core), constrs_1 nexys_a7.xdc
+#   sources_1  nexys_a7_top (UART + folded core + demodulation), constrs_1 nexys_a7.xdc
 #   sim_1      tb_folded   -- folded core against octal (active)
 #   sim_full   tb_officers -- full core against octal
 set fold [expr {[llength $argv] > 0 ? [lindex $argv 0] : 8}]
@@ -30,6 +30,7 @@ run $octal .6 -n [expr {$n0 + $nrun}] -p --rare -q > "$gen/values.txt"
 run $python "$here/gen_folded.py" --values "$gen/values-table.txt" --fold $fold -o $gen
 run $python "$here/gen_officers.py" --values "$gen/values-table.txt" -o $gen
 run $python "$here/make_vectors.py" $gen $n0 $nrun
+run $python "$here/demod_model.py" table "$gen/demod_table.hex"
 set fj [open "$gen/folded_params.json"]; set fp [read $fj]; close $fj
 regexp {"preload": (\d+)} $fp -> pre_folded
 set fj [open "$gen/officers_params.json"]; set fp [read $fj]; close $fj
@@ -42,9 +43,11 @@ set_property simulator_language Verilog [current_project]
 
 add_files -fileset sources_1 [list \
     "$gen/officers_folded.sv" "$gen/folded_info.svh" \
-    "$here/ffs256.sv" "$here/uart.sv" "$here/window_fp.sv" "$here/nexys_a7_top.sv"]
+    "$here/ffs256.sv" "$here/uart.sv" "$here/window_fp.sv" "$here/demod.sv" "$here/nexys_a7_top.sv" \
+    "$gen/demod_table.hex"]
 set_property file_type SystemVerilog [get_files -of_objects [get_filesets sources_1] *.sv]
 set_property file_type {Verilog Header} [get_files folded_info.svh]
+set_property file_type {Memory Initialization Files} [get_files demod_table.hex]
 set_property include_dirs [list $gen] [get_filesets sources_1]
 set_property top nexys_a7_top [get_filesets sources_1]
 
