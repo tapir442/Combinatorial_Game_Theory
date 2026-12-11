@@ -261,6 +261,12 @@ class NimSequence:
                 done = stop
                 # adapt chunk size: cost per value grows linearly with n
                 chunk = max(64, int(chunk * min(4.0, chunk_seconds / max(dt, 1e-4))))
+                if method is Method.RARE:
+                    # every RARE call starts with an O(done) one-core scan (mask
+                    # choice); sized by time alone, chunks collapse to 64 once that
+                    # scan exceeds chunk_seconds (~1.4e8 at 0.3 s).  done/16 keeps
+                    # the scan to ~10 % of the work.
+                    chunk = max(chunk, done // 16)
                 if bar:
                     bar.update(done, int(G[:done].max()))
         except KeyboardInterrupt:
