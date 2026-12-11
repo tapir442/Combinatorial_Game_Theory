@@ -68,6 +68,7 @@ module check_top #(
     output wire [GS-1:0]      f_mask,
     input  wire               f_pop,
     output reg  [31:0]        f_count = 0, // fail entries so far
+    output wire               sk_busy,     // a fail entry is on its way into the FIFO (not counted yet)
     output reg                err = 0
 );
     localparam int LG = $clog2(GS);
@@ -177,6 +178,7 @@ module check_top #(
     assign {f_n0, f_mask} = f_head;
 
     // which waiting entry goes into the FIFO this clock: the lowest cluster
+    assign sk_busy = |skv;
     wire [NC-1:0]    skpick;
     for (genvar c = 0; c < NC; c++) begin : skp
         if (c == 0) assign skpick[c] = skv[0];
@@ -234,9 +236,10 @@ module check_top #(
         stall <= pend_v || done_acc || far;
         if (first_comp) frontier <= n;
         if (restart) begin
-            dmap  <= 0;
-            front <= 0;
-            stall <= 1'b0;
+            dmap     <= 0;
+            front    <= 0;
+            stall    <= 1'b0;
+            frontier <= n_set;             // nothing of this session checked yet
         end
     end
 endmodule

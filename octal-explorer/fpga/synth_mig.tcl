@@ -5,9 +5,11 @@
 #
 # ddr2_mig.prj is Digilent's MIG project for the Nexys A7-100T (board files
 # 1.3, nexys-a7-100t/mig.prj): DDR2 MT47H64M16HR at 325 MHz, 4:1 PHY (user
-# clock 81.25 MHz), 16 bits, 128 MiB, 100 MHz single-ended system clock, a
-# 200 MHz reference clock without buffer.  Changed here: the module name, and
-# the native user interface instead of AXI (one streaming user, no AXI shim).
+# clock 81.25 MHz), 16 bits, 128 MiB, a 100 MHz system clock and a 200 MHz
+# reference clock.  Changed here: the module name; the native user interface
+# instead of AXI (one streaming user, no AXI shim); and the system clock without
+# input buffer (SystemClock "No Buffer"): the board's 100 MHz pin already feeds
+# the top level's MMCM, which makes the controller's 100 MHz as well.
 #
 # Generates the IP in an in-memory project under fpga/build/mig/ and
 # synthesizes it out of context; the report is fpga/build/mig/mig_util.rpt.

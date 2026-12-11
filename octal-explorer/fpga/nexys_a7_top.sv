@@ -27,7 +27,24 @@
 // (sticky until the next 'K').  The core is never stopped; the host confirms a hit by
 // comparing whole windows ('D') p values apart.
 // S, C and D continue from where the previous command stopped.
-// LEDs: 0 busy, 1 err, 2 MMCM locked, 3 period-search hit, 15..8 progress (top bits of the count).
+//
+// With SPLIT_CHECK defined (build_check.tcl), the board also VERIFIES the values it
+// computes: check_top (lanes in block RAM) and check_ddr (bridge + deep lane on the
+// DDR2).  Every computed value becomes part of a 16-heap job; the core waits when the
+// check falls behind.  More commands:
+//   'N' n:u64                the next value that enters the history is heap n (say it
+//                            before an 'L': n = n0 - the load's length)       -> 'n'
+//   'P' n:u32 n x u16        the prefix G(0 .. n-1) for the check (once after power-up;
+//                            the first 16384 also go to check_top's block RAM) -> 'p'
+//   'V'                      check status -> 'v' verified:u64 frontier:u64 pending:u32
+//                            unres:u32 unres_first:u64 deep_done:u32 fails:u32
+//                            pre_len:u32 flags:u8 (bit 0 check error, bit 1 DDR FIFO
+//                            error, bit 2 DDR2 calibrated)
+//                            verified: every computed heap below it (since the 'N') is
+//                            verified -- unless unres > 0: then nothing at or beyond
+//                            unres_first counts, and verified stops.
+// LEDs: 0 busy, 1 err, 2 MMCM locked, 3 period-search hit, 15..8 progress (top bits of the count);
+// with SPLIT_CHECK: 4 DDR2 calibrated, 5 the core waits for the check, 6 check error or unresolved.
 // 7-segment display, in decimal: right group the highest nim-value so far (preloaded or
 // computed; cleared by each 'L', raised by 'M'); left group the highest value of the
 // current batch (an 'S' or 'C' block; back to 0 once its reply has been sent).
@@ -46,16 +63,36 @@ module nexys_a7_top #(
     output wire [6:0]  SEG,              // CA..CG, active low
     output wire        DP,
     output wire [7:0]  AN                // digit enables, active low; AN[0] rightmost
+`ifdef SPLIT_CHECK
+    ,
+    inout  wire [15:0] ddr2_dq,
+    inout  wire [1:0]  ddr2_dqs_n,
+    inout  wire [1:0]  ddr2_dqs_p,
+    output wire [12:0] ddr2_addr,
+    output wire [2:0]  ddr2_ba,
+    output wire        ddr2_ras_n,
+    output wire        ddr2_cas_n,
+    output wire        ddr2_we_n,
+    output wire [0:0]  ddr2_ck_p,
+    output wire [0:0]  ddr2_ck_n,
+    output wire [0:0]  ddr2_cke,
+    output wire [0:0]  ddr2_cs_n,
+    output wire [1:0]  ddr2_dm,
+    output wire [0:0]  ddr2_odt
+`endif
 );
     localparam int MHZ = 100 * MULT / DIVO;
     localparam int DIV = MHZ * 1_000_000 / BAUD;
 
     // ---- clock ----
-    wire clkfb, clk_mmcm, locked, clk;
-    MMCME2_BASE #(.CLKIN1_PERIOD(10.0), .CLKFBOUT_MULT_F(MULT), .CLKOUT0_DIVIDE_F(DIVO))
+    wire clkfb, clk_mmcm, locked, clk, clk100_mmcm;
+    // CLKOUT1: 100 MHz (VCO / 10) for the DDR2 controller's system clock (SPLIT_CHECK;
+    // unused and removed otherwise)
+    MMCME2_BASE #(.CLKIN1_PERIOD(10.0), .CLKFBOUT_MULT_F(MULT), .CLKOUT0_DIVIDE_F(DIVO),
+                  .CLKOUT1_DIVIDE(MULT))
         u_mmcm (.CLKIN1(CLK100MHZ), .CLKFBIN(clkfb), .CLKFBOUT(clkfb), .CLKOUT0(clk_mmcm),
                 .LOCKED(locked), .PWRDWN(1'b0), .RST(1'b0),
-                .CLKOUT0B(), .CLKOUT1(), .CLKOUT1B(), .CLKOUT2(), .CLKOUT2B(), .CLKOUT3(),
+                .CLKOUT0B(), .CLKOUT1(clk100_mmcm), .CLKOUT1B(), .CLKOUT2(), .CLKOUT2B(), .CLKOUT3(),
                 .CLKOUT3B(), .CLKOUT4(), .CLKOUT5(), .CLKOUT6(), .CLKFBOUTB());
     BUFG u_bufg (.I(clk_mmcm), .O(clk));
     reg [3:0] rst_sh = 4'hF;
@@ -99,11 +136,12 @@ module nexys_a7_top #(
     endfunction
 
     // ---- command FSM ----
-    typedef enum logic [3:0] {IDLE, PRE, DECODE, ARG, LOAD_LO, LOAD_HI, LOAD_PUT, RUN, REPLY, D_ROT, D_LO, D_HI} st_t;
+    typedef enum logic [3:0] {IDLE, PRE, DECODE, ARG, LOAD_LO, LOAD_HI, LOAD_PUT, RUN, REPLY, D_ROT, D_LO, D_HI,
+                              P_LO, P_HI} st_t;
     st_t st;
     reg [7:0]  cmd;
     reg [31:0] n, left, done;
-    reg [1:0]  argi;
+    reg [2:0]  argi;                    // argument bytes so far ('N' has 8, the others 4)
     reg [7:0]  lo;
     reg [31:0] crc;
     reg [31:0] cyc_lo, cyc_hi;          // cycle counter, carry into the high half one clock later
@@ -114,7 +152,7 @@ module nexys_a7_top #(
     reg        room_q, rep_room_q;      // FIFO space, registered (the FIFO has ample margin)
     reg        all_out, all_out2;       // done == n, registered; and one clock later
     // command byte decoded into registered flags (PRE), used in DECODE
-    reg        c_I, c_K, c_H, c_D, c_arg;
+    reg        c_I, c_K, c_H, c_D, c_arg, c_V;
     reg [8:0]  last;
     // block maximum: from registered copies of the output (off the critical path)
     reg        bv_q, bv_q2, bgt;        // bgt: bval_q > bmax, registered (values are 8 clocks apart)
@@ -122,7 +160,7 @@ module nexys_a7_top #(
     reg [31:0] bcnt, bmax_at;
     reg [8:0]  lmax = 9'd0;            // the batch maximum on the display (left group)
     reg        lclr = 1'b0;            // clear it once the batch's reply has left the UART
-    reg [7:0]  rep [0:39];
+    reg [7:0]  rep [0:47];
     reg [5:0]  rep_n, rep_i;
     reg        gset = 1'b0;             // 'M': raise gmax to gset_v
     reg [8:0]  gset_v;
@@ -138,6 +176,23 @@ module nexys_a7_top #(
     reg  [63:0] hit_at = 64'd0;         // since at the first hit = the period
     reg         fp_eq = 1'b0, fp_cmp = 1'b0, fp_cmp2 = 1'b0;   // compare stages (registered)
     reg         k_go = 1'b0;            // 'K' decoded: latch the checkpoint in the next clock
+    // split check (SPLIT_CHECK; without it these stay constant and are removed)
+`ifdef SPLIT_CHECK
+    localparam bit CHECK = 1'b1;
+`else
+    localparam bit CHECK = 1'b0;
+`endif
+    reg         chk_restart = 1'b0;     // 'N': the next value entering the history is heap chk_nset
+    reg  [47:0] chk_nset = 48'd0;
+    reg  [63:0] nset_sh = 64'd0;        // 'N' argument bytes, shifted in
+    reg         p_restart = 1'b0;       // 'P': a new prefix starts
+    reg         p_v = 1'b0;             // 'P': prefix value p_val = G(p_idx)
+    reg  [8:0]  p_val = 9'd0;
+    reg  [31:0] p_a = 32'd0, p_idx = 32'd0;
+    reg         chk_wait = 1'b0;        // the check asks the core to wait (registered)
+    wire [47:0] chk_verified, chk_frontier, chk_unres_first;
+    wire [31:0] chk_pending, chk_unres, chk_deep_done, chk_fails, chk_pre_len;
+    wire        chk_calib, chk_ddr_err, chk_err;
 
     reg hi_pending = 0, hi_bit;          // high byte of a streamed value, one clock later
     always @(posedge clk) begin
@@ -155,7 +210,7 @@ module nexys_a7_top #(
         case (st)
         LOAD_HI:  begin ld_fast_d = rx_v && l_gt2; ce_d = rx_v && !l_gt2; end
         LOAD_PUT: ce_d = !shifting;
-        RUN:      ce_d = room_q && (l_gt1 || (l_eq1 && !shifting));
+        RUN:      ce_d = room_q && !chk_wait && (l_gt1 || (l_eq1 && !shifting));
         D_ROT:    ld_fast_d = l_nz && rep_room_q;      // shift the oldest value back in
         default:  ;
         endcase
@@ -170,7 +225,11 @@ module nexys_a7_top #(
         all_out <= (done == n);              // one clock late; done only grows during a run
         all_out2 <= all_out;                 // the block maximum needs one clock more
         c_I <= cmd == "I"; c_K <= cmd == "K"; c_H <= cmd == "H"; c_D <= cmd == "D";
-        c_arg <= cmd == "L" || cmd == "S" || cmd == "C" || cmd == "M";
+        c_arg <= cmd == "L" || cmd == "S" || cmd == "C" || cmd == "M" || (CHECK && (cmd == "N" || cmd == "P"));
+        c_V <= CHECK && cmd == "V";
+        chk_restart <= 1'b0;
+        p_restart <= 1'b0;
+        p_v <= 1'b0;
         cyc_hi <= cyc_hi + cyc_c;            // (ARG below overrides these on a new command)
         cyc_c <= 1'b0;
         bv_q <= (st == RUN) && out_valid;
@@ -226,12 +285,31 @@ module nexys_a7_top #(
                 rep_n <= 34; rep_i <= 0; st <= REPLY;
             end else if (c_D) begin
                 left <= 32'(`FOLD_DEPTH); l_nz <= 1'b1; st <= D_ROT;
+            end else if (c_V) begin
+                rep[0] <= "v";
+                {rep[8], rep[7], rep[6], rep[5], rep[4], rep[3], rep[2], rep[1]} <= 64'(chk_verified);
+                {rep[16], rep[15], rep[14], rep[13], rep[12], rep[11], rep[10], rep[9]} <= 64'(chk_frontier);
+                {rep[20], rep[19], rep[18], rep[17]} <= chk_pending;
+                {rep[24], rep[23], rep[22], rep[21]} <= chk_unres;
+                {rep[32], rep[31], rep[30], rep[29], rep[28], rep[27], rep[26], rep[25]} <= 64'(chk_unres_first);
+                {rep[36], rep[35], rep[34], rep[33]} <= chk_deep_done;
+                {rep[40], rep[39], rep[38], rep[37]} <= chk_fails;
+                {rep[44], rep[43], rep[42], rep[41]} <= chk_pre_len;
+                rep[45] <= {5'd0, chk_calib, chk_ddr_err, chk_err};
+                rep_n <= 46; rep_i <= 0; st <= REPLY;
             end else if (c_arg) st <= ARG;
         end
         ARG: if (rx_v) begin
             n <= arg;
             argi <= argi + 1;
-            if (argi == 3) begin
+            nset_sh <= {rx_d, nset_sh[63:8]};
+            if (cmd == "N") begin
+                if (argi == 7) begin
+                    chk_nset <= {rx_d, nset_sh[63:8]};
+                    chk_restart <= 1'b1;
+                    rep[0] <= "n"; rep_n <= 1; rep_i <= 0; st <= REPLY;
+                end
+            end else if (argi == 3) begin
                 left <= arg;
                 l_gt2 <= arg > 2; l_gt1 <= arg > 1; l_eq1 <= arg == 1; l_nz <= arg != 0;
                 done <= 0; crc <= 32'hFFFFFFFF; cyc_lo <= 0; cyc_hi <= 0; cyc_c <= 1'b0;
@@ -239,6 +317,8 @@ module nexys_a7_top #(
                 if (cmd == "M") begin
                     gset <= 1'b1; gset_v <= arg[8:0];
                     rep[0] <= "m"; rep_n <= 1; rep_i <= 0; st <= REPLY;
+                end else if (cmd == "P") begin
+                    p_restart <= 1'b1; p_a <= 0; st <= P_LO;
                 end else st <= (cmd == "L") ? LOAD_LO : RUN;
             end
         end
@@ -296,6 +376,13 @@ module nexys_a7_top #(
             q_wr <= 1'b1; q_d <= {7'd0, ld_data[8]};
             left <= left - 1; l_nz <= left != 1; st <= D_ROT;
         end
+        // 'P': prefix values to the check (no core involved)
+        P_LO: if (!l_nz) begin rep[0] <= "p"; rep_n <= 1; rep_i <= 0; st <= REPLY; end
+              else if (rx_v) begin lo <= rx_d; st <= P_HI; end
+        P_HI: if (rx_v) begin
+            p_v <= 1'b1; p_val <= {rx_d[0], lo}; p_idx <= p_a; p_a <= p_a + 1;
+            left <= left - 1; l_nz <= left != 1; st <= P_LO;
+        end
         REPLY: if (rep_i == rep_n) begin
                    st <= IDLE;
                    if (cmd == "S" || cmd == "C") lclr <= 1'b1;   // the batch's reply is queued
@@ -331,11 +418,89 @@ module nexys_a7_top #(
 
     seg7_dec3x2 u_seg (.clk(clk), .value_r(gmax), .value_l(lmax), .seg(SEG), .dp(DP), .an(AN));
 
+    // ---- split check ----
+    // It sees every value entering the history (loaded: comp = 0, computed: comp = 1),
+    // except the dump's rotation ('D' shifts the window once around: no new heaps).
+    // g_new_q is ld_fast_d two clocks late, and so is rot_q2.
+    reg rot_q = 1'b0, rot_q2 = 1'b0;
+    always @(posedge clk) begin
+        rot_q  <= (st == D_ROT) && ld_fast_d;
+        rot_q2 <= rot_q;
+    end
+`ifdef SPLIT_CHECK
+`ifndef CHECK_NS
+`define CHECK_NS 9
+`endif
+    localparam int GS = 16, NS = `CHECK_NS, NC = 2, KP = 16384;
+    if (MHZ != 200) $error("SPLIT_CHECK: the core clock is the DDR2 controller's 200 MHz reference clock");
+    wire             ck_ev = g_new_q && !rot_q2;
+    wire             stall_top, stall_ddr, f_v, f_pop_c, sk_busy;
+    wire [47:0]      f_n0;
+    wire [GS-1:0]    f_mask;
+    check_top #(.GS(GS), .NS(NS), .NC(NC), .KP(KP)) u_chk (
+        .clk(clk), .pw_en(p_v && p_idx < KP), .pw_a(p_idx[$clog2(KP)-1:0]), .pw_v(p_val),
+        .restart(chk_restart), .n_set(chk_nset), .ev(ck_ev), .comp(g_comp_q), .v(g_val_q),
+        .stall(stall_top), .frontier(chk_frontier), .f_v(f_v), .f_n0(f_n0), .f_mask(f_mask),
+        .f_pop(f_pop_c), .f_count(chk_fails), .sk_busy(sk_busy), .err(chk_err));
+
+    // DDR2 controller: system clock 100 MHz from the MMCM (no input buffer in the
+    // MIG), reference clock = the core clock (200 MHz); user clock uclk 81.25 MHz
+    wire          clk100;
+    BUFG u_bufg100 (.I(clk100_mmcm), .O(clk100));
+    wire          uclk, ui_rst, calib;
+    wire [26:0]   app_addr;
+    wire [2:0]    app_cmd;
+    wire          app_en, app_rdy, app_wdf_wren, app_wdf_end, app_wdf_rdy, app_rd_data_valid;
+    wire [127:0]  app_wdf_data, app_rd_data;
+    wire [15:0]   app_wdf_mask;
+    ddr2_mig u_mig (
+        .ddr2_addr(ddr2_addr), .ddr2_ba(ddr2_ba), .ddr2_cas_n(ddr2_cas_n), .ddr2_ck_n(ddr2_ck_n),
+        .ddr2_ck_p(ddr2_ck_p), .ddr2_cke(ddr2_cke), .ddr2_ras_n(ddr2_ras_n), .ddr2_we_n(ddr2_we_n),
+        .ddr2_dq(ddr2_dq), .ddr2_dqs_n(ddr2_dqs_n), .ddr2_dqs_p(ddr2_dqs_p), .ddr2_cs_n(ddr2_cs_n),
+        .ddr2_dm(ddr2_dm), .ddr2_odt(ddr2_odt), .init_calib_complete(calib),
+        .app_addr(app_addr), .app_cmd(app_cmd), .app_en(app_en), .app_wdf_data(app_wdf_data),
+        .app_wdf_end(app_wdf_end), .app_wdf_wren(app_wdf_wren), .app_rd_data(app_rd_data),
+        .app_rd_data_end(), .app_rd_data_valid(app_rd_data_valid), .app_rdy(app_rdy),
+        .app_wdf_rdy(app_wdf_rdy), .app_sr_req(1'b0), .app_ref_req(1'b0), .app_zq_req(1'b0),
+        .app_sr_active(), .app_ref_ack(), .app_zq_ack(), .ui_clk(uclk), .ui_clk_sync_rst(ui_rst),
+        .app_wdf_mask(app_wdf_mask), .sys_clk_i(clk100), .clk_ref_i(clk),
+        .sys_rst(locked & CPU_RESETN));            // active low
+    reg urst = 1'b1;
+    always @(posedge uclk) urst <= ui_rst || !calib;
+
+    check_ddr #(.GS(GS)) u_ddr (
+        .clk(clk), .rst(rst), .restart(chk_restart), .n_set(chk_nset), .ev(ck_ev), .v(g_val_q),
+        .p_restart(p_restart), .p_v(p_v), .p_val(p_val),
+        .f_v(f_v), .f_n0(f_n0), .f_mask(f_mask), .f_pop(f_pop_c), .f_count(chk_fails),
+        .sk_busy(sk_busy), .frontier(chk_frontier),
+        .verified(chk_verified), .pending(chk_pending), .unres(chk_unres),
+        .unres_first(chk_unres_first), .pre_len(chk_pre_len), .deep_done(chk_deep_done),
+        .ddr_err(chk_ddr_err), .stall_ddr(stall_ddr),
+        .uclk(uclk), .urst(urst), .app_addr(app_addr), .app_cmd(app_cmd), .app_en(app_en),
+        .app_rdy(app_rdy), .app_wdf_data(app_wdf_data), .app_wdf_wren(app_wdf_wren),
+        .app_wdf_end(app_wdf_end), .app_wdf_mask(app_wdf_mask), .app_wdf_rdy(app_wdf_rdy),
+        .app_rd_data(app_rd_data), .app_rd_data_valid(app_rd_data_valid));
+
+    (* ASYNC_REG = "TRUE" *) reg [1:0] calib_s = 2'b00;      // status only
+    always @(posedge clk) begin
+        calib_s  <= {calib_s[0], calib};
+        chk_wait <= stall_top || stall_ddr;
+    end
+    assign chk_calib = calib_s[1];
+`else
+    assign {chk_verified, chk_frontier, chk_unres_first} = '0;
+    assign {chk_pending, chk_unres, chk_deep_done, chk_fails, chk_pre_len} = '0;
+    assign {chk_calib, chk_ddr_err, chk_err} = '0;
+`endif
+
     assign LED[0] = st != IDLE;
     assign LED[1] = err;
     assign LED[2] = locked;
     assign LED[3] = hit;
-    assign LED[7:4] = 4'd0;
+    assign LED[4] = chk_calib;
+    assign LED[5] = chk_wait;
+    assign LED[6] = chk_err || chk_ddr_err || chk_unres != 0;
+    assign LED[7] = 1'b0;
     assign LED[15:8] = done[31:24];
 endmodule
 

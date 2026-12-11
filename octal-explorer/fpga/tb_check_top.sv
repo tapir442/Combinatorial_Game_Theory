@@ -43,7 +43,7 @@ module tb_check_top;
 
     check_top #(.GS(GS), .NS(NS), .NC(NC), .KP(KP), .KW(KW), .LIM(LIM)) dut (
         .clk, .pw_en, .pw_a, .pw_v, .restart, .n_set, .ev, .comp, .v, .stall,
-        .frontier, .f_v, .f_n0, .f_mask, .f_pop, .f_count, .err);
+        .frontier, .f_v, .f_n0, .f_mask, .f_pop, .f_count, .sk_busy(), .err);
 
     reg [8:0] G [0:NMAX-1];
     int en [0:HMAX-1], eg [0:HMAX-1], ed [0:HMAX-1];

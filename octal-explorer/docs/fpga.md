@@ -728,6 +728,32 @@ still to come (estimated a few hundred LUTs). 93 % is probably too full to
 route at 200 MHz, so the full build will likely give up a group or two
 (2 × 9 groups: ≈ 56.6k LUTs, ≈ 9.8 M verified values/s).
 
+### The full build does not fit (2026-12-10): parked
+
+`nexys_a7_top.sv` with `SPLIT_CHECK` now has the whole check wired in: `check_top`,
+`check_ddr` and the DDR2 controller, the `N`/`P`/`V` commands, and the core waiting for
+the check. The check sees every value entering the history except the rotation of a
+`D` dump. `build_check.tcl FOLD NS` builds it in memory, outside `vivado/`, with
+`check.xdc` for the quasi-static clock crossings. The first complete builds:
+
+| build | LUTs after synthesis | result |
+|---|---:|---|
+| P = 16 + 2 × 9 / 2 × 8 / 2 × 7 groups | 59.2k / 56.6k / 54.0k (93 / 89 / 85 %) | placement fails: LUT-RAM/SRL packing |
+| P = 8 + 2 × 4 groups | ≈ 57k | placement fails: slices |
+| P = 16 core alone (no check) | 29.9k (47 %) | placed and routed, WNS −0.005 ns |
+
+The out-of-context estimates missed the slices. On its own, the P = 16 core already
+takes 11.4k of the 15.85k slices (72 %), although it uses only 47 % of the LUTs. Its
+history is 13,000 shift registers (8,600 of them SRL16E): 1,360 of the 1,583 gaps
+between taps are at most 16 values long, so every short gap costs 9 SRLs of its own,
+scattered over the chip. What remains is enough for only about 6 groups, roughly 3 M
+verified values/s, which is less than the CPU (3.8 M/s). On the XC7A100T the split
+check is therefore not worth building. It needs either a different history (the long
+gaps in block RAM free only about 3.7k SRLs; the short gaps are the problem) or a
+larger device: an XC7A200T has twice the logic and would hold 2 × 10 groups. The
+code stays as it is, compiled and elaborated, for that case. (Two Vivado builds in
+parallel exhaust the 32 GB host: build one at a time.)
+
 ## Period search
 
 The folded core's next value depends only on its history window, the last

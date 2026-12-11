@@ -23,7 +23,7 @@
 
   <Version>4.2</Version>
 
-  <SystemClock>Single-Ended</SystemClock>
+  <SystemClock>No Buffer</SystemClock>
 
   <ReferenceClock>No Buffer</ReferenceClock>
 

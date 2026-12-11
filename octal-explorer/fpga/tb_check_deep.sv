@@ -54,8 +54,11 @@ module tb_check_deep;
     longint q_a [$];
     longint last_ret = 0;
     longint n_rd = 0, n_wr = 0;
+    longint w_a [$];                       // write commands accepted, waiting for their data
+    reg [127:0] wd_q [$];                  // write data accepted, waiting for its command
     always @(posedge clk) begin
         now++;
+        if (app_en && app_rdy && app_cmd == 3'd0) w_a.push_back(longint'(app_addr >> 3));
         // accept a command / write data presented in this clock (if ready)
         if (app_en && app_rdy) begin
             if (app_cmd == 3'd1) begin
@@ -67,11 +70,9 @@ module tb_check_deep;
                 n_rd++;
             end
         end
-        if (app_wdf_wren && app_wdf_rdy) begin
-            // command and data come together in check_deep (address held while app_en)
-            mem[longint'(app_addr >> 3)] = app_wdf_data;
-            n_wr++;
-        end
+        // write data pairs with the write commands in order (as in the MIG)
+        if (app_wdf_wren && app_wdf_rdy) begin wd_q.push_back(app_wdf_data); n_wr++; end
+        while (w_a.size() && wd_q.size()) mem[w_a.pop_front()] = wd_q.pop_front();
         app_rd_data_valid <= 0;
         if (q_t.size() && q_t[0] <= now) begin
             longint a = q_a.pop_front();
