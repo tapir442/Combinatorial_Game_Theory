@@ -1,0 +1,7 @@
+N = 100,000,000, block B = 16384
+f0     f = 0.3035916500  fitted f = 0.303591639334  period 3.293898350  |A| mean 27.831 (sd 1.238, first 10% 27.834, last 10% 27.758)  phase residual sd 1.845 rad, max 4.31 rad, quadratic coeff -22.688 rad
+f0+D   f = 0.3036740100  fitted f = 0.303652674494  period 3.293236266  |A| mean 5.979 (sd 1.214, first 10% 5.960, last 10% 5.953)  phase residual sd 1.855 rad, max 4.71 rad, quadratic coeff -22.649 rad
+1-2f0  f = 0.3928167000  fitted f = 0.392816721323  period 2.545716477  |A| mean 3.711 (sd 0.911, first 10% 3.696, last 10% 3.691)  phase residual sd 3.694 rad, max 9.03 rad, quadratic coeff 45.347 rad
+D      f = 0.0000823600  fitted f = 0.000082832408  period 12072.569495306  |A| mean 1.912 (sd 0.869, first 10% 1.910, last 10% 1.916)  phase residual sd 7.973 rad, max 19.90 rad, quadratic coeff -38.696 rad
+f3     f = 0.3098544200  fitted f = 0.309854495982  period 3.227321252  |A| mean 9.623 (sd 0.692, first 10% 9.584, last 10% 9.631)  phase residual sd 2.901 rad, max 6.77 rad, quadratic coeff -14.733 rad
+f4     f = 0.3927343800  fitted f = 0.392734340048  period 2.546250475  |A| mean 4.456 (sd 0.564, first 10% 4.458, last 10% 4.443)  phase residual sd 3.404 rad, max 8.58 rad, quadratic coeff 42.509 rad

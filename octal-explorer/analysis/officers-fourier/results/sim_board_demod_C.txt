@@ -1,0 +1,34 @@
+lines and 48-bit frequency words (f = W / 2^48; |W/2^48 - f| <= 1.8e-15):
+  f0       f = 0.3035916344  W = 0x4db82e6d1652
+  f1       f = 0.3098544743  W = 0x4f529f71a345
+  D        f = 0.0000823540  W = 0x000565abbc98
+  2D       f = 0.0001647080  W = 0x000acb577930
+  f0+D     f = 0.3036739884  W = 0x4dbd9418d2ea
+  f0-D     f = 0.3035092804  W = 0x4db2c8c159ba
+  f0+2D    f = 0.3037563424  W = 0x4dc2f9c48f82
+  1-2f0    f = 0.3928167312  W = 0x648fa325d35c
+  1-2f0-D  f = 0.3927343772  W = 0x648a3d7a16c4
+  f1-f0    f = 0.0062628399  W = 0x019a71048cf3
+
+== A: fixed point vs float, first 0 values, block 2^18 (noise sd of a block sum's re/im part: 27,490)
+   float reference: 0 s
+  L   Q shift  line     rms err/noise max err/noise max |dphase| rad max |damp|/amp  table bits
+
+== B: block 2^18 vs 2^14, all 2,000,000,000 values, float sums
+line           f_fit 2^14       f_fit 2^18      diff  amp 2^14 amp 2^18  phase sd 2^14   2^18
+   2^14: 0 s
+
+== C: leakage, D = 8.23864e-05 (from the 2D line); 'off' = f0 + D/2, no line expected
+line   rect 2^18 amp     sd  rect 2^20 amp     sd  tri 2^18 amp     sd  f_fit tri
+   base sums: 486 s
+amplitude (mean |sum|/hop) and residual phase sd per window; floor = white-noise level
+line          rect 2^18        rect 2^20         tri 2^18         tri 2^20         tri 2^22
+floor      0.131            0.066            0.152            0.076            0.038       
+f0        27.713   7.28    27.275   7.28    27.751   7.28    27.454   7.28    26.225   7.28
+D          1.581   6.07     1.543   6.06     1.586   6.07     1.555   6.06     1.477   6.05
+f0+D       0.426  40.05     0.163   6.14     0.197  19.03     0.147   5.95     0.125   4.59
+f0-D       4.010  12.81     3.842  12.81     4.018  12.81     3.905  12.81     3.496  12.40
+f0+2D      7.207   7.19     6.662   7.18     7.262   7.19     6.879   7.18     5.629   8.93
+f0-2D      2.372  18.67     2.141  14.93     2.395  18.67     2.232  17.82     1.732  10.44
+f0+3D      0.844  12.71     0.710   8.91     0.854  12.71     0.759  11.66     0.526   8.50
+off        0.513  11.83     0.142  20.47     0.229  36.70     0.106  21.10     0.053  13.07
