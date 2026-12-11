@@ -1,0 +1,127 @@
+1 1 
+
+--- Presentation Changing at Heap 3 ---
+
+Tried: |Q| = 2, |P| = 1; Success!
+
+
+=== Presentation Changed at Heap 3 ===
+
+(Q,P) = T1
+
+|Q| = 2; |P| = 1
+
+Phi = 1 1 1 a a 
+
+--- Presentation Changing at Heap 5 ---
+
+Tried: |Q| = 6, |P| = 2; Success!
+
+
+=== Presentation Changed at Heap 5 ===
+
+(Q,P) = T2
+
+|Q| = 6; |P| = 2
+
+Phi = 1 1 1 a a b b 1 ab a a b 
+
+--- Presentation Changing at Heap 12 ---
+
+Tried: |Q| = 12, |P| = 3; Failure = [5,5,5,12]
+Tried: |Q| = 20, |P| = 4; Failure = [6,6,6,12]
+Tried: |Q| = 20, |P| = 4; Failure = [3,8,8,8,12]
+Tried: |Q| = 20, |P| = 4; Failure = [11,11,11,12]
+Tried: |Q| = 12, |P| = 3; Success!
+
+
+=== Presentation Changed at Heap 12 ===
+
+Q = <a,b,c | a2=1,b4=b2,b2c=b3,c2=1>; P = {a,b2,ac}
+
+|Q| = 12; |P| = 3
+
+Phi = 1 1 1 a a b b 1 ab a a b c 
+
+--- Presentation Changing at Heap 13 ---
+
+Tried: |Q| = 28, |P| = 7; Failure = [3,12,12,13]
+Tried: |Q| = 24, |P| = 6; Success!
+
+
+=== Presentation Changed at Heap 13 ===
+
+Q = <a,b,c,d | a2=1,b4=b2,b2c=b3,c3=c,b2d=ab3,cd=ab2,d3=d>; P = {a,b2,ac,ac2,ad,ad2}
+
+|Q| = 24; |P| = 6
+
+Phi = 1 1 1 a a b b 1 ab a a b c d ab 
+
+--- Presentation Changing at Heap 15 ---
+
+Tried: |Q| = 48, |P| = 11; Success!
+
+
+=== Presentation Changed at Heap 15 ===
+
+Q = <a,b,c,d,e | a2=1,b4=b2,b2c=b3,c3=c,b2d=ab3,cd=ab2,d3=d,e2=1>; P = {a,b2,ac,ac2,ad,ad2,e,ce,c2e,de,d2e}
+
+|Q| = 48; |P| = 11
+
+Phi = 1 1 1 a a b b 1 ab a a b c d ab e e 
+
+--- Presentation Changing at Heap 17 ---
+
+Tried: |Q| = 108, |P| = 19; Failure = [3,5,12,12,12,17]
+Tried: |Q| = 240, |P| = 39; Failure = [5,5,5,5,12,12,12,17]
+Tried: |Q| = 500, |P| = 68; Failure = [6,6,6,6,12,12,12,17]
+Tried: |Q| = 500, |P| = 68; Failure = [8,8,8,8,12,12,12,17]
+Tried: |Q| = 500, |P| = 68; Failure = [11,11,11,11,12,12,12,17]
+Tried: |Q| = 356, |P| = 51; Failure = [3,5,5,12,12,12,12,17]
+Tried: |Q| = 428, |P| = 66; Failure = [5,5,5,5,5,12,12,12,12,17]
+Tried: |Q| = 588, |P| = 86; Failure = [6,6,6,6,6,12,12,12,12,17]
+Tried: |Q| = 588, |P| = 86; Failure = [3,8,8,8,8,8,12,12,12,12,17]
+Tried: |Q| = 588, |P| = 86; Failure = [11,11,11,11,11,12,12,12,12,17]
+Tried: |Q| = 388, |P| = 61; Failure = [3,5,5,5,12,12,12,12,12,17]
+Tried: |Q| = 532, |P| = 82; Failure = [5,5,5,5,5,5,12,12,12,12,12,17]
+Tried: |Q| = 932, |P| = 134; Failure = [6,6,6,6,6,6,12,12,12,12,12,17]
+Tried: |Q| = 932, |P| = 134; Failure = [8,8,8,8,8,8,12,12,12,12,12,17]
+Tried: |Q| = 932, |P| = 134; Failure = [11,11,11,11,11,11,12,12,12,12,12,17]
+Tried: |Q| = 740, |P| = 110; Failure = [3,5,5,5,5,12,12,12,12,12,12,17]
+Tried: |Q| = 948, |P| = 141; Failure = [5,5,5,5,5,5,5,12,12,12,12,12,12,17]
+Tried: |Q| = 1748, |P| = 249; Failure = [6,6,6,6,6,6,6,12,12,12,12,12,12,17]
+Tried: |Q| = 1748, |P| = 249; Failure = [3,8,8,8,8,8,8,8,12,12,12,12,12,12,17]
+Tried: |Q| = 1748, |P| = 249; Failure = [11,11,11,11,11,11,11,12,12,12,12,12,12,17]
+Tried: |Q| = 1188, |P| = 174; Failure = [3,5,5,5,5,5,12,12,12,12,12,12,12,17]
+Tried: |Q| = 1460, |P| = 212; Failure = [5,5,5,5,5,5,5,5,12,12,12,12,12,12,12,17]
+Tried: |Q| = 2756, |P| = 388; Failure = [6,6,6,6,6,6,6,6,12,12,12,12,12,12,12,17]
+Tried: |Q| = 2756, |P| = 388; Failure = [8,8,8,8,8,8,8,8,12,12,12,12,12,12,12,17]
+Tried: |Q| = 2756, |P| = 388; Failure = [11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,17]
+Tried: |Q| = 1732, |P| = 249; Failure = [3,5,5,5,5,5,5,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 2068, |P| = 296; Failure = [5,5,5,5,5,5,5,5,5,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 3956, |P| = 553; Failure = [6,6,6,6,6,6,6,6,6,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 3956, |P| = 553; Failure = [3,8,8,8,8,8,8,8,8,8,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 3956, |P| = 553; Failure = [11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 2372, |P| = 337; Failure = [3,5,5,5,5,5,5,5,12,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 3316, |P| = 470; Failure = [5,5,5,5,5,5,5,5,5,5,12,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 16292, |P| = 2214; Failure = [6,6,6,6,6,6,6,6,6,6,12,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 20804, |P| = 2822; Failure = [8,8,8,8,8,8,8,8,8,8,12,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 24260, |P| = 3288; Failure = [11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 18980, |P| = 2565; Failure = [5,5,5,5,5,5,5,5,5,5,5,5,5,12,12,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 14564, |P| = 1970; Failure = [6,6,6,6,6,6,6,6,6,6,6,6,6,12,12,12,12,12,12,12,12,12,12,17]
+Tried: |Q| = 11108, |P| = 1508; Failure = [3,8,8,8,8,8,8,8,8,8,8,8,8,8,12,12,12,12,12,12,12,12,12,12,17]
+
+
+Timeout!
+
+=== Performance Data ===
+
+      120.680 sec
+        0.008 sec c-verifying
+        0.026 sec p-verifying
+        0.666 sec n-verifying
+        0.000 sec certifying
+      119.951 sec recalibrating
+
+Used 11 MB of memory.
+

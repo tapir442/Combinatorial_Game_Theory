@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Fourier, Walsh and misère analysis of Flammenkamp's octal
+games</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+    body { max-width: 62rem; font-family: "DejaVu Sans", system-ui, sans-serif; line-height: 1.5; color: #191919; }
+    img { max-width: 100%; cursor: zoom-in; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #ddd; padding: 2px 8px; }
+    code { background: #f4f4f4; } pre { background: #f4f4f4; padding: 8px; overflow-x: auto; }
+    #zoom { display: none; position: fixed; inset: 0; background: rgba(25,25,25,0.92); z-index: 10;
+            overflow: auto; cursor: zoom-out; }
+    #zoom img { display: block; margin: auto; max-width: 98vw; max-height: 96vh; cursor: zoom-in;
+                background: #fff; position: relative; top: 2vh; }
+    #zoom.full img { max-width: none; max-height: none; cursor: zoom-out; top: 0; }
+    #zoom .hint { position: fixed; bottom: 8px; right: 14px; color: #ccc; font-size: 12px; }
+  </style>
+  <script>
+  // click a figure: shown fitted to the window; click it again: full resolution (scroll to pan);
+  // click outside the image or press Esc: close
+  document.addEventListener("DOMContentLoaded", () => {
+    const z = document.createElement("div");
+    z.id = "zoom";
+    z.innerHTML = '<img alt=""><div class="hint">click: full resolution · Esc / click outside: close</div>';
+    document.body.appendChild(z);
+    const zi = z.querySelector("img");
+    document.querySelectorAll("a > img").forEach(img => {
+      img.parentElement.addEventListener("click", e => {
+        e.preventDefault();
+        zi.src = img.parentElement.getAttribute("href");
+        z.classList.remove("full");
+        z.style.display = "block";
+      });
+    });
+    zi.addEventListener("click", e => { e.stopPropagation(); z.classList.toggle("full"); });
+    z.addEventListener("click", () => { z.style.display = "none"; });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") z.style.display = "none"; });
+  });
+  </script>
+</head>
+<body>
+<h1 id="fourier-analysis-of-the-games-in-flammenkamps-tables">Fourier
+analysis of the games in Flammenkamp's tables</h1>
+<p>A side project to the <a
+href="../officers-fourier/README.md">Officers Fourier analysis</a>: the
+same idea, the power spectrum of the nim-sequence G(n), applied to every
+nontrivial octal game with at most three digits in <a
+href="https://wwwhomes.uni-bielefeld.de/achim/octal.html">Flammenkamp's
+tables</a>. All values were computed with octal
+(<code>octal_extend_rare</code> / <code>octal_extend_blocked</code>).
+The questions:</p>
+<ol type="1">
+<li>What does the spectrum of a <strong>solved</strong> game look like,
+before and after its period starts? Does the preperiod already "know"
+the period?</li>
+<li>What do the spectra of the <strong>partly solved</strong> and
+<strong>open</strong> games look like? Are they Officers-like (a few
+sharp lines on a flat floor) or noise-like, and does that relate to
+their known structure?</li>
+</ol>
+<h2 id="the-games">The games</h2>
+<p><code>games.py</code> reads
+<code>data/flammenkamp_tables.json</code>, parsed from the web page on
+2026-12-11, and sorts the games into three groups.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Source</th>
+<th>Games</th>
+<th>Values computed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>solved</strong></td>
+<td>Table 3: period and preperiod known</td>
+<td>20</td>
+<td>2²⁴ (<code>.165</code>, <code>4.364</code>: 2²⁰); <code>.054</code>,
+<code>.104</code>: 2.5·10⁸; <code>.454</code>: 4·10⁸</td>
+</tr>
+<tr>
+<td><strong>partly solved</strong></td>
+<td>Table 2 with a known sparse space (bitmask); 56 with a complete rare
+set ("final"), 10 still growing (+)</td>
+<td>66</td>
+<td>2²⁴ where the rare-value method managed it within 60 s (36 games),
+else 2²⁰</td>
+</tr>
+<tr>
+<td><strong>open</strong></td>
+<td>Table 2, sparse space unknown (<code>?</code>)</td>
+<td>8</td>
+<td>2²⁰</td>
+</tr>
+</tbody>
+</table>
+<p><code>.6111…</code> is left out (no octal code), and so are the
+duplicates <code>.04</code> = <code>.007</code>, <code>4.44</code> =
+<code>.776</code>, and <code>.37</code> and Couples, which are shifts of
+<code>.6</code>.</p>
+<p><strong>Check against Flammenkamp.</strong> For <code>.054</code>,
+<code>.104</code> and <code>.454</code> the values computed past the
+preperiod satisfy G(n) = G(n+p) for every n ≥ pre that was checked:
+4.7·10⁷, 4.0·10⁷ and 1.8·10⁸ heap sizes, 0 mismatches. G(pre−1) ≠
+G(pre−1+p) in all three, so the period and preperiod in his Table 3 are
+reproduced exactly. The maxima in the 2²⁴ windows agree with his table
+wherever his index of the maximum lies inside the window.</p>
+<h2 id="method">Method</h2>
+<p><code>spectra.py</code> computes the following for every game. In the
+window W20 = [2¹⁹, 2²⁰) (all games) and, where computed, W24 = [2²³,
+2²⁴), it removes a linear fit (some games' values grow) and takes the
+Hann-windowed periodogram, normalised so that it sums to the
+variance.</p>
+<ul>
+<li><strong>Line share</strong> is the fraction of the variance in
+spectral lines. A line is a group of bins standing more than 30 times
+above the local median (blocks of 4,096 bins), merged within ±16 bins,
+with the background subtracted. Lines below 10⁻⁵ of the variance and
+frequencies below 1/4096 (slow drift) are not counted. A periodic
+sequence has line share 1; white noise has about 0.</li>
+<li><strong>n90</strong> is the number of lines, strongest first, that
+carry 90 % of the line power.</li>
+<li><strong>Rank</strong> is the number of incommensurate base
+frequencies needed to write the 40 strongest lines as ±Σ aᵢbᵢ + r (mod
+1), with |aᵢ| ≤ 6 and r a fraction with denominator ≤ 12. Rank is capped
+at 4, so 4 means "4 or more"; it is a rough measure.</li>
+</ul>
+<p><code>prelock.py</code> measures the <strong>comb share</strong>. For
+a window of L = k·p values, the DFT bins 0, k, 2k, … are exactly the
+frequencies j/p of the final period. By Parseval, their share of the
+window's power equals the variance of the window folded at period p,
+divided by its variance (astronomers call this epoch folding). A
+periodic window has comb share 1; a window without relation to p has
+about 1/k. Sliding the window across the end of the preperiod shows
+whether the spectrum anticipates the period.</p>
+<h2 id="results">Results</h2>
+<h3
+id="1-solved-games-line-spectra-and-a-preperiod-that-is-mostly-blind-to-the-period">1.
+Solved games: line spectra, and a preperiod that is (mostly) blind to
+the period</h3>
+<p><a href="results/gallery_solved.png"><img
+src="results/gallery_solved.png"
+alt="Spectra of the 20 solved games" /></a> <a
+href="results/gallery_solved.png">enlarge: gallery_solved.png</a></p>
+<ul>
+<li><strong>Periodic window (blue panels):</strong> the spectrum is a
+pure comb at multiples of 1/p, with line share 1.00. The examples are
+<code>.45</code> (p = 20, 10 lines k/20), <code>.127</code> and
+<code>.376</code> (p = 4: lines at 1/4 and 1/2 only),
+<code>4.344</code>, <code>4.406</code> and <code>.56</code>.
+<code>.16</code> (p = 149,459) and <code>4.064</code> (p = 16,132) have
+so many weak lines that they look like a continuum with broad bumps
+(<code>.16</code> near 0.335, <code>4.064</code> near 0.2 and 0.4).</li>
+<li><strong>Still in the preperiod (orange panels):</strong>
+<code>.454</code>, <code>.106</code>, <code>4.404</code>,
+<code>.104</code> and <code>.054</code> are spectrally almost
+<strong>white</strong>. Their line share in [2²³, 2²⁴) is 0.00, 0.00,
+0.01, 0.08 and 0.14: a flat floor with a handful of weak lines. These
+are exactly the games whose period starts beyond 10⁸ (<code>.106</code>:
+4.7·10¹¹). In this window they look nothing like Officers
+(<code>.6</code>), whose few strong lines carry a large part of the
+variance.</li>
+</ul>
+<p>Spectrograms (windows sliding along n, log power) show what happens
+at the end of the preperiod.</p>
+<p><a href="results/transition_.354.png"><img
+src="results/transition_.354.png"
+alt=".354: broadband, then a sudden comb" /></a> <a
+href="results/transition_.354.png">enlarge: transition_.354.png</a></p>
+<p><code>.354</code> (p = 1,180, preperiod 10,061,916) is broadband with
+faint lines for ten million values, then switches within one window to
+the pure comb of period 1,180.</p>
+<p><a href="results/transition_.376.png"><img
+src="results/transition_.376.png"
+alt=".376: periodic long before the preperiod ends" /></a> <a
+href="results/transition_.376.png">enlarge: transition_.376.png</a></p>
+<p><code>.376</code> (p = 4) is broadband up to about n ≈ 1.3·10⁶, then
+periodic with only scattered exceptions until its last exceptional value
+at 2,268,247.</p>
+<p><a href="results/prelock.png"><img src="results/prelock.png"
+alt="comb share across the end of the preperiod" /></a> <a
+href="results/prelock.png">enlarge: prelock.png</a></p>
+<p>The comb share separates two kinds of preperiod
+(<code>results/prelock.txt</code>).</p>
+<ul>
+<li><strong>Sudden lock:</strong> <code>.354</code>, <code>4.406</code>,
+<code>.56</code>, <code>.356</code>, <code>.054</code> and
+<code>.104</code>. Up to the very end of the preperiod, the comb share
+stays at the chance level 1/k: the median over the preperiod windows is
+0.019 against 1/64 = 0.016 for <code>.354</code>, and 0.016 against
+0.016 for <code>4.406</code>. For <code>.054</code> and
+<code>.104</code> (k = 2) it is 0.499–0.500 against 0.5. Then it jumps
+to 1 within one or two windows. In these games the spectrum gives no
+warning of the period. The only precursor is <code>.56</code>, in the
+last ~10 % of its preperiod.</li>
+<li><strong>Early lock:</strong> <code>.376</code>, <code>.127</code>,
+<code>4.364</code> and <code>.45</code>. The comb share reaches 1 well
+before the preperiod formally ends: <code>.376</code> at 0.6·pre,
+<code>4.364</code> almost at once. The preperiod is then a periodic
+sequence with a few late exceptions, mostly rare values in the sense of
+the sparse space.</li>
+</ul>
+<p>For the long-period games, the local spectrum does not change at all
+at the end of the preperiod (<code>.104</code> below; <code>.054</code>
+and <code>.454</code> are in <code>results/</code>). A window of 2.6·10⁵
+values cannot tell a period of 1.2·10⁷ from aperiodicity, and the weak
+lines (0.15, 0.175, 0.25) run straight through.</p>
+<p><a href="results/transition_.104.png"><img
+src="results/transition_.104.png"
+alt=".104: nothing happens locally" /></a> <a
+href="results/transition_.104.png">enlarge: transition_.104.png</a></p>
+<h3 id="2-partly-solved-and-open-games-officers-like-line-spectra">2.
+Partly solved and open games: Officers-like line spectra</h3>
+<p><a href="results/gallery_partial.png"><img
+src="results/gallery_partial.png"
+alt="Spectra of 16 partly solved and open games" /></a> <a
+href="results/gallery_partial.png">enlarge: gallery_partial.png</a></p>
+<p>Most unsolved games have a few <strong>sharp lines on a flat
+floor</strong>, like Officers.</p>
+<ul>
+<li><strong>Treblecross:</strong> <code>.007</code> has a dominant line
+at f = 0.18541 with 39 % of the variance.</li>
+<li><strong>Other single-line games:</strong> <code>.004</code>
+(0.1349), <code>.114</code> (0.4664), <code>.371</code> (0.4614) and
+<code>.143</code> (0.2971, with 64 % of the variance in one line).</li>
+<li><strong>Open games:</strong> the eight "?" games (<code>.024</code>,
+<code>.06</code>, <code>.414</code>, …) have the strongest lines of all.
+Their line share has a median of 0.63, and <code>.024</code> reaches
+0.78 with 60 % in the line at 0.3952.</li>
+<li><strong>Exceptions:</strong>
+<ul>
+<li><code>.14</code>: lines at 1/3 and on a 1/30 comb, together with
+broad bumps on the same comb.</li>
+<li><code>.205</code>: a broadened line near 0.30.</li>
+<li><code>.364</code>: no line above the detection threshold at all, a
+white spectrum.</li>
+</ul></li>
+</ul>
+<p><a href="results/share.png"><img src="results/share.png"
+alt="line share and rare values" /></a> <a
+href="results/share.png">enlarge: share.png</a></p>
+<ul>
+<li><strong>Lines are strong where the sparse set is large (left
+panel).</strong> Among the 56 partly solved games with a complete rare
+set, the line share rises with the number of rare values. The Spearman
+correlation is ρ = 0.74 (p = 8·10⁻¹¹), and over all 74 unsolved games
+line share against log(max G) gives ρ = 0.50. The median line share is
+0.37 for "final" games, 0.47 for "growing" ones and 0.63 for the open
+games, which have more than 10⁸ rare values. Games with few rare values
+(tens to hundreds) and small values, such as <code>4.045</code>,
+<code>4.044</code>, <code>.416</code>, <code>.174</code> and
+<code>.364</code>, are close to white, like the long-preperiod solved
+games. A plausible reading: few rare values means G(n) is mostly a mex
+over XORs with a sparse, irregular set, which whitens the sequence. With
+many rare values the sequence is organised by a few quasi-periodic
+components, as in Officers.</li>
+<li><strong>The lines fade with n (middle panel).</strong> For 34 of the
+36 unsolved games computed to 2²⁴, the line share is lower in [2²³, 2²⁴)
+than in [2¹⁹, 2²⁰); the median ratio is 0.95. Most drop only slightly,
+but some lose most of their lines: <code>4.324</code> 0.16 → 0.07,
+<code>4.367</code> 0.14 → 0.03, <code>.174</code> 0.12 → 0.05,
+<code>4.045</code> 0.07 → 0.01. Officers is stable (0.34 → 0.35),
+consistent with the stationary line shares found up to 2·10⁹ in the
+Officers analysis.</li>
+<li><strong>The strongest line clusters near 0.30 (right
+panel).</strong> 17 of 73 unsolved games have their strongest line in
+[0.28, 0.32). A uniform spread over the observed range 0.1–0.5 would put
+about 7 there; the binomial probability of 17 or more is about 10⁻³. The
+cluster includes Officers' f0 = 0.3036, <code>.342</code>,
+<code>.207</code>, <code>.205</code>, <code>.74</code>,
+<code>4.007</code>, <code>.162</code> and <code>.264</code>. Whether
+this is more than a coincidence of similar rules is open.</li>
+</ul>
+<p><a href="results/fingerprints.png"><img
+src="results/fingerprints.png" alt="spectral fingerprints" /></a> <a
+href="results/fingerprints.png">enlarge: fingerprints.png</a></p>
+<p>The fingerprint plot shows every game's spectrum as one row (log
+power, bins of 1/2048), grouped as solved, partly solved and open, each
+sorted by line share. The periodic solved games are white combs. The
+long-preperiod games and the "few rare values" games are nearly uniform
+rows. The open games and the top of the partly solved group show a few
+dark lines.</p>
+<h3 id="3-walsh-spectrum-over-the-value-group-walshpy">3. Walsh spectrum
+over the value group (<code>walsh.py</code>)</h3>
+<p>The Fourier analysis above runs over the heap size n. The values form
+a group too, the 𝔽₂-vector space of bit strings with XOR (see
+<code>notes/algebraic_structures.md</code>), and its characters are</p>
+<pre><code>χ_m(v) = (−1)^popcount(v &amp; m)      for every mask m.</code></pre>
+<p>Flammenkamp's sparse spaces are exactly such characters. A value is
+rare when popcount(G(n) &amp; m) is even, so in a type-0 sparse space
+the plain mean of χ_m(G(n)) is almost −1. In a type-1 space, where the
+rare class depends on the parity of n, the mean of the twisted character
+(−1)ⁿ·χ_m(G(n)) is almost ±1. One fast Walsh–Hadamard transform of the
+value histogram gives all 2ᵏ means at once: for all n, and for even n
+minus odd n. The window is the second half of the computed values; the
+table is in <code>results/walsh.txt</code>.</p>
+<p><a href="results/walsh.png"><img src="results/walsh.png"
+alt="Walsh spectrum" /></a> <a href="results/walsh.png">enlarge:
+walsh.png</a></p>
+<ul>
+<li><strong>Flammenkamp's bitmasks are recovered.</strong> Every type-0
+game with a known bitmask sits at the right edge (mean −1.0000 for,
+e.g., <code>.6</code> with <code>0x1ee</code>, <code>.007</code> with
+<code>0x7b8</code>, <code>.14</code>, <code>.364</code>). Every type-1
+game sits at the top (|twisted mean| = 1.0000 for <code>.104</code>,
+<code>.106</code>, <code>.142</code>, <code>.204</code>,
+<code>.205</code>, <code>.207</code>, <code>.324</code>; 0.9997 for
+<code>.126</code>). His mask is the single best character in 58 of 66
+partly solved games and most solved games. Where it is not, several
+masks tie at −1.0000 and his is among them (Grundy's game,
+<code>.376</code>, <code>.56</code>, <code>4.344</code>, …).
+<code>.163</code>, <code>.334</code> and <code>.371</code>, whose rare
+sets are large or still growing, have only weak biases (−0.2 to −0.4) in
+this window. <code>.005</code> (type 1) reaches 0.97 with
+<code>0x257</code>, against 0.88 for Flammenkamp's mask
+(<code>0x317</code> here). Why it differs is not explained yet; possibly
+a different offset t.</li>
+<li><strong>Weak sparse spaces show directly.</strong> Games with large
+rare sets (<code>.004</code>, <code>.006</code>, <code>.224</code>,
+<code>.164</code>, <code>.604</code>) have a best mean of only −0.85 to
+−0.27. The value (1 + mean)/2 is the share of rare values in the
+window.</li>
+<li><strong>No hidden sparse space in the open games.</strong> For the
+eight "?" games the best plain characters reach only −0.28 to −0.70, and
+they are high-bit masks (<code>0x780</code>, <code>0x1c00</code>, …).
+They pick up the magnitude of the values, not a parity structure. All
+twisted means are at the noise level (|mean| ≤ 0.006, the standard error
+for 5·10⁵ values is 0.0014). The same holds for characters on the low 8
+bits twisted by (−1)^⌊n/2⌋ and (−1)^⌊n/4⌋ (|mean| ≤ 0.005). So whatever
+structure the open games have, it is not a linear 𝔽₂-character of the
+values, not even one twisted by n mod 2, 4 or 8, at least in [2¹⁹,
+2²⁰).</li>
+</ul>
+<h3 id="4-misère-quotients-misere_allsh-miserepy">4. Misère quotients
+(<code>misere_all.sh</code>, <code>misere.py</code>)</h3>
+<p>Siegel's MisereSolver (2.1.1, from the local CGSuite) was run on
+every game. Solved games had a 600 s limit and the others 120 s, at nice
+19. It computes the misère quotient Q_h of the heaps up to h, raises h
+until the quotient stops changing, then proves stability. The table is
+in <code>results/misere.txt</code>.</p>
+<p><a href="results/misere.png"><img src="results/misere.png"
+alt="Misère quotients" /></a> <a href="results/misere.png">enlarge:
+misere.png</a></p>
+<ul>
+<li><p><strong>Only 2 of 93 quotients were found within the time
+limits</strong>, both for solved games:</p>
+<ul>
+<li><code>.156</code>: |Q| = 34, |P| = 2, <strong>tame</strong>,
+verified up to heap 11,489.</li>
+<li><code>.644</code>: |Q| = 172, |P| = 7, <strong>wild</strong>,
+verified up to heap 11,099.</li>
+</ul>
+<p>For comparison, Kayles (<code>.77</code>, not in the table) gives |Q|
+= 40, |P| = 9 in 0.07 s. Grundy's game was left out because it is not an
+octal code.</p></li>
+<li><p><strong>Periodic in normal play does not mean small in misère
+play.</strong> <code>.45</code> has normal period 20 and a 498-value
+preperiod, yet its partial quotients grow past |Q_h| = 550 at h = 26.
+The candidates the solver tried exceed 50,000 elements. The same happens
+for <code>.127</code> and <code>.376</code> (period 4). Normal-play
+simplicity says nothing about the misère monoid.</p></li>
+<li><p><strong>Candidates for a finite quotient</strong> are the games
+whose partial quotient stayed unchanged over a long range of heaps:</p>
+<ul>
+<li><code>.56</code>: |Q_h| = 130, unchanged up to h = 22,778;</li>
+<li><code>4.064</code>: 144, unchanged up to h = 236.</li>
+</ul>
+<p>They are worth a longer run. <code>.414</code>, <code>.764</code>,
+<code>4.007</code> and <code>.744</code> also stay unchanged for
+thousands of heaps, but at |Q_h| ≈ 2ⁿ + small, doubling each time. That
+looks like quotients that grow with the values, i.e. infinite
+ones.</p></li>
+<li><p><strong>The partial quotients grow fast for almost all
+games.</strong> The median heap up to which Q_h was stable is about 20,
+with |Q_h| typically in the hundreds to thousands. No relation to the
+normal-play line share or to the rare-value count is visible. Whether
+these quotients are infinite or just large is beyond a 2-minute
+run.</p></li>
+</ul>
+<h2 id="conclusions">Conclusions</h2>
+<ul>
+<li><strong>The spectrum shows periodicity only once it has
+happened.</strong> In 6 of 10 solved games with a measurable preperiod,
+the power on the final period's comb stays at chance level until the
+preperiod ends. A Fourier look at a still-unsolved game therefore cannot
+predict a period. It can at most detect one that has already started, by
+the comb share for a candidate p, which is what the period search does
+in the time domain anyway.</li>
+<li><strong>The games split into two spectral types.</strong>
+<ul>
+<li>"White" games: few rare values, small values. This type includes the
+long-preperiod solved games <code>.454</code>, <code>.106</code>,
+<code>4.404</code>, <code>.104</code> and <code>.054</code>, and
+unsolved games such as <code>.364</code>, <code>4.044</code> and
+<code>4.045</code>.</li>
+<li>"Line" games: many rare values, large values, a few strong
+quasi-periodic lines. This type includes <code>.6</code>,
+<code>.007</code>, <code>.004</code>, <code>.114</code>,
+<code>.143</code> and all open games. The solved games with periods
+beyond 10⁸ are all of the white type. That is weak evidence that
+white-type unsolved games are the better candidates for an eventual
+period.</li>
+</ul></li>
+<li><strong>Most unsolved line games lose line share slowly with n;
+Officers does not.</strong></li>
+<li><strong>The algebra over the values gives what the Fourier analysis
+over n cannot.</strong> The Walsh spectrum recovers every known sparse
+space with a single coefficient at ±1. It finds none in the open games:
+their structure, if any, is not a linear character of the values.</li>
+<li><strong>Misère play is much harder.</strong> Only <code>.156</code>
+(tame, |Q| = 34) and <code>.644</code> (|Q| = 172) gave finite quotients
+within 10 minutes. <code>.56</code> and <code>4.064</code> are the next
+candidates.</li>
+</ul>
+<h2 id="reproduce">Reproduce</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span>                      <span class="co"># compute_game (links ../../octal.c)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./compute_all.sh</span>          <span class="co"># data/g_&lt;code&gt;.npy for all 94 games (~1 h, log in data/compute.log)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./compute_long.sh</span>         <span class="co"># .054, .104 to 2.5e8 and .454 to 4e8 (~3 min)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> spectra.py <span class="op">&gt;</span> results/spectra.txt</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> prelock.py <span class="op">&gt;</span> results/prelock.txt</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> plots.py          <span class="co"># all figures in results/</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> walsh.py          <span class="co"># Walsh spectrum (seconds)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./misere_all.sh</span>           <span class="co"># MisereSolver on all games (~2.5 h with JOBS=2, nice 19)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> misere.py</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ex">pandoc</span> README.md <span class="at">-f</span> gfm <span class="at">-s</span> <span class="at">-o</span> README.html <span class="at">-H</span> zoom.html <span class="dt">\</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">--metadata</span> pagetitle=<span class="st">&quot;Fourier, Walsh and misère analysis of Flammenkamp&#39;s octal games&quot;</span></span></code></pre></div>
+<p><code>README.pdf</code> (for Okular) is built with
+<code>pandoc README.md -f gfm -o README.pdf --pdf-engine=xelatex -V mainfont="DejaVu Serif" -V monofont="DejaVu Sans Mono" -V geometry:margin=2cm -V fontsize=10pt -V colorlinks=true</code>.
+Its figures are at full resolution, so zooming in Okular works, and
+clicking a figure opens the PNG. <code>README.html</code> is the same
+report. Clicking a figure enlarges it in the page; a second click shows
+it at full resolution (200 dpi); Esc closes it. In the Markdown version
+each figure links to its PNG.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>games.py</code></td>
+<td>the game list from <code>data/flammenkamp_tables.json</code>
+(Flammenkamp's Tables 1–3, parsed 2026-12-11)</td>
+</tr>
+<tr>
+<td><code>compute_game.c</code></td>
+<td><code>./compute_game CODE N out.npy [rare|blocked] [threads]</code></td>
+</tr>
+<tr>
+<td><code>results/spectra.json</code>, <code>.txt</code></td>
+<td>line share, n90, rank, the 12 strongest lines with their integer
+relations, per game and window</td>
+</tr>
+<tr>
+<td><code>results/prelock.json</code>, <code>.txt</code></td>
+<td>comb share per window, solved games</td>
+</tr>
+<tr>
+<td><code>results/walsh.json</code>, <code>.txt</code></td>
+<td>best plain and twisted Walsh characters per game, with Flammenkamp's
+mask</td>
+</tr>
+<tr>
+<td><code>data/misere/&lt;code&gt;.txt</code>,
+<code>results/misere.json</code>, <code>.txt</code></td>
+<td>MisereSolver output, quotient sizes and the growth of Q_h</td>
+</tr>
+<tr>
+<td><code>results/*.png</code></td>
+<td>the figures above, plus transitions of <code>.127</code>,
+<code>.16</code>, <code>.56</code>, <code>.054</code>,
+<code>.454</code></td>
+</tr>
+</tbody>
+</table>
+<p>Caveats:</p>
+<ul>
+<li>The line share depends on resolution: broadened lines, as in
+Officers, spread over more bins than the ±16-bin merge. Compare games
+only within the same window, as done here.</li>
+<li>38 of the 74 unsolved games could only be computed to 2²⁰ in this
+run.</li>
+<li>The rank measure is rough: it is capped at 4 and depends on the
+tolerance.</li>
+</ul>
+</body>
+</html>

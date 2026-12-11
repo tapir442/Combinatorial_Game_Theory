@@ -1,0 +1,116 @@
+1 1 1 1 
+
+--- Presentation Changing at Heap 5 ---
+
+Tried: |Q| = 2, |P| = 1; Success!
+
+
+=== Presentation Changed at Heap 5 ===
+
+(Q,P) = T1
+
+|Q| = 2; |P| = 1
+
+Phi = 1 1 1 1 1 a a a a 
+
+--- Presentation Changing at Heap 9 ---
+
+Tried: |Q| = 6, |P| = 2; Success!
+
+
+=== Presentation Changed at Heap 9 ===
+
+(Q,P) = T2
+
+|Q| = 6; |P| = 2
+
+Phi = 1 1 1 1 1 a a a a b b b 1 ab ab ab a a a a 1 
+
+--- Presentation Changing at Heap 21 ---
+
+Tried: |Q| = 12, |P| = 3; Success!
+
+
+=== Presentation Changed at Heap 21 ===
+
+Q = <a,b,c | a2=1,b3=b,c2=1>; P = {a,b2,ac}
+
+|Q| = 12; |P| = 3
+
+Phi = 1 1 1 1 1 a a a a b b b 1 ab ab ab a a a a 1 c c 
+
+--- Presentation Changing at Heap 23 ---
+
+Tried: |Q| = 12, |P| = 3; Failure = [5,9,9,9,23]
+Tried: |Q| = 40, |P| = 7; Failure = [5,10,10,10,23]
+Tried: |Q| = 40, |P| = 7; Failure = [5,11,11,11,23]
+Tried: |Q| = 40, |P| = 7; Failure = [13,13,13,23]
+Tried: |Q| = 40, |P| = 6; Failure = [14,14,14,23]
+Tried: |Q| = 40, |P| = 6; Failure = [15,15,15,23]
+Tried: |Q| = 24, |P| = 5; Success!
+
+
+=== Presentation Changed at Heap 23 ===
+
+Q = <a,b,c,d | a2=1,b4=b2,c2=1,b2d=ab3,d2=1>; P = {a,b2,ac,ad,acd}
+
+|Q| = 24; |P| = 5
+
+Phi = 1 1 1 1 1 a a a a b b b 1 ab ab ab a a a a 1 c c d ab ab ab ad b b b c c c 1 ac ac ac ad b b b d ab ab ab ac ac b2 a ab2 ab2 ab2 d ab ab ab ad b b 
+
+--- Presentation Changing at Heap 60 ---
+
+Tried: |Q| = 48, |P| = 9; Failure = [9,21,21,23,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,22,22,23,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,31,31,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,32,32,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,33,33,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,35,35,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,36,36,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,37,37,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,46,46,60]
+Tried: |Q| = 88, |P| = 16; Failure = [9,23,47,47,60]
+Tried: |Q| = 68, |P| = 12; Failure = [5,9,23,60,60]
+Tried: |Q| = 88, |P| = 14; Failure = [5,10,23,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,11,23,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [13,23,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [14,23,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [15,23,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,24,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,25,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,26,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,28,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,29,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,30,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,39,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,40,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,41,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,43,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,44,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,45,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,54,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,55,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [23,56,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,58,60,60]
+Tried: |Q| = 88, |P| = 13; Failure = [5,23,59,60,60]
+Tried: |Q| = 64, |P| = 11; Failure = [21,60,60,60]
+Tried: |Q| = 64, |P| = 10; Success!
+
+
+=== Presentation Changed at Heap 60 ===
+
+Q = <a,b,c,d,e | a2=1,b4=b2,b2c2=b2,c3=c,b2d=ab3,d2=1,b3ce=bce,bc2e=b3e,bcde=ab2ce,b2e2=e2,c2e2=e2,de2=abe2,e3=ce2>; P = {a,b2,ac,ac2,ad,acd,ac2d,bce,bde,e2}
+
+|Q| = 64; |P| = 10
+
+Phi = 1 1 1 1 1 a a a a b b b 1 ab ab ab a a a a 1 c c d ab ab ab ad b b b c c c 1 ac ac ac ad b b b d ab ab ab ac ac b2 a ab2 ab2 ab2 d ab ab ab ad b b e 
+
+--- Presentation Changing at Heap 61 ---
+
+Tried: |Q| = 248, |P| = 36; Failure = [5,9,21,27,61]
+Tried: |Q| = 496, |P| = 81; Failure = [5,9,21,23,23,27,61]
+Tried: |Q| = 1280, |P| = 187; Failure = [35,61]
+Tried: |Q| = 3600, |P| = 566; Failure = [5,9,9,9,9,35,61]
+Tried: |Q| = 6824, |P| = 902; Failure = [5,10,10,10,10,35,61]
+Tried: |Q| = 8376, |P| = 1055; Failure = [5,11,11,11,11,35,61]
+Tried: |Q| = 8376, |P| = 1055; Failure = [5,13,13,13,13,35,61]

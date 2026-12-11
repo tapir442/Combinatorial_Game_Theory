@@ -1,0 +1,148 @@
+         W24: share=1.000 lines=10 n90=5 rank=1
+.45      solved   W20 low=0.000 share=1.000 lines=   10 n90=   5 rank=1 unexpl=0 top=0.346 grid=1.0
+         W24: share=1.000 lines=174 n90=57 rank=3
+.156     solved   W20 low=0.000 share=1.000 lines=  174 n90=  57 rank=3 unexpl=0 top=0.240 grid=1.0
+         W24: share=1.000 lines=74 n90=21 rank=2
+.055     solved   W20 low=0.000 share=1.000 lines=   74 n90=  21 rank=2 unexpl=0 top=0.383 grid=1.0
+         W24: share=1.000 lines=215 n90=42 rank=4
+.644     solved   W20 low=0.000 share=1.000 lines=  215 n90=  42 rank=4 unexpl=0 top=0.509 grid=1.0
+         W24: share=1.000 lines=69 n90=7 rank=3
+.356     solved   W20 low=0.000 share=1.000 lines=   69 n90=   7 rank=3 unexpl=0 top=0.495 grid=1.0
+.165     solved   W20 low=0.000 share=1.000 lines=  706 n90=  55 rank=2 unexpl=0 top=0.205 grid=1.0
+         W24: share=1.000 lines=2 n90=1 rank=0
+.127     solved   W20 low=0.000 share=1.000 lines=    2 n90=   1 rank=0 unexpl=0 top=0.923 grid=1.0
+         W24: share=1.000 lines=72 n90=31 rank=2
+.56      solved   W20 low=0.000 share=1.000 lines=   72 n90=  31 rank=2 unexpl=0 top=0.221 grid=1.0
+         W24: share=0.853 lines=7437 n90=2067 rank=4
+.16      solved   W20 low=0.000 share=0.807 lines= 1527 n90= 200 rank=4 unexpl=0 top=0.104 grid=1.0
+         W24: share=1.000 lines=2 n90=1 rank=0
+.376     solved   W20 low=0.005 share=0.308 lines=   23 n90=   6 rank=3 unexpl=0 top=0.116 grid=0.08695652173913043
+         W24: share=0.000 lines=0 n90=0 rank=0
+.454     solved   W20 low=0.002 share=0.032 lines=   32 n90=  26 rank=4 unexpl=0 top=0.003 grid=-
+         W24: share=0.083 lines=51 n90=33 rank=4
+.104     solved   W20 low=0.002 share=0.262 lines=  135 n90=  68 rank=4 unexpl=0 top=0.062 grid=-
+         W24: share=0.002 lines=1 n90=1 rank=0
+.106     solved   W20 low=0.002 share=0.011 lines=   14 n90=  12 rank=4 unexpl=0 top=0.003 grid=-
+         W24: share=0.135 lines=160 n90=79 rank=4
+.054     solved   W20 low=0.006 share=0.427 lines=  183 n90=  88 rank=4 unexpl=0 top=0.062 grid=-
+         W24: share=0.986 lines=652 n90=198 rank=3
+.354     solved   W20 low=0.001 share=0.463 lines=  244 n90=  96 rank=4 unexpl=0 top=0.219 grid=0.025
+         W24: share=0.990 lines=6210 n90=2601 rank=4
+4.064    solved   W20 low=0.001 share=0.990 lines= 6210 n90=2601 rank=3 unexpl=0 top=0.038 grid=1.0
+         W24: share=1.000 lines=25 n90=4 rank=2
+4.344    solved   W20 low=0.000 share=1.000 lines=   25 n90=   4 rank=2 unexpl=0 top=0.690 grid=1.0
+4.364    solved   W20 low=0.000 share=1.000 lines=   31 n90=  13 rank=2 unexpl=0 top=0.208 grid=1.0
+         W24: share=1.000 lines=22 n90=7 rank=1
+4.406    solved   W20 low=0.000 share=1.000 lines=   22 n90=   7 rank=1 unexpl=0 top=0.338 grid=1.0
+         W24: share=0.005 lines=14 n90=11 rank=4
+4.404    solved   W20 low=0.005 share=0.033 lines=   16 n90=  12 rank=4 unexpl=0 top=0.007 grid=0.0
+.004     partial  W20 low=0.072 share=0.571 lines=   82 n90=  16 rank=3 unexpl=0 top=0.333 grid=-
+.005     partial  W20 low=0.050 share=0.431 lines=   30 n90=   4 rank=4 unexpl=0 top=0.332 grid=-
+.006     partial  W20 low=0.027 share=0.658 lines=   86 n90=   8 rank=4 unexpl=0 top=0.471 grid=-
+.007     partial  W20 low=0.085 share=0.625 lines=   69 n90=   5 rank=3 unexpl=0 top=0.393 grid=-
+         W24: share=0.411 lines=356 n90=19 rank=4
+.014     partial  W20 low=0.052 share=0.430 lines=   82 n90=  11 rank=4 unexpl=0 top=0.269 grid=-
+         W24: share=0.387 lines=294 n90=48 rank=4
+.015     partial  W20 low=0.024 share=0.427 lines=   90 n90=  21 rank=4 unexpl=0 top=0.181 grid=-
+.016     partial  W20 low=0.099 share=0.548 lines=   55 n90=   8 rank=3 unexpl=0 top=0.314 grid=-
+.024     open     W20 low=0.132 share=0.775 lines=   71 n90=   3 rank=3 unexpl=0 top=0.604 grid=-
+.026     open     W20 low=0.052 share=0.621 lines=   79 n90=  12 rank=4 unexpl=0 top=0.301 grid=-
+         W24: share=0.359 lines=182 n90=10 rank=4
+.034     partial  W20 low=0.007 share=0.374 lines=   78 n90=   8 rank=4 unexpl=0 top=0.137 grid=-
+.06      open     W20 low=0.109 share=0.646 lines=   89 n90=   5 rank=3 unexpl=0 top=0.470 grid=-
+.064     partial  W20 low=0.119 share=0.397 lines=   41 n90=   6 rank=4 unexpl=0 top=0.178 grid=-
+.114     partial  W20 low=0.081 share=0.665 lines=   40 n90=   3 rank=3 unexpl=0 top=0.487 grid=-
+.125     partial  W20 low=0.060 share=0.457 lines=  103 n90=  23 rank=4 unexpl=0 top=0.167 grid=-
+.126     partial  W20 low=0.004 share=0.484 lines=   29 n90=   3 rank=3 unexpl=0 top=0.252 grid=-
+.135     open     W20 low=0.055 share=0.551 lines=  100 n90=  17 rank=4 unexpl=0 top=0.182 grid=-
+.136     open     W20 low=0.037 share=0.666 lines=  128 n90=  15 rank=4 unexpl=0 top=0.375 grid=-
+         W24: share=0.592 lines=62 n90=1 rank=4
+.14      partial  W20 low=0.016 share=0.683 lines=  139 n90=  10 rank=3 unexpl=0 top=0.568 grid=-
+         W24: share=0.280 lines=110 n90=9 rank=4
+.142     partial  W20 low=0.093 share=0.289 lines=   36 n90=   8 rank=4 unexpl=0 top=0.121 grid=-
+.143     partial  W20 low=0.016 share=0.804 lines=  126 n90=   3 rank=4 unexpl=0 top=0.636 grid=-
+.146     partial  W20 low=0.103 share=0.398 lines=   57 n90=  11 rank=4 unexpl=0 top=0.161 grid=-
+         W24: share=0.145 lines=74 n90=7 rank=4
+.161     partial  W20 low=0.001 share=0.151 lines=   20 n90=   3 rank=4 unexpl=0 top=0.082 grid=-
+.162     partial  W20 low=0.085 share=0.545 lines=  125 n90=  28 rank=3 unexpl=0 top=0.194 grid=-
+.163     partial  W20 low=0.116 share=0.493 lines=   35 n90=   6 rank=3 unexpl=0 top=0.269 grid=-
+.164     partial  W20 low=0.039 share=0.330 lines=   69 n90=  22 rank=4 unexpl=0 top=0.108 grid=-
+         W24: share=0.167 lines=71 n90=34 rank=4
+.166     partial  W20 low=0.049 share=0.212 lines=   29 n90=   9 rank=4 unexpl=0 top=0.053 grid=-
+         W24: share=0.202 lines=307 n90=143 rank=4
+.167     partial  W20 low=0.003 share=0.268 lines=   85 n90=  37 rank=4 unexpl=0 top=0.063 grid=-
+         W24: share=0.449 lines=119 n90=19 rank=4
+.172     partial  W20 low=0.049 share=0.494 lines=   73 n90=  15 rank=4 unexpl=0 top=0.265 grid=-
+         W24: share=0.054 lines=44 n90=32 rank=4
+.174     partial  W20 low=0.001 share=0.123 lines=   33 n90=  17 rank=4 unexpl=0 top=0.028 grid=-
+         W24: share=0.471 lines=138 n90=13 rank=4
+.204     partial  W20 low=0.050 share=0.498 lines=   55 n90=   6 rank=3 unexpl=0 top=0.214 grid=-
+         W24: share=0.208 lines=352 n90=213 rank=4
+.205     partial  W20 low=0.003 share=0.276 lines=   57 n90=  30 rank=4 unexpl=0 top=0.047 grid=-
+.206     partial  W20 low=0.062 share=0.422 lines=   36 n90=   7 rank=4 unexpl=0 top=0.246 grid=-
+         W24: share=0.203 lines=170 n90=35 rank=4
+.207     partial  W20 low=0.001 share=0.213 lines=   24 n90=   5 rank=3 unexpl=0 top=0.108 grid=-
+.224     partial  W20 low=0.048 share=0.687 lines=   86 n90=   9 rank=4 unexpl=0 top=0.490 grid=-
+.244     partial  W20 low=0.026 share=0.654 lines=   78 n90=   6 rank=4 unexpl=0 top=0.517 grid=-
+         W24: share=0.134 lines=157 n90=43 rank=4
+.245     partial  W20 low=0.001 share=0.140 lines=   16 n90=   4 rank=4 unexpl=0 top=0.111 grid=-
+         W24: share=0.527 lines=173 n90=6 rank=4
+.264     partial  W20 low=0.064 share=0.528 lines=   75 n90=   6 rank=4 unexpl=0 top=0.302 grid=-
+.314     partial  W20 low=0.155 share=0.555 lines=   62 n90=   8 rank=4 unexpl=0 top=0.327 grid=-
+         W24: share=0.230 lines=275 n90=80 rank=4
+.324     partial  W20 low=0.001 share=0.251 lines=   36 n90=   8 rank=4 unexpl=0 top=0.139 grid=-
+.334     partial  W20 low=0.094 share=0.620 lines=  132 n90=  19 rank=4 unexpl=0 top=0.318 grid=-
+         W24: share=0.431 lines=213 n90=21 rank=4
+.336     partial  W20 low=0.023 share=0.438 lines=   46 n90=   8 rank=4 unexpl=0 top=0.175 grid=-
+.342     open     W20 low=0.084 share=0.704 lines=  116 n90=  10 rank=3 unexpl=0 top=0.376 grid=-
+.344     partial  W20 low=0.159 share=0.560 lines=   36 n90=   3 rank=2 unexpl=0 top=0.419 grid=-
+.346     open     W20 low=0.032 share=0.508 lines=   76 n90=  13 rank=4 unexpl=0 top=0.160 grid=-
+         W24: share=0.206 lines=90 n90=7 rank=4
+.36      partial  W20 low=0.006 share=0.207 lines=   23 n90=   3 rank=4 unexpl=0 top=0.126 grid=-
+         W24: share=0.492 lines=458 n90=73 rank=4
+.362     partial  W20 low=0.042 share=0.520 lines=   95 n90=  20 rank=4 unexpl=0 top=0.232 grid=-
+         W24: share=0.000 lines=0 n90=0 rank=0
+.364     partial  W20 low=0.000 share=0.000 lines=    0 n90=   0 rank=0 unexpl=0 top=0.000 grid=-
+         W24: share=0.111 lines=112 n90=35 rank=4
+.366     partial  W20 low=0.004 share=0.123 lines=   27 n90=   8 rank=4 unexpl=0 top=0.035 grid=-
+.371     partial  W20 low=0.057 share=0.762 lines=   62 n90=   3 rank=3 unexpl=0 top=0.517 grid=-
+         W24: share=0.132 lines=115 n90=25 rank=4
+.374     partial  W20 low=0.000 share=0.135 lines=   14 n90=   4 rank=3 unexpl=0 top=0.104 grid=-
+         W24: share=0.262 lines=178 n90=33 rank=4
+.404     partial  W20 low=0.002 share=0.281 lines=   32 n90=   6 rank=4 unexpl=0 top=0.172 grid=-
+.414     open     W20 low=0.031 share=0.590 lines=   87 n90=  12 rank=3 unexpl=0 top=0.374 grid=-
+         W24: share=0.081 lines=40 n90=3 rank=4
+.416     partial  W20 low=0.000 share=0.082 lines=    8 n90=   2 rank=4 unexpl=0 top=0.060 grid=-
+         W24: share=0.192 lines=459 n90=225 rank=4
+.444     partial  W20 low=0.003 share=0.230 lines=   72 n90=  33 rank=4 unexpl=0 top=0.049 grid=-
+.564     partial  W20 low=0.024 share=0.122 lines=   10 n90=   2 rank=3 unexpl=0 top=0.066 grid=-
+         W24: share=0.350 lines=73 n90=3 rank=4
+.6       partial  W20 low=0.011 share=0.343 lines=   34 n90=   3 rank=4 unexpl=0 top=0.257 grid=-
+.604     partial  W20 low=0.245 share=0.382 lines=   92 n90=  22 rank=4 unexpl=0 top=0.180 grid=-
+.606     partial  W20 low=0.048 share=0.648 lines=   54 n90=   4 rank=3 unexpl=0 top=0.448 grid=-
+         W24: share=0.285 lines=170 n90=26 rank=4
+.64      partial  W20 low=0.004 share=0.296 lines=   48 n90=  10 rank=4 unexpl=0 top=0.101 grid=-
+         W24: share=0.464 lines=314 n90=15 rank=4
+.74      partial  W20 low=0.035 share=0.473 lines=   78 n90=   7 rank=4 unexpl=0 top=0.207 grid=-
+         W24: share=0.331 lines=138 n90=23 rank=4
+.744     partial  W20 low=0.044 share=0.349 lines=   35 n90=   7 rank=4 unexpl=0 top=0.100 grid=-
+.76      partial  W20 low=0.088 share=0.485 lines=   73 n90=  13 rank=4 unexpl=0 top=0.284 grid=-
+.764     partial  W20 low=0.007 share=0.259 lines=   21 n90=   4 rank=4 unexpl=0 top=0.104 grid=-
+         W24: share=0.158 lines=122 n90=13 rank=4
+.774     partial  W20 low=0.000 share=0.167 lines=   19 n90=   2 rank=4 unexpl=1 top=0.143 grid=-
+         W24: share=0.358 lines=67 n90=2 rank=4
+.776     partial  W20 low=0.000 share=0.359 lines=    5 n90=   1 rank=3 unexpl=0 top=0.338 grid=-
+4.004    partial  W20 low=0.018 share=0.547 lines=   60 n90=   7 rank=3 unexpl=0 top=0.235 grid=-
+4.007    partial  W20 low=0.034 share=0.451 lines=   53 n90=   7 rank=4 unexpl=0 top=0.195 grid=-
+4.026    partial  W20 low=0.088 share=0.355 lines=   99 n90=  29 rank=4 unexpl=0 top=0.089 grid=-
+         W24: share=0.016 lines=33 n90=20 rank=4
+4.044    partial  W20 low=0.001 share=0.020 lines=    6 n90=   4 rank=3 unexpl=0 top=0.015 grid=-
+         W24: share=0.007 lines=14 n90=9 rank=4
+4.045    partial  W20 low=0.001 share=0.070 lines=   19 n90=  12 rank=4 unexpl=0 top=0.012 grid=-
+         W24: share=0.073 lines=52 n90=25 rank=4
+4.324    partial  W20 low=0.004 share=0.156 lines=   25 n90=   8 rank=4 unexpl=0 top=0.052 grid=-
+4.327    partial  W20 low=0.012 share=0.436 lines=   37 n90=   4 rank=4 unexpl=0 top=0.237 grid=-
+         W24: share=0.030 lines=77 n90=39 rank=4
+4.367    partial  W20 low=0.012 share=0.144 lines=  147 n90= 107 rank=4 unexpl=0 top=0.012 grid=-
+         W24: share=0.419 lines=93 n90=12 rank=4
+grundy   partial  W20 low=0.049 share=0.472 lines=   76 n90=  14 rank=4 unexpl=0 top=0.257 grid=-

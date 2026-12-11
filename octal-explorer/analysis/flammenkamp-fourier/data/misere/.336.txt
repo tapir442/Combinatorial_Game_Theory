@@ -1,0 +1,172 @@
+
+
+--- Presentation Changing at Heap 1 ---
+
+Tried: |Q| = 2, |P| = 1; Success!
+
+
+=== Presentation Changed at Heap 1 ===
+
+(Q,P) = T1
+
+|Q| = 2; |P| = 1
+
+Phi = 1 a 
+
+--- Presentation Changing at Heap 2 ---
+
+Tried: |Q| = 6, |P| = 2; Success!
+
+
+=== Presentation Changed at Heap 2 ===
+
+(Q,P) = T2
+
+|Q| = 6; |P| = 2
+
+Phi = 1 a b 1 ab a b 
+
+--- Presentation Changing at Heap 7 ---
+
+Tried: |Q| = 12, |P| = 3; Success!
+
+
+=== Presentation Changed at Heap 7 ===
+
+Q = <a,b,c | a2=1,b3=b,c2=1>; P = {a,b2,ac}
+
+|Q| = 12; |P| = 3
+
+Phi = 1 a b 1 ab a b c 
+
+--- Presentation Changing at Heap 8 ---
+
+Tried: |Q| = 28, |P| = 5; Success!
+
+
+=== Presentation Changed at Heap 8 ===
+
+Q = <a,b,c,d | a2=1,b3=b,c2=1,b2d=d,d3=d2>; P = {a,b2,ac,abd,d2}
+
+|Q| = 28; |P| = 5
+
+Phi = 1 a b 1 ab a b c d 
+
+--- Presentation Changing at Heap 9 ---
+
+Tried: |Q| = 104, |P| = 18; Failure = [2,2,8,9,9]
+Tried: |Q| = 200, |P| = 29; Failure = [4,4,8,9,9]
+Tried: |Q| = 232, |P| = 32; Failure = [6,6,8,9,9]
+Tried: |Q| = 216, |P| = 29; Failure = [1,2,2,2,9,9,9]
+Tried: |Q| = 200, |P| = 26; Failure = [4,4,4,9,9,9]
+Tried: |Q| = 168, |P| = 23; Failure = [1,6,6,6,9,9,9]
+Tried: |Q| = 136, |P| = 19; Failure = [1,2,8,8,9,9,9]
+Tried: |Q| = 80, |P| = 13; Success!
+
+
+=== Presentation Changed at Heap 9 ===
+
+Q = <a,b,c,d,e | a2=1,b4=b2,c2=1,b3d=bd,b2d2=d2,d3=d2,d2e=abd2,b2e2=d2,bde2=bd2,be3=ade2,de3=abe2,e4=e2>; P = {a,b2,ac,abd,d2,e,ce,ab2ce,bcde,ae2,ace2,e3,ce3}
+
+|Q| = 80; |P| = 13
+
+Phi = 1 a b 1 ab a b c d e 
+
+--- Presentation Changing at Heap 10 ---
+
+Tried: |Q| = 184, |P| = 27; Failure = [1,2,2,9,9,10]
+Tried: |Q| = 352, |P| = 44; Failure = [1,4,4,9,9,10]
+Tried: |Q| = 544, |P| = 66; Failure = [1,6,6,9,9,10]
+Tried: |Q| = 504, |P| = 61; Failure = [2,2,2,2,7,9,9,9,10]
+Tried: |Q| = 440, |P| = 54; Failure = [4,4,4,4,7,9,9,9,10]
+Tried: |Q| = 344, |P| = 43; Failure = [6,6,6,6,7,9,9,9,10]
+Tried: |Q| = 248, |P| = 32; Failure = [2,9,9,9,9,10]
+Tried: |Q| = 288, |P| = 38; Failure = [2,9,9,9,9,9,10]
+Tried: |Q| = 288, |P| = 40; Failure = [1,2,2,2,9,9,9,10,10]
+Tried: |Q| = 600, |P| = 77; Failure = [1,2,4,4,9,9,9,10,10]
+Tried: |Q| = 600, |P| = 77; Failure = [1,2,6,6,9,9,9,10,10]
+Tried: |Q| = 312, |P| = 43; Failure = [1,2,9,10,10,10,10]
+Tried: |Q| = 248, |P| = 35; Success!
+
+
+=== Presentation Changed at Heap 10 ===
+
+Q = <a,b,c,d,e,f | a2=1,b5=b3,c2=1,b3d=bd,b2d2=d2,d3=d2,d2e=abd2,bde2=bd2,be4=ade3,de4=de2,e6=e4,b2df=df,d2f=ad2,de2f=ad2,b3e3f=bdef,e4f=ade2,b2f2=adf,df2=d2,f3=ad2>; P = {a,b2,b4,ac,abd,d2,e,ce,ab2ce,ab4ce,bcde,ae2,b2e2,b4e2,ace2,e3,ab3e3,ce3,ae4,ace4,e5,ce5,bf,b3f,adf,abcef,ab3cef,cdef,be2f,b3e2f,abce3f,f2,acef2,e2f2,ace3f2}
+
+|Q| = 248; |P| = 35
+
+Phi = 1 a b 1 ab a b c d e f 
+
+--- Presentation Changing at Heap 11 ---
+
+Tried: |Q| = 696, |P| = 99; Failure = [2,2,2,9,9,10,10,11]
+Tried: |Q| = 1680, |P| = 214; Failure = [2,4,4,9,9,10,10,11]
+Tried: |Q| = 1680, |P| = 214; Failure = [2,6,6,9,9,10,10,11]
+Tried: |Q| = 488, |P| = 68; Success!
+
+
+=== Presentation Changed at Heap 11 ===
+
+Q = <a,b,c,d,e,f,g | a2=1,b5=b3,c2=1,b3d=bd,b2d2=d2,d3=d2,d2e=abd2,bde2=bd2,be4=ade3,de4=de2,e6=e4,b2df=df,d2f=ad2,de2f=ad2,b3e3f=bdef,e4f=ade2,b4f2=b2f2,df2=d2,b2e3f2=abd2,f3=ad2,d2g=bd2,de2g=ade3,e4g=ae5,dfg=b2ef2,b2ef2g=df,g2=1>; P = {a,b2,b4,ac,abd,d2,e,ce,ab2ce,ab4ce,bcde,ae2,b2e2,b4e2,ace2,e3,ab3e3,ce3,ae4,ace4,e5,ce5,bf,b3f,adf,abcef,ab3cef,cdef,be2f,b3e2f,abce3f,f2,b2f2,acef2,ab2cef2,e2f2,b2e2f2,ace3f2,ag,acg,b2cg,b4cg,abcdg,eg,ab2eg,ab4eg,ceg,ab2deg,ae2g,ace2g,b2ce2g,b4ce2g,e3g,ab2e3g,ab4e3g,ce3g,bcfg,b3cfg,abefg,ab3efg,bce2fg,b3ce2fg,b2e3fg,cf2g,b2cf2g,aef2g,ce2f2g,ae3f2g}
+
+|Q| = 488; |P| = 68
+
+Phi = 1 a b 1 ab a b c d e f g 
+
+--- Presentation Changing at Heap 12 ---
+
+Tried: |Q| = 904, |P| = 120; Failure = [2,8,9,9,9,10,12]
+Tried: |Q| = 1144, |P| = 148; Success!
+
+
+=== Presentation Changed at Heap 12 ===
+
+Q = <a,b,c,d,e,f,g,h | a2=1,b5=b3,c2=1,b4d=b2d,b2d2=d2,d3=d2,d2e=abd2,b2de2=d2,b2e4=d2,bde4=bd2,be5=ade4,de5=abe4,e6=e4,d2f=ad2,b3e3f=b3def,e4f=ade4,b4f2=b2f2,df2=d2,b2e3f2=abd2,f3=ad2,d2g=bd2,e4g=ae5,b2dfg=b2ef2,b2ef2g=b2df,g2=1,d2h=d2,b2deh=b4e3,b2e3h=b2e3,e4h=de4,b2dfh=b2df,f2h=b2f2,dh2=dh,be3h2=be3h,fh2=fh,h3=h2>; P = {a,b2,b4,ac,abd,ab3d,d2,e,ce,ab2ce,ab4ce,bcde,b3cde,ae2,b2e2,b4e2,ace2,e3,ab3e3,ce3,abde3,ae4,ace4,e5,ce5,bf,b3f,adf,ab2df,abcef,ab3cef,cdef,b2cdef,be2f,b3e2f,ade2f,abce3f,bde3f,f2,b2f2,acef2,ab2cef2,e2f2,b2e2f2,ace3f2,ag,acg,b2cg,b4cg,abcdg,ab3cdg,eg,ab2eg,ab4eg,ceg,ab2deg,ae2g,ace2g,b2ce2g,b4ce2g,bde2g,e3g,ab2e3g,ab4e3g,ce3g,bcfg,b3cfg,acdfg,abefg,ab3efg,defg,bce2fg,b3ce2fg,abde2fg,b2e3fg,de3fg,cf2g,b2cf2g,aef2g,ce2f2g,ae3f2g,abh,ab3h,dh,b2dh,bceh,b3ceh,abdeh,b2e2h,b4e2h,de2h,abe3h,abde3h,afh,ab2fh,ab4fh,adfh,cefh,b2cefh,b4cefh,cdefh,ae2fh,ab2e2fh,ab4e2fh,ade2fh,be3fh,bce3fh,abcgh,ab3cgh,bdgh,b3dgh,ab2egh,ab4egh,adegh,abce2gh,ab3ce2gh,bde2gh,ade3gh,acfgh,ab2cfgh,ab4cfgh,acdfgh,efgh,b2efgh,b4efgh,defgh,ace2fgh,ab2ce2fgh,ab4ce2fgh,abde2fgh,e3fgh,de3fgh,h2,b2h2,b4h2,abeh2,ab3eh2,e2h2,b2e2h2,b4e2h2,bgh2,b3gh2,aegh2,ab2egh2,ab4egh2,be2gh2,b3e2gh2,ae3gh2}
+
+|Q| = 1144; |P| = 148
+
+Phi = 1 a b 1 ab a b c d e f g h 
+
+--- Presentation Changing at Heap 13 ---
+
+Tried: |Q| = 2776, |P| = 354; Failure = [1,9,9,9,9,9,10,13]
+Tried: |Q| = 2816, |P| = 357; Failure = [1,9,9,9,9,9,10,10,10,13]
+Tried: |Q| = 2912, |P| = 369; Failure = [11,11,13,13,13]
+Tried: |Q| = 3360, |P| = 432; Failure = [1,13,13,13,13]
+Tried: |Q| = 2728, |P| = 351; Failure = [13,13,13,13,13]
+Tried: |Q| = 2432, |P| = 315; Failure = [13,13,13,13,13,13]
+Tried: |Q| = 2380, |P| = 311; Failure = [1,11,13,13,13,13,13,13,13]
+Tried: |Q| = 2328, |P| = 304; Success!
+
+
+=== Presentation Changed at Heap 13 ===
+
+Q = <a,b,c,d,e,f,g,h,i | a2=1,b5=b3,c2=1,b4d=b2d,b2d2=d2,d3=d2,d2e=abd2,b2de2=d2,b2e4=d2,bde4=bd2,be5=ade4,de5=abe4,e6=e4,d2f=ad2,b3e3f=b3def,be4f=abd2,de4f=ad2,b4f2=b2f2,df2=d2,b2e3f2=abd2,bf3=abd2,e4f3=ae4f2,f4=af3,d2g=bd2,e4g=ae5,b2dfg=b2ef2,b2ef2g=b2df,b3g2=b3,b2dg2=b2d,beg2=be,deg2=de,e2g2=e2,b2f2g2=b2f2,f3g2=f3,g3=g,d2h=d2,b2deh=b4e3,b2e3h=b2e3,e4h=de4,b2dfh=b2df,f2h=b2f2,eg2h=eh,dh2=dh,be3h2=be3h,fh2=fh,h3=h2,b3i=b3e,b2di=b2de,d2i=abd2,b2ei=b2e2,bdei=bde2,be3i=bd2,de3i=d2,befi=be2f,defi=de2f,e4fi=ae4i,b2f2i=b2ef2,behi=be2h,dehi=de2h,e2hi=e3h2,efhi=e2fh,eh2i=e2h2,dei2=de2i,be2i2=bd2,e3i2=abd2,ehi2=e3h2,bei3=abe3f2g,e2fi3=ae2i3,dgi3=ad2,bfgi3=b3e2f2,f3gi3=af2gi3,f2g2i3=af3i3,b2fhi3=b2fi3,ghi3=b4e3g,h2i3=hi3,i4=ei3>; P = {a,b2,b4,ac,abd,ab3d,d2,e,ce,ab2ce,ab4ce,bcde,b3cde,ae2,b2e2,b4e2,ace2,e3,ab3e3,ce3,abde3,ae4,ace4,e5,ce5,bf,b3f,adf,ab2df,abcef,ab3cef,cdef,b2cdef,be2f,b3e2f,ade2f,abce3f,bde3f,f2,b2f2,acef2,ab2cef2,e2f2,b2e2f2,ace3f2,e4f2,af3,ae2f3,ag,acg,b2cg,b4cg,abcdg,ab3cdg,eg,ab2eg,ab4eg,ceg,ab2deg,ae2g,ace2g,b2ce2g,b4ce2g,bde2g,e3g,ab2e3g,ab4e3g,ce3g,bcfg,b3cfg,acdfg,abefg,ab3efg,defg,bce2fg,b3ce2fg,abde2fg,b2e3fg,de3fg,cf2g,b2cf2g,aef2g,ce2f2g,ae3f2g,ef3g,e3f3g,ag2,b2g2,acg2,abdg2,eg2,ceg2,bfg2,adfg2,f2g2,acef2g2,abh,ab3h,dh,b2dh,bceh,b3ceh,abdeh,b2e2h,b4e2h,de2h,abe3h,abde3h,afh,ab2fh,ab4fh,adfh,cefh,b2cefh,b4cefh,cdefh,ae2fh,ab2e2fh,ab4e2fh,ade2fh,be3fh,bce3fh,abcgh,ab3cgh,bdgh,b3dgh,ab2egh,ab4egh,adegh,abce2gh,ab3ce2gh,bde2gh,ade3gh,acfgh,ab2cfgh,ab4cfgh,acdfgh,efgh,b2efgh,b4efgh,defgh,ace2fgh,ab2ce2fgh,ab4ce2fgh,abde2fgh,e3fgh,de3fgh,abg2h,dg2h,afg2h,ab2fg2h,adfg2h,h2,b2h2,b4h2,abeh2,ab3eh2,e2h2,b2e2h2,b4e2h2,bgh2,b3gh2,aegh2,ab2egh2,ab4egh2,be2gh2,b3e2gh2,ae3gh2,g2h2,b2g2h2,i,ci,ab2ci,bcdi,aei,acei,e2i,ce2i,ace3i,ace5i,abcfi,cdfi,ce3fi,acf2i,ef2i,ace2f2i,aef3i,ae3f3i,gi,ab2gi,cgi,aegi,acegi,ce2gi,ade2gi,abfgi,dfgi,af2gi,cef2gi,ae2f2gi,f3gi,e2f3gi,g2i,cg2i,ab2cg2i,bcdg2i,aeg2i,aceg2i,abcfg2i,cdfg2i,acf2g2i,ef2g2i,bchi,abdhi,cfhi,b2cfhi,cdfhi,ab2ghi,adghi,fghi,b2fghi,dfghi,bcg2hi,abdg2hi,cfg2hi,b2cfg2hi,cdfg2hi,abh2i,agh2i,ab2gh2i,abg2h2i,ai2,b2i2,aci2,ei2,cei2,ace2i2,bfi2,adfi2,ce2fi2,f2i2,acef2i2,af3i2,ae2f3i2,agi2,acgi2,b2cgi2,bdgi2,cegi2,bcfgi2,abdfgi2,cf2gi2,aef2gi2,ef3gi2,ag2i2,b2g2i2,acg2i2,eg2i2,ceg2i2,bfg2i2,adfg2i2,f2g2i2,acef2g2i2,b2hi2,dhi2,afhi2,ab2fhi2,adfhi2,abcghi2,bdghi2,acfghi2,ab2cfghi2,abdfghi2,b2g2hi2,dg2hi2,afg2hi2,ab2fg2hi2,adfg2hi2,h2i2,b2h2i2,bgh2i2,g2h2i2,b2g2h2i2,i3,ci3,abdi3,acei3,abcfi3,bdfi3,cefi3,acf2i3,aef3i3,bgi3,acegi3,ce2gi3,fgi3,af2gi3,cg2i3,aceg2i3,cfg2i3,abhi3,abdhi3,bfhi3,bcfhi3}
+
+|Q| = 2328; |P| = 304
+
+Phi = 1 a b 1 ab a b c d e f g h i 
+
+--- Presentation Changing at Heap 14 ---
+
+Tried: |Q| = 7200, |P| = 884; Failure = [1,7,7,9,9,9,14]
+Tried: |Q| = 8662, |P| = 1103; Failure = [1,8,9,9,9,9,9,14]
+Tried: |Q| = 8758, |P| = 1110; Failure = [1,2,7,10,10,10,14]
+Tried: |Q| = 20044, |P| = 2390; Failure = [4,7,10,10,10,14]
+Tried: |Q| = 22316, |P| = 2652; Failure = [1,6,7,10,10,10,14]
+Tried: |Q| = 22128, |P| = 2683; Failure = [1,7,8,10,10,10,14]
+
+
+Timeout!
+
+=== Performance Data ===
+
+      127.062 sec
+        9.270 sec c-verifying
+        0.022 sec p-verifying
+        0.846 sec n-verifying
+        0.000 sec certifying
+       83.416 sec recalibrating
+
+Used 11 MB of memory.
+

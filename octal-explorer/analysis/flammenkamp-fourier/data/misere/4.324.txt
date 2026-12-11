@@ -1,0 +1,126 @@
+
+
+--- Presentation Changing at Heap 1 ---
+
+Tried: |Q| = 2, |P| = 1; Success!
+
+
+=== Presentation Changed at Heap 1 ===
+
+(Q,P) = T1
+
+|Q| = 2; |P| = 1
+
+Phi = 1 a 
+
+--- Presentation Changing at Heap 2 ---
+
+Tried: |Q| = 6, |P| = 2; Success!
+
+
+=== Presentation Changed at Heap 2 ===
+
+(Q,P) = T2
+
+|Q| = 6; |P| = 2
+
+Phi = 1 a b 1 ab a b 
+
+--- Presentation Changing at Heap 7 ---
+
+Tried: |Q| = 12, |P| = 3; Success!
+
+
+=== Presentation Changed at Heap 7 ===
+
+Q = <a,b,c | a2=1,b3=b,c2=1>; P = {a,b2,ac}
+
+|Q| = 12; |P| = 3
+
+Phi = 1 a b 1 ab a b c ab ac b c 
+
+--- Presentation Changing at Heap 12 ---
+
+Tried: |Q| = 28, |P| = 5; Success!
+
+
+=== Presentation Changed at Heap 12 ===
+
+Q = <a,b,c,d | a2=1,b3=b,c2=1,b2d=d,d3=ad2>; P = {a,b2,ac,abd,d2}
+
+|Q| = 28; |P| = 5
+
+Phi = 1 a b 1 ab a b c ab ac b c d 
+
+--- Presentation Changing at Heap 13 ---
+
+Tried: |Q| = 28, |P| = 5; Failure = [2,12,12,12,13]
+Tried: |Q| = 72, |P| = 12; Failure = [1,2,12,12,12,12,13]
+Tried: |Q| = 64, |P| = 11; Success!
+
+
+=== Presentation Changed at Heap 13 ===
+
+Q = <a,b,c,d,e | a2=1,b3=b,c2=1,b2d=d,d4=ad3,d3e=abd3,e2=1>; P = {a,b2,ac,abd,d2,ad3,e,ce,ab2ce,bcde,acd2e}
+
+|Q| = 64; |P| = 11
+
+Phi = 1 a b 1 ab a b c ab ac b c d e 
+
+--- Presentation Changing at Heap 14 ---
+
+Tried: |Q| = 120, |P| = 17; Failure = [1,7,12,12,12,12,14]
+Tried: |Q| = 136, |P| = 19; Failure = [7,12,12,12,12,12,14]
+Tried: |Q| = 128, |P| = 18; Success!
+
+
+=== Presentation Changed at Heap 14 ===
+
+Q = <a,b,c,d,e,f | a2=1,b3=b,c2=1,b2d=d,d5=ad4,d3e=abd3,e2=1,b2f=f,d4f=acd4,f2=b2>; P = {a,b2,ac,abd,d2,ad3,d4,e,ce,ab2ce,bcde,acd2e,bf,adf,bd2f,abcef,cdef,abcd2ef}
+
+|Q| = 128; |P| = 18
+
+Phi = 1 a b 1 ab a b c ab ac b c d e f 
+
+--- Presentation Changing at Heap 15 ---
+
+Tried: |Q| = 240, |P| = 29; Failure = [12,12,12,13,15]
+Tried: |Q| = 272, |P| = 31; Success!
+
+
+=== Presentation Changed at Heap 15 ===
+
+Q = <a,b,c,d,e,f,g | a2=1,b3=b,c2=1,b2d=d,d5=ad4,d4e=abd4,e2=1,b2f=f,d4f=acd4,f2=b2,b2g=g,d4g=bd4,g2=b2>; P = {a,b2,ac,abd,d2,ad3,d4,e,ce,ab2ce,bcde,acd2e,bd3e,bf,adf,bd2f,abcef,cdef,abcd2ef,ag,bdg,abd3g,ceg,abcdeg,cd2eg,abfg,dfg,bcd3fg,bcefg,acdefg,acd3efg}
+
+|Q| = 272; |P| = 31
+
+Phi = 1 a b 1 ab a b c ab ac b c d e f g af 
+
+--- Presentation Changing at Heap 17 ---
+
+Tried: |Q| = 536, |P| = 57; Failure = [7,12,12,12,13,13,17]
+Tried: |Q| = 800, |P| = 87; Failure = [1,7,12,12,12,13,13,13,17]
+Tried: |Q| = 1064, |P| = 116; Failure = [1,7,12,12,13,13,13,13,17]
+Tried: |Q| = 1328, |P| = 144; Failure = [1,12,12,12,12,13,14,17]
+Tried: |Q| = 1584, |P| = 175; Failure = [1,12,12,12,12,12,12,13,14,17]
+Tried: |Q| = 1456, |P| = 159; Failure = [2,7,12,12,13,13,13,13,13,14,15,17]
+Tried: |Q| = 1720, |P| = 187; Failure = [1,12,13,15,15,17]
+Tried: |Q| = 2168, |P| = 238; Failure = [1,13,15,15,15,17]
+Tried: |Q| = 2744, |P| = 285; Failure = [13,15,15,15,15,17]
+Tried: |Q| = 2904, |P| = 305; Failure = [1,2,13,15,15,15,15,15,17]
+Tried: |Q| = 3000, |P| = 317; Failure = [12,13,13,13,13,14,15,17,17]
+Tried: |Q| = 3792, |P| = 406; Failure = [7,12,12,12,12,13,13,13,13,13,14,15,17,17]
+Tried: |Q| = 4304, |P| = 469; Failure = [1,7,12,12,13,13,13,13,13,13,15,16,17,17]
+Tried: |Q| = 7196, |P| = 757; Failure = [7,12,13,13,13,13,13,13,13,15,16,17,17]
+Tried: |Q| = 7784, |P| = 826; Failure = [2,7,12,12,12,13,13,13,13,13,15,16,17,17,17]
+Tried: |Q| = 9736, |P| = 1019; Failure = [2,12,12,12,12,13,13,13,13,13,15,16,17,17,17]
+Tried: |Q| = 10696, |P| = 1134; Success!
+
+
+=== Presentation Changed at Heap 17 ===
+
+Q = <a,b,c,d,e,f,g,h,i | a2=1,b3=b,c2=1,b2d=d,d6=ad5,d5e=abd5,d3e6=d3e4,e8=e6,b2f=f,d5f=acd5,f2=b2,b2g=g,d5g=bd5,d4g2=ad5,e5g2=e3g2,dg4=dg2,g6=g4,b2h=h,d5h=cd5,g2h=afg2,h2=b2,d5i=abcd5,de3g2i=abcde3g2,e3g4i=abce3g4,g2i2=g2,i4=i2>; P = {a,b2,ac,abd,d2,ad3,d4,ad5,e,ce,ab2ce,bcde,acd2e,bd3e,abd4e,ae2,b2e2,ace2,abde2,d2e2,ad3e2,d4e2,e3,ce3,ab2ce3,bcde3,acd2e3,bd3e3,abd4e3,ae4,b2e4,ace4,abde4,d2e4,ad3e4,d4e4,e5,ce5,ab2ce5,bcde5,acd2e5,bd3e5,abd4e5,ae6,b2e6,ace6,abde6,d2e6,e7,ce7,ab2ce7,bcde7,acd2e7,bf,adf,bd2f,acd4f,abcef,cdef,abcd2ef,bcd4ef,be2f,ade2f,bd2e2f,acd4e2f,abce3f,cde3f,abcd2e3f,bcd4e3f,be4f,ade4f,bd2e4f,acd4e4f,abce5f,cde5f,abcd2e5f,bcd4e5f,be6f,ade6f,bd2e6f,abce7f,cde7f,abcd2e7f,ag,bdg,abd3g,bd4g,ceg,abcdeg,cd2eg,ad4eg,ae2g,bde2g,abd3e2g,bd4e2g,ce3g,abcde3g,cd2e3g,ad4e3g,ae4g,bde4g,abd3e4g,bd4e4g,ce5g,abcde5g,cd2e5g,ad4e5g,ae6g,bde6g,ce7g,abcde7g,cd2e7g,abfg,dfg,bcd3fg,abcd4fg,bcefg,acdefg,acd3efg,cd4efg,abe2fg,de2fg,bcd3e2fg,abcd4e2fg,bce3fg,acde3fg,acd3e3fg,cd4e3fg,abe4fg,de4fg,bcd3e4fg,abcd4e4fg,bce5fg,acde5fg,acd3e5fg,cd4e5fg,abe6fg,de6fg,bce7fg,acde7fg,g2,abdg2,d2g2,ad3g2,aceg2,bcdeg2,acd2eg2,bd3eg2,e2g2,abde2g2,d2e2g2,ad3e2g2,ace3g2,bcde3g2,acd2e3g2,bd3e3g2,e4g2,abde4g2,d2e4g2,ad3e4g2,bfg2,adfg2,bd2fg2,abcefg2,cdefg2,abcd2efg2,be2fg2,ade2fg2,bd2e2fg2,abce3fg2,cde3fg2,abcd2e3fg2,be4fg2,ade4fg2,bd2e4fg2,ag3,bdg3,abd3g3,ceg3,abcdeg3,cd2eg3,ae2g3,bde2g3,abd3e2g3,ce3g3,abcde3g3,cd2e3g3,ae4g3,bde4g3,abd3e4g3,abfg3,dfg3,bcd3fg3,bcefg3,acdefg3,acd3efg3,abe2fg3,de2fg3,bcd3e2fg3,bce3fg3,acde3fg3,acd3e3fg3,abe4fg3,de4fg3,bcd3e4fg3,g4,aceg4,e2g4,ace3g4,e4g4,bfg4,abcefg4,be2fg4,abce3fg4,be4fg4,ag5,ceg5,ae2g5,ce3g5,ae4g5,abfg5,bcefg5,abe2fg5,bce3fg5,abe4fg5,abh,dh,abd2h,cd4h,bceh,acdeh,bcd2eh,abcd4eh,abe2h,de2h,abd2e2h,cd4e2h,bce3h,acde3h,bcd2e3h,abcd4e3h,abe4h,de4h,abd2e4h,cd4e4h,bce5h,acde5h,bcd2e5h,abcd4e5h,abe6h,de6h,abd2e6h,bce7h,acde7h,bcd2e7h,afh,bdfh,ad2fh,d3fh,ad4fh,cefh,abcdefh,cd2efh,abd3efh,bd4efh,ae2fh,bde2fh,ad2e2fh,d3e2fh,ad4e2fh,ce3fh,abcde3fh,cd2e3fh,abd3e3fh,bd4e3fh,ae4fh,bde4fh,ad2e4fh,d3e4fh,ad4e4fh,ce5fh,abcde5fh,cd2e5fh,abd3e5fh,bd4e5fh,ae6fh,bde6fh,ad2e6fh,ce7fh,abcde7fh,cd2e7fh,bgh,adgh,abcd3gh,bcd4gh,abcegh,cdegh,cd3egh,acd4egh,be2gh,ade2gh,abcd3e2gh,bcd4e2gh,abce3gh,cde3gh,cd3e3gh,acd4e3gh,be4gh,ade4gh,abcd3e4gh,bcd4e4gh,abce5gh,cde5gh,cd3e5gh,acd4e5gh,be6gh,ade6gh,abce7gh,cde7gh,fgh,abdfgh,bd3fgh,abd4fgh,acefgh,bcdefgh,acd2efgh,d4efgh,e2fgh,abde2fgh,bd3e2fgh,abd4e2fgh,ace3fgh,bcde3fgh,acd2e3fgh,d4e3fgh,e4fgh,abde4fgh,bd3e4fgh,abd4e4fgh,ace5fgh,bcde5fgh,acd2e5fgh,d4e5fgh,e6fgh,abde6fgh,ace7fgh,bcde7fgh,acd2e7fgh,i,ci,ab2ci,bcdi,acd2i,cd3i,abcd4i,aei,b2ei,acei,abdei,bd2ei,cd4ei,e2i,ce2i,ab2ce2i,bcde2i,acd2e2i,bcd3e2i,abcd4e2i,ae3i,b2e3i,ace3i,abde3i,bd2e3i,acd3e3i,cd4e3i,e4i,ce4i,ab2ce4i,bcde4i,abcd2e4i,bcd3e4i,abcd4e4i,ae5i,b2e5i,ace5i,abde5i,bd2e5i,acd3e5i,cd4e5i,e6i,ce6i,ab2ce6i,bcde6i,abcd2e6i,ae7i,b2e7i,ace7i,abde7i,bd2e7i,abcfi,cdfi,abcd2fi,bd4fi,befi,adefi,d2efi,ad3efi,abce2fi,cde2fi,abcd2e2fi,bd4e2fi,be3fi,ade3fi,d2e3fi,ad4e3fi,abce4fi,cde4fi,acd2e4fi,bd4e4fi,be5fi,ade5fi,d2e5fi,ad4e5fi,abce6fi,cde6fi,acd2e6fi,be7fi,ade7fi,d2e7fi,cgi,abcdgi,acd4gi,aegi,abd2egi,bcd4egi,ce2gi,abcde2gi,cd2e2gi,acd4e2gi,ae3gi,abd2e3gi,bcd4e3gi,ce4gi,cd3e4gi,acd4e4gi,ae5gi,abd2e5gi,bcd4e5gi,ce6gi,ae7gi,abd2e7gi,bcfgi,acdfgi,bcd2fgi,d4fgi,abefgi,abd4efgi,bce2fgi,acde2fgi,bcd2e2fgi,ad3e2fgi,d4e2fgi,abe3fgi,bd3e3fgi,abd4e3fgi,bce4fgi,ad2e4fgi,d4e4fgi,abe5fgi,bcd2e5fgi,abd4e5fgi,bce6fgi,ad2e6fgi,abe7fgi,bcd2e7fgi,acg2i,bcdg2i,acd2g2i,cd3g2i,eg2i,adeg2i,bd2eg2i,ace2g2i,bcde2g2i,acd2e2g2i,bcd3e2g2i,e3g2i,ace4g2i,abcfg2i,cdfg2i,abcd2fg2i,befg2i,abdefg2i,d2efg2i,abce2fg2i,cde2fg2i,abcd2e2fg2i,be3fg2i,abce4fg2i,cg3i,abcdg3i,deg3i,abd2eg3i,ce2g3i,abcde2g3i,cd2e2g3i,bcfg3i,acdfg3i,bcd2fg3i,ad3fg3i,bdefg3i,bd3efg3i,bce2fg3i,acde2fg3i,bcd2e2fg3i,ad3e2fg3i,acg4i,beg4i,ace2g4i,abcfg4i,efg4i,abce2fg4i,cg5i,abeg5i,ce2g5i,bcfg5i,aefg5i,bce2fg5i,bchi,acdhi,bcd2hi,abd4hi,abehi,dehi,ad2ehi,d3ehi,bce2hi,acde2hi,bcd2e2hi,abd4e2hi,abe3hi,de3hi,ad2e3hi,d4e3hi,bce4hi,acde4hi,cd2e4hi,abd4e4hi,abe5hi,de5hi,ad2e5hi,d4e5hi,bce6hi,acde6hi,cd2e6hi,abe7hi,de7hi,ad2e7hi,cfhi,abcdfhi,cd2fhi,acd3fhi,bcd4fhi,aefhi,bdefhi,abd2efhi,acd4efhi,ce2fhi,abcde2fhi,cd2e2fhi,abcd3e2fhi,bcd4e2fhi,ae3fhi,bde3fhi,abd2e3fhi,cd3e3fhi,acd4e3fhi,ce4fhi,abcde4fhi,bcd2e4fhi,abcd3e4fhi,bcd4e4fhi,ae5fhi,bde5fhi,abd2e5fhi,cd3e5fhi,acd4e5fhi,ce6fhi,abcde6fhi,bcd2e6fhi,ae7fhi,bde7fhi,abd2e7fhi,abcghi,cdghi,abcd2ghi,ad4ghi,beghi,bd4eghi,abce2ghi,cde2ghi,abcd2e2ghi,d3e2ghi,ad4e2ghi,be3ghi,abd3e3ghi,bd4e3ghi,abce4ghi,d2e4ghi,ad4e4ghi,be5ghi,abcd2e5ghi,bd4e5ghi,abce6ghi,d2e6ghi,be7ghi,abcd2e7ghi,acfghi,bcdfghi,cd4fghi,efghi,bd2efghi,abcd4efghi,ace2fghi,bcde2fghi,acd2e2fghi,cd4e2fghi,e3fghi,bd2e3fghi,abcd4e3fghi,ace4fghi,acd3e4fghi,cd4e4fghi,e5fghi,bd2e5fghi,abcd4e5fghi,ace6fghi,e7fghi,bd2e7fghi,ai2,b2i2,aci2,abdi2,d2i2,ad3i2,d4i2,ei2,cei2,ab2cei2,bcdei2,acd2ei2,bd3ei2,abd4ei2,ae2i2,b2e2i2,ace2i2,abde2i2,d2e2i2,ad3e2i2,d4e2i2,e3i2,ce3i2,ab2ce3i2,bcde3i2,acd2e3i2,bd3e3i2,abd4e3i2,ae4i2,b2e4i2,ace4i2,abde4i2,d2e4i2,ad3e4i2,d4e4i2,e5i2,ce5i2,ab2ce5i2,bcde5i2,acd2e5i2,bd3e5i2,abd4e5i2,ae6i2,b2e6i2,ace6i2,abde6i2,d2e6i2,e7i2,ce7i2,ab2ce7i2,bcde7i2,acd2e7i2,bfi2,adfi2,bd2fi2,acd4fi2,abcefi2,cdefi2,abcd2efi2,bcd4efi2,be2fi2,ade2fi2,bd2e2fi2,acd4e2fi2,abce3fi2,cde3fi2,abcd2e3fi2,bcd4e3fi2,be4fi2,ade4fi2,bd2e4fi2,acd4e4fi2,abce5fi2,cde5fi2,abcd2e5fi2,bcd4e5fi2,be6fi2,ade6fi2,bd2e6fi2,abce7fi2,cde7fi2,abcd2e7fi2,agi2,bdgi2,abd3gi2,bd4gi2,cegi2,abcdegi2,cd2egi2,ad4egi2,ae2gi2,bde2gi2,abd3e2gi2,bd4e2gi2,ce3gi2,abcde3gi2,cd2e3gi2,ad4e3gi2,ae4gi2,bde4gi2,abd3e4gi2,bd4e4gi2,ce5gi2,abcde5gi2,cd2e5gi2,ad4e5gi2,ae6gi2,bde6gi2,ce7gi2,abcde7gi2,cd2e7gi2,abfgi2,dfgi2,bcd3fgi2,abcd4fgi2,bcefgi2,acdefgi2,acd3efgi2,cd4efgi2,abe2fgi2,de2fgi2,bcd3e2fgi2,abcd4e2fgi2,bce3fgi2,acde3fgi2,acd3e3fgi2,cd4e3fgi2,abe4fgi2,bcd2e4fgi2,abcd4e4fgi2,bce5fgi2,acde5fgi2,d3e5fgi2,abe6fgi2,bcd2e6fgi2,bce7fgi2,acde7fgi2,abhi2,dhi2,abd2hi2,cd4hi2,bcehi2,acdehi2,bcd2ehi2,abcd4ehi2,abe2hi2,de2hi2,abd2e2hi2,cd4e2hi2,bce3hi2,acde3hi2,bcd2e3hi2,abcd4e3hi2,abe4hi2,de4hi2,abd2e4hi2,cd4e4hi2,bce5hi2,acde5hi2,bcd2e5hi2,abcd4e5hi2,abe6hi2,de6hi2,abd2e6hi2,bce7hi2,acde7hi2,bcd2e7hi2,afhi2,bdfhi2,ad2fhi2,d3fhi2,ad4fhi2,cefhi2,abcdefhi2,cd2efhi2,abd3efhi2,bd4efhi2,ae2fhi2,bde2fhi2,ad2e2fhi2,d3e2fhi2,ad4e2fhi2,ce3fhi2,abcde3fhi2,cd2e3fhi2,abd3e3fhi2,bd4e3fhi2,ae4fhi2,bde4fhi2,ad2e4fhi2,d3e4fhi2,ad4e4fhi2,ce5fhi2,abcde5fhi2,cd2e5fhi2,abd3e5fhi2,bd4e5fhi2,ae6fhi2,bde6fhi2,ad2e6fhi2,ce7fhi2,abcde7fhi2,cd2e7fhi2,bghi2,adghi2,abcd3ghi2,bcd4ghi2,abceghi2,cdeghi2,cd3eghi2,acd4eghi2,be2ghi2,ade2ghi2,abcd3e2ghi2,bcd4e2ghi2,abce3ghi2,cde3ghi2,cd3e3ghi2,acd4e3ghi2,be4ghi2,abcd2e4ghi2,bcd4e4ghi2,abce5ghi2,cde5ghi2,ad3e5ghi2,be6ghi2,acd2e6ghi2,abce7ghi2,d2e7ghi2,fghi2,abdfghi2,bd3fghi2,abd4fghi2,acefghi2,bcdefghi2,acd2efghi2,d4efghi2,e2fghi2,abde2fghi2,bd3e2fghi2,abd4e2fghi2,ace3fghi2,bcde3fghi2,acd2e3fghi2,d4e3fghi2,e4fghi2,abde4fghi2,bd3e4fghi2,abd4e4fghi2,ace5fghi2,bcde5fghi2,abcd3e5fghi2,d4e5fghi2,e6fghi2,abde6fghi2,ace7fghi2,bcde7fghi2,i3,ci3,ab2ci3,bcdi3,acd2i3,cd3i3,abcd4i3,aei3,b2ei3,acei3,abdei3,bd2ei3,cd4ei3,e2i3,ce2i3,ab2ce2i3,bcde2i3,acd2e2i3,bcd3e2i3,abcd4e2i3,ae3i3,b2e3i3,ace3i3,abde3i3,bd2e3i3,acd3e3i3,cd4e3i3,e4i3,ce4i3,ab2ce4i3,bcde4i3,abcd2e4i3,bcd3e4i3,abcd4e4i3,ae5i3,b2e5i3,ace5i3,abde5i3,bd2e5i3,acd3e5i3,cd4e5i3,e6i3,ce6i3,ab2ce6i3,bcde6i3,abcd2e6i3,ae7i3,b2e7i3,ace7i3,abde7i3,bd2e7i3,abcfi3,cdfi3,abcd2fi3,bd4fi3,befi3,adefi3,d2efi3,ad3efi3,abce2fi3,cde2fi3,abcd2e2fi3,bd4e2fi3,be3fi3,ade3fi3,d2e3fi3,ad4e3fi3,abce4fi3,cde4fi3,acd2e4fi3,bd4e4fi3,be5fi3,ade5fi3,d2e5fi3,ad4e5fi3,abce6fi3,cde6fi3,acd2e6fi3,be7fi3,ade7fi3,d2e7fi3,cgi3,abcdgi3,acd4gi3,aegi3,abd2egi3,bcd4egi3,ce2gi3,abcde2gi3,cd2e2gi3,acd4e2gi3,ae3gi3,abd2e3gi3,bcd4e3gi3,ce4gi3,cd3e4gi3,acd4e4gi3,ae5gi3,abd2e5gi3,bcd4e5gi3,ce6gi3,ae7gi3,abd2e7gi3,bcfgi3,acdfgi3,bcd2fgi3,d4fgi3,abefgi3,abd4efgi3,bce2fgi3,acde2fgi3,bcd2e2fgi3,ad3e2fgi3,d4e2fgi3,abe3fgi3,bd3e3fgi3,abd4e3fgi3,bce4fgi3,ad2e4fgi3,d4e4fgi3,abe5fgi3,bcd2e5fgi3,abd4e5fgi3,bce6fgi3,ad2e6fgi3,abe7fgi3,bcd2e7fgi3,bchi3,acdhi3,bcd2hi3,abd4hi3,abehi3,dehi3,ad2ehi3,d3ehi3,bce2hi3,acde2hi3,bcd2e2hi3,abd4e2hi3,abe3hi3,de3hi3,ad2e3hi3,d4e3hi3,bce4hi3,acde4hi3,cd2e4hi3,abd4e4hi3,abe5hi3,de5hi3,ad2e5hi3,d4e5hi3,bce6hi3,acde6hi3,cd2e6hi3,abe7hi3,de7hi3,ad2e7hi3,cfhi3,abcdfhi3,cd2fhi3,acd3fhi3,bcd4fhi3,aefhi3,bdefhi3,abd2efhi3,acd4efhi3,ce2fhi3,abcde2fhi3,cd2e2fhi3,abcd3e2fhi3,bcd4e2fhi3,ae3fhi3,bde3fhi3,abd2e3fhi3,cd3e3fhi3,acd4e3fhi3,ce4fhi3,abcde4fhi3,bcd2e4fhi3,abcd3e4fhi3,bcd4e4fhi3,ae5fhi3,bde5fhi3,abd2e5fhi3,cd3e5fhi3,acd4e5fhi3,ce6fhi3,abcde6fhi3,bcd2e6fhi3,ae7fhi3,bde7fhi3,abd2e7fhi3,abcghi3,cdghi3,abcd2ghi3,ad4ghi3,beghi3,bd4eghi3,abce2ghi3,cde2ghi3,abcd2e2ghi3,d3e2ghi3,ad4e2ghi3,be3ghi3,abd3e3ghi3,bd4e3ghi3,abce4ghi3,d2e4ghi3,ad4e4ghi3,be5ghi3,abcd2e5ghi3,bcd3e5ghi3,abce6ghi3,d2e6ghi3,be7ghi3,abcd2e7ghi3,acfghi3,bcdfghi3,cd4fghi3,efghi3,bd2efghi3,abcd4efghi3,ace2fghi3,bcde2fghi3,acd2e2fghi3,cd4e2fghi3,e3fghi3,bd2e3fghi3,abcd4e3fghi3,ace4fghi3,acd3e4fghi3,cd4e4fghi3,e5fghi3,bd2e5fghi3,abcd4e5fghi3,ace6fghi3,e7fghi3,bd2e7fghi3}
+
+|Q| = 10696; |P| = 1134
+
+Phi = 1 a b 1 ab a b c ab ac b c d e f g h i 

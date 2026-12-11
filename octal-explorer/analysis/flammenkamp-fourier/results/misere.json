@@ -1,0 +1,5552 @@
+[
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    9,
+    12,
+    3
+   ],
+   [
+    10,
+    28,
+    5
+   ],
+   [
+    15,
+    32,
+    6
+   ],
+   [
+    16,
+    74,
+    14
+   ],
+   [
+    19,
+    106,
+    17
+   ],
+   [
+    20,
+    162,
+    25
+   ],
+   [
+    21,
+    170,
+    26
+   ],
+   [
+    22,
+    330,
+    38
+   ],
+   [
+    23,
+    334,
+    38
+   ],
+   [
+    26,
+    550,
+    57
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 57248,
+  "timeout": true,
+  "heap_reached": 27,
+  "seconds": 658.069,
+  "code": ".45",
+  "group": "solved",
+  "sub": null,
+  "rare": "11",
+  "normal_period": 20,
+  "normal_preperiod": 498,
+  "line_share": 0.9999999866723938
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    29,
+    18,
+    2
+   ],
+   [
+    243,
+    34,
+    2
+   ]
+  ],
+  "solved": true,
+  "heap": 11489,
+  "period": 349,
+  "preperiod": 3479,
+  "Q": 34,
+  "P": 2,
+  "last_rogue": 9,
+  "tame": true,
+  "stdform": "0.156",
+  "seconds": 12.618,
+  "code": ".156",
+  "group": "solved",
+  "sub": null,
+  "rare": "15",
+  "normal_period": 349,
+  "normal_preperiod": 3479,
+  "line_share": 0.9999999870881188
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    12,
+    12,
+    3
+   ],
+   [
+    13,
+    28,
+    5
+   ],
+   [
+    20,
+    32,
+    6
+   ],
+   [
+    22,
+    74,
+    14
+   ],
+   [
+    26,
+    106,
+    17
+   ],
+   [
+    27,
+    162,
+    25
+   ],
+   [
+    28,
+    202,
+    30
+   ],
+   [
+    29,
+    210,
+    31
+   ],
+   [
+    30,
+    450,
+    49
+   ],
+   [
+    31,
+    454,
+    49
+   ],
+   [
+    32,
+    458,
+    49
+   ],
+   [
+    36,
+    746,
+    75
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 37532,
+  "timeout": true,
+  "heap_reached": 37,
+  "seconds": 635.328,
+  "code": ".055",
+  "group": "solved",
+  "sub": null,
+  "rare": "6",
+  "normal_period": 148,
+  "normal_preperiod": 259,
+  "line_share": 0.9999999886537219
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    7,
+    12,
+    2
+   ],
+   [
+    11,
+    16,
+    3
+   ],
+   [
+    12,
+    28,
+    4
+   ],
+   [
+    16,
+    30,
+    4
+   ],
+   [
+    17,
+    38,
+    5
+   ],
+   [
+    22,
+    46,
+    5
+   ],
+   [
+    25,
+    54,
+    6
+   ],
+   [
+    26,
+    56,
+    6
+   ],
+   [
+    27,
+    76,
+    7
+   ],
+   [
+    62,
+    108,
+    7
+   ],
+   [
+    333,
+    172,
+    7
+   ]
+  ],
+  "solved": true,
+  "heap": 11099,
+  "period": 442,
+  "preperiod": 3256,
+  "Q": 172,
+  "P": 7,
+  "last_rogue": 27,
+  "tame": false,
+  "stdform": "0.3777",
+  "seconds": 19.657,
+  "code": ".644",
+  "group": "solved",
+  "sub": null,
+  "rare": "31",
+  "normal_period": 442,
+  "normal_preperiod": 3256,
+  "line_share": 0.9999660909441916
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    12,
+    2
+   ],
+   [
+    13,
+    28,
+    5
+   ],
+   [
+    15,
+    40,
+    6
+   ],
+   [
+    17,
+    52,
+    8
+   ],
+   [
+    19,
+    60,
+    9
+   ],
+   [
+    21,
+    256,
+    22
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 19332,
+  "timeout": true,
+  "heap_reached": 22,
+  "seconds": 628.858,
+  "code": ".356",
+  "group": "solved",
+  "sub": null,
+  "rare": "7",
+  "normal_period": 142,
+  "normal_preperiod": 7315,
+  "line_share": 0.9999917336936348
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    9,
+    12,
+    3
+   ],
+   [
+    10,
+    18,
+    6
+   ],
+   [
+    12,
+    48,
+    11
+   ],
+   [
+    13,
+    60,
+    12
+   ],
+   [
+    14,
+    72,
+    13
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 55492,
+  "timeout": true,
+  "heap_reached": 17,
+  "seconds": null,
+  "code": ".165",
+  "group": "solved",
+  "sub": null,
+  "rare": "(17#+87)",
+  "normal_period": 1550,
+  "normal_preperiod": 5181,
+  "line_share": 0.9996863965745494
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    18,
+    4
+   ],
+   [
+    10,
+    48,
+    9
+   ],
+   [
+    11,
+    188,
+    29
+   ],
+   [
+    12,
+    192,
+    30
+   ],
+   [
+    13,
+    532,
+    83
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 27428,
+  "timeout": true,
+  "heap_reached": 14,
+  "seconds": 603.332,
+  "code": ".127",
+  "group": "solved",
+  "sub": null,
+  "rare": "693",
+  "normal_period": 4,
+  "normal_preperiod": 46578,
+  "line_share": 0.9999999999902035
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    19,
+    18,
+    2
+   ],
+   [
+    60,
+    34,
+    2
+   ],
+   [
+    256,
+    66,
+    2
+   ],
+   [
+    22778,
+    130,
+    2
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 130,
+  "timeout": true,
+  "heap_reached": 22778,
+  "seconds": 600.012,
+  "code": ".56",
+  "group": "solved",
+  "sub": null,
+  "rare": "46",
+  "normal_period": 144,
+  "normal_preperiod": 326640,
+  "line_share": 0.9999999903742538
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    8,
+    10,
+    2
+   ],
+   [
+    12,
+    36,
+    6
+   ],
+   [
+    13,
+    44,
+    8
+   ],
+   [
+    14,
+    88,
+    14
+   ],
+   [
+    15,
+    124,
+    19
+   ],
+   [
+    16,
+    154,
+    27
+   ],
+   [
+    17,
+    434,
+    65
+   ],
+   [
+    18,
+    4578,
+    558
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 66264,
+  "timeout": true,
+  "heap_reached": 19,
+  "seconds": 609.411,
+  "code": ".16",
+  "group": "solved",
+  "sub": null,
+  "rare": "53",
+  "normal_period": 149459,
+  "normal_preperiod": 105351,
+  "line_share": 0.8072465388764141
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    14,
+    28,
+    5
+   ],
+   [
+    15,
+    60,
+    8
+   ],
+   [
+    17,
+    112,
+    15
+   ],
+   [
+    18,
+    240,
+    29
+   ],
+   [
+    19,
+    1504,
+    171
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 41368,
+  "timeout": true,
+  "heap_reached": 20,
+  "seconds": 639.922,
+  "code": ".376",
+  "group": "solved",
+  "sub": null,
+  "rare": "510",
+  "normal_period": 4,
+  "normal_preperiod": 2268248,
+  "line_share": 0.3078771714985455
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    18,
+    4
+   ],
+   [
+    10,
+    32,
+    8
+   ],
+   [
+    11,
+    48,
+    9
+   ],
+   [
+    17,
+    56,
+    11
+   ],
+   [
+    18,
+    62,
+    11
+   ],
+   [
+    19,
+    194,
+    31
+   ],
+   [
+    20,
+    218,
+    31
+   ],
+   [
+    21,
+    230,
+    33
+   ],
+   [
+    24,
+    304,
+    44
+   ],
+   [
+    25,
+    312,
+    46
+   ],
+   [
+    26,
+    832,
+    108
+   ],
+   [
+    31,
+    862,
+    110
+   ],
+   [
+    34,
+    1178,
+    147
+   ],
+   [
+    35,
+    1282,
+    155
+   ],
+   [
+    37,
+    1378,
+    172
+   ],
+   [
+    38,
+    1386,
+    174
+   ],
+   [
+    39,
+    2150,
+    224
+   ],
+   [
+    40,
+    2242,
+    236
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 15434,
+  "timeout": true,
+  "heap_reached": 46,
+  "seconds": 600.107,
+  "code": ".454",
+  "group": "solved",
+  "sub": null,
+  "rare": "17",
+  "normal_period": 60620715,
+  "normal_preperiod": 160949019,
+  "line_share": 0.03161742400481361
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    7,
+    6,
+    2
+   ],
+   [
+    12,
+    10,
+    2
+   ],
+   [
+    17,
+    18,
+    4
+   ],
+   [
+    18,
+    48,
+    10
+   ],
+   [
+    19,
+    176,
+    26
+   ],
+   [
+    21,
+    188,
+    29
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 36832,
+  "timeout": true,
+  "heap_reached": 23,
+  "seconds": 620.616,
+  "code": ".104",
+  "group": "solved",
+  "sub": null,
+  "rare": "20",
+  "normal_period": 11770282,
+  "normal_preperiod": 197769598,
+  "line_share": 0.2620148050569229
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    6,
+    6,
+    2
+   ],
+   [
+    10,
+    10,
+    2
+   ],
+   [
+    16,
+    48,
+    6
+   ],
+   [
+    17,
+    56,
+    8
+   ],
+   [
+    19,
+    130,
+    17
+   ],
+   [
+    20,
+    844,
+    98
+   ],
+   [
+    21,
+    2692,
+    318
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 18334,
+  "timeout": true,
+  "heap_reached": 22,
+  "seconds": 642.177,
+  "code": ".106",
+  "group": "solved",
+  "sub": null,
+  "rare": "15",
+  "normal_period": 328226140474,
+  "normal_preperiod": 465384263797,
+  "line_share": 0.011182941497947891
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    14,
+    12,
+    3
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 23540,
+  "timeout": true,
+  "heap_reached": 20,
+  "seconds": null,
+  "code": ".054",
+  "group": "solved",
+  "sub": null,
+  "rare": "38",
+  "normal_period": 10015179,
+  "normal_preperiod": 193235616,
+  "line_share": 0.426889003560268
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    4,
+    14,
+    4
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 17640,
+  "timeout": true,
+  "heap_reached": 5,
+  "seconds": null,
+  "code": ".354",
+  "group": "solved",
+  "sub": null,
+  "rare": "132",
+  "normal_period": 1180,
+  "normal_preperiod": 10061916,
+  "line_share": 0.46325106360933577
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    11,
+    20,
+    3
+   ],
+   [
+    14,
+    24,
+    3
+   ],
+   [
+    17,
+    32,
+    5
+   ],
+   [
+    39,
+    48,
+    5
+   ],
+   [
+    71,
+    80,
+    5
+   ],
+   [
+    236,
+    144,
+    5
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 144,
+  "timeout": true,
+  "heap_reached": 236,
+  "seconds": 600.01,
+  "code": "4.064",
+  "group": "solved",
+  "sub": null,
+  "rare": "52",
+  "normal_period": 16132,
+  "normal_preperiod": 94272,
+  "line_share": 0.990497190588707
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    12,
+    2
+   ],
+   [
+    12,
+    20,
+    2
+   ],
+   [
+    13,
+    28,
+    4
+   ],
+   [
+    14,
+    60,
+    8
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 14868,
+  "timeout": true,
+  "heap_reached": 15,
+  "seconds": null,
+  "code": "4.344",
+  "group": "solved",
+  "sub": null,
+  "rare": "14",
+  "normal_period": 51,
+  "normal_preperiod": 998,
+  "line_share": 0.9999999836956428
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    25,
+    24,
+    5
+   ],
+   [
+    41,
+    32,
+    8
+   ],
+   [
+    53,
+    48,
+    13
+   ],
+   [
+    58,
+    80,
+    15
+   ],
+   [
+    62,
+    128,
+    17
+   ],
+   [
+    83,
+    832,
+    47
+   ],
+   [
+    85,
+    2352,
+    104
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 40480,
+  "timeout": true,
+  "heap_reached": 86,
+  "seconds": 621.551,
+  "code": "4.364",
+  "group": "solved",
+  "sub": null,
+  "rare": "(6#+992)",
+  "normal_period": 62,
+  "normal_preperiod": 11687,
+  "line_share": 0.9999999861497001
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    6,
+    28,
+    5
+   ],
+   [
+    7,
+    82,
+    13
+   ],
+   [
+    9,
+    116,
+    17
+   ],
+   [
+    10,
+    212,
+    24
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 33160,
+  "timeout": true,
+  "heap_reached": 11,
+  "seconds": 606.374,
+  "code": "4.406",
+  "group": "solved",
+  "sub": null,
+  "rare": "23",
+  "normal_period": 44,
+  "normal_preperiod": 294097,
+  "line_share": 0.999999983547547
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    6,
+    12,
+    3
+   ],
+   [
+    21,
+    24,
+    5
+   ],
+   [
+    30,
+    32,
+    8
+   ],
+   [
+    32,
+    64,
+    10
+   ],
+   [
+    42,
+    80,
+    12
+   ],
+   [
+    44,
+    128,
+    15
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 25226,
+  "timeout": true,
+  "heap_reached": 45,
+  "seconds": null,
+  "code": "4.404",
+  "group": "solved",
+  "sub": null,
+  "rare": "132",
+  "normal_period": 145,
+  "normal_preperiod": 6872964789,
+  "line_share": 0.032879317231270584
+ },
+ {
+  "growth": [
+   [
+    5,
+    2,
+    1
+   ],
+   [
+    9,
+    6,
+    2
+   ],
+   [
+    21,
+    12,
+    3
+   ],
+   [
+    23,
+    24,
+    5
+   ],
+   [
+    60,
+    64,
+    10
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 8376,
+  "timeout": true,
+  "heap_reached": 61,
+  "seconds": null,
+  "code": ".004",
+  "group": "partial",
+  "sub": "final",
+  "rare": "184854",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.570895209787946
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    7,
+    6,
+    2
+   ],
+   [
+    13,
+    10,
+    2
+   ],
+   [
+    17,
+    18,
+    4
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 11000,
+  "timeout": true,
+  "heap_reached": 18,
+  "seconds": 158.063,
+  "code": ".005",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "126651",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4306194435127875
+ },
+ {
+  "growth": [
+   [
+    4,
+    2,
+    1
+   ],
+   [
+    7,
+    6,
+    2
+   ],
+   [
+    17,
+    12,
+    3
+   ],
+   [
+    18,
+    24,
+    5
+   ],
+   [
+    19,
+    48,
+    11
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 25680,
+  "timeout": true,
+  "heap_reached": 24,
+  "seconds": 157.572,
+  "code": ".006",
+  "group": "partial",
+  "sub": "final",
+  "rare": "512008",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6584678126901286
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    6,
+    6,
+    2
+   ],
+   [
+    15,
+    12,
+    3
+   ],
+   [
+    16,
+    24,
+    5
+   ],
+   [
+    32,
+    48,
+    7
+   ],
+   [
+    36,
+    80,
+    12
+   ],
+   [
+    41,
+    184,
+    27
+   ],
+   [
+    42,
+    380,
+    45
+   ],
+   [
+    43,
+    864,
+    102
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 33684,
+  "timeout": true,
+  "heap_reached": 44,
+  "seconds": 122.092,
+  "code": ".007",
+  "group": "partial",
+  "sub": "final",
+  "rare": "22476",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6251278098546336
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    8,
+    6,
+    2
+   ],
+   [
+    13,
+    10,
+    2
+   ],
+   [
+    19,
+    36,
+    6
+   ],
+   [
+    20,
+    48,
+    8
+   ],
+   [
+    23,
+    264,
+    38
+   ],
+   [
+    27,
+    406,
+    59
+   ],
+   [
+    28,
+    566,
+    85
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 28748,
+  "timeout": true,
+  "heap_reached": 29,
+  "seconds": 135.351,
+  "code": ".014",
+  "group": "partial",
+  "sub": "final",
+  "rare": "2037",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4304190166258375
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    7,
+    6,
+    2
+   ],
+   [
+    14,
+    10,
+    2
+   ],
+   [
+    17,
+    28,
+    5
+   ],
+   [
+    20,
+    84,
+    14
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 16364,
+  "timeout": true,
+  "heap_reached": 21,
+  "seconds": null,
+  "code": ".015",
+  "group": "partial",
+  "sub": "final",
+  "rare": "237",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.42737246744259505
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    12,
+    10,
+    2
+   ],
+   [
+    15,
+    44,
+    7
+   ],
+   [
+    16,
+    56,
+    10
+   ],
+   [
+    17,
+    132,
+    23
+   ],
+   [
+    19,
+    360,
+    60
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 8876,
+  "timeout": true,
+  "heap_reached": 20,
+  "seconds": 122.072,
+  "code": ".016",
+  "group": "partial",
+  "sub": "final",
+  "rare": "21442",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.547712915091392
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    14,
+    48,
+    7
+   ],
+   [
+    16,
+    184,
+    23
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 8088,
+  "timeout": true,
+  "heap_reached": 17,
+  "seconds": 129.826,
+  "code": ".024",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 102458500",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.7751866447480781
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    14,
+    48,
+    7
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 12176,
+  "timeout": true,
+  "heap_reached": 15,
+  "seconds": null,
+  "code": ".026",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 103557172",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6205837306489855
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    14,
+    18,
+    4
+   ],
+   [
+    16,
+    50,
+    8
+   ],
+   [
+    17,
+    136,
+    24
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10480,
+  "timeout": true,
+  "heap_reached": 19,
+  "seconds": null,
+  "code": ".034",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1079",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.374110968303263
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    12,
+    12,
+    3
+   ],
+   [
+    13,
+    24,
+    6
+   ],
+   [
+    15,
+    48,
+    11
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 24260,
+  "timeout": true,
+  "heap_reached": 17,
+  "seconds": 120.68,
+  "code": ".06",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 114600346",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6459902518203345
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    12,
+    28,
+    5
+   ],
+   [
+    18,
+    44,
+    8
+   ],
+   [
+    20,
+    62,
+    11
+   ],
+   [
+    21,
+    150,
+    20
+   ],
+   [
+    22,
+    216,
+    27
+   ],
+   [
+    23,
+    2008,
+    186
+   ],
+   [
+    24,
+    3060,
+    277
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 30366,
+  "timeout": true,
+  "heap_reached": 25,
+  "seconds": 126.652,
+  "code": ".064",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "7666",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.3974211075561325
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    7,
+    6,
+    2
+   ],
+   [
+    13,
+    10,
+    2
+   ],
+   [
+    17,
+    28,
+    5
+   ],
+   [
+    19,
+    48,
+    10
+   ],
+   [
+    21,
+    112,
+    22
+   ],
+   [
+    23,
+    164,
+    28
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 25200,
+  "timeout": true,
+  "heap_reached": 25,
+  "seconds": 133.69,
+  "code": ".114",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "994228",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6653145481642355
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    15,
+    12,
+    3
+   ],
+   [
+    17,
+    24,
+    5
+   ],
+   [
+    44,
+    48,
+    7
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10848,
+  "timeout": true,
+  "heap_reached": 45,
+  "seconds": 123.037,
+  "code": ".125",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "144558481",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4571722170242653
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    11,
+    12,
+    3
+   ],
+   [
+    14,
+    28,
+    5
+   ],
+   [
+    17,
+    32,
+    6
+   ],
+   [
+    18,
+    56,
+    9
+   ],
+   [
+    19,
+    72,
+    11
+   ],
+   [
+    20,
+    168,
+    24
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 34208,
+  "timeout": true,
+  "heap_reached": 22,
+  "seconds": 129.363,
+  "code": ".126",
+  "group": "partial",
+  "sub": "final",
+  "rare": "20444",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4842542453262211
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    15,
+    12,
+    3
+   ],
+   [
+    17,
+    24,
+    5
+   ],
+   [
+    44,
+    48,
+    7
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10216,
+  "timeout": true,
+  "heap_reached": 45,
+  "seconds": null,
+  "code": ".135",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 110956554",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5506929143145631
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    13,
+    12,
+    3
+   ],
+   [
+    17,
+    24,
+    5
+   ],
+   [
+    32,
+    120,
+    20
+   ],
+   [
+    33,
+    136,
+    22
+   ],
+   [
+    34,
+    160,
+    26
+   ],
+   [
+    35,
+    644,
+    121
+   ],
+   [
+    36,
+    700,
+    132
+   ],
+   [
+    38,
+    1804,
+    323
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 7032,
+  "timeout": true,
+  "heap_reached": 40,
+  "seconds": 120.726,
+  "code": ".136",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 114329631",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6663668534664147
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    6,
+    6,
+    2
+   ],
+   [
+    12,
+    10,
+    2
+   ],
+   [
+    14,
+    28,
+    5
+   ],
+   [
+    17,
+    88,
+    13
+   ],
+   [
+    20,
+    96,
+    15
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 5830,
+  "timeout": true,
+  "heap_reached": 22,
+  "seconds": 121.405,
+  "code": ".14",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1896",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6829451506419081
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    13,
+    12,
+    3
+   ],
+   [
+    23,
+    32,
+    5
+   ],
+   [
+    26,
+    88,
+    12
+   ],
+   [
+    28,
+    128,
+    18
+   ],
+   [
+    29,
+    144,
+    23
+   ],
+   [
+    30,
+    180,
+    26
+   ],
+   [
+    32,
+    192,
+    27
+   ],
+   [
+    33,
+    472,
+    49
+   ],
+   [
+    34,
+    536,
+    55
+   ],
+   [
+    35,
+    544,
+    57
+   ],
+   [
+    36,
+    844,
+    83
+   ],
+   [
+    37,
+    1080,
+    104
+   ],
+   [
+    38,
+    1268,
+    123
+   ],
+   [
+    39,
+    1276,
+    123
+   ],
+   [
+    40,
+    1324,
+    128
+   ],
+   [
+    41,
+    2720,
+    296
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 4320,
+  "timeout": true,
+  "heap_reached": 41,
+  "seconds": 169.28,
+  "code": ".142",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1357",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.2894758254637628
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    10,
+    10,
+    2
+   ],
+   [
+    13,
+    18,
+    4
+   ],
+   [
+    16,
+    44,
+    7
+   ],
+   [
+    17,
+    52,
+    9
+   ],
+   [
+    18,
+    84,
+    15
+   ],
+   [
+    20,
+    208,
+    29
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 12808,
+  "timeout": true,
+  "heap_reached": 21,
+  "seconds": 124.114,
+  "code": ".143",
+  "group": "partial",
+  "sub": "final",
+  "rare": "9417",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.803535936407753
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    18,
+    12,
+    3
+   ],
+   [
+    19,
+    16,
+    4
+   ],
+   [
+    22,
+    62,
+    10
+   ],
+   [
+    25,
+    104,
+    14
+   ],
+   [
+    28,
+    638,
+    67
+   ],
+   [
+    30,
+    1350,
+    134
+   ],
+   [
+    31,
+    1774,
+    186
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 15862,
+  "timeout": true,
+  "heap_reached": 32,
+  "seconds": 126.069,
+  "code": ".146",
+  "group": "partial",
+  "sub": "final",
+  "rare": "5817",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.3981206643520955
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    8,
+    12,
+    3
+   ],
+   [
+    13,
+    24,
+    5
+   ],
+   [
+    15,
+    48,
+    7
+   ],
+   [
+    18,
+    96,
+    12
+   ],
+   [
+    20,
+    304,
+    38
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 27648,
+  "timeout": true,
+  "heap_reached": 22,
+  "seconds": null,
+  "code": ".161",
+  "group": "partial",
+  "sub": "final",
+  "rare": "489",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.1512796256299692
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    10,
+    10,
+    2
+   ],
+   [
+    14,
+    18,
+    4
+   ],
+   [
+    16,
+    36,
+    7
+   ],
+   [
+    17,
+    60,
+    12
+   ],
+   [
+    19,
+    260,
+    32
+   ],
+   [
+    20,
+    288,
+    34
+   ],
+   [
+    21,
+    350,
+    46
+   ],
+   [
+    22,
+    418,
+    55
+   ],
+   [
+    23,
+    474,
+    63
+   ],
+   [
+    24,
+    834,
+    103
+   ],
+   [
+    25,
+    876,
+    108
+   ],
+   [
+    26,
+    1224,
+    136
+   ],
+   [
+    27,
+    1474,
+    180
+   ],
+   [
+    28,
+    1596,
+    198
+   ],
+   [
+    29,
+    1736,
+    214
+   ],
+   [
+    30,
+    1878,
+    229
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 7570,
+  "timeout": true,
+  "heap_reached": 31,
+  "seconds": 120.558,
+  "code": ".162",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "107427420",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5448012537310207
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    8,
+    12,
+    3
+   ],
+   [
+    12,
+    16,
+    4
+   ],
+   [
+    14,
+    20,
+    4
+   ],
+   [
+    17,
+    44,
+    8
+   ],
+   [
+    18,
+    52,
+    10
+   ],
+   [
+    20,
+    100,
+    17
+   ],
+   [
+    23,
+    116,
+    18
+   ],
+   [
+    26,
+    176,
+    23
+   ],
+   [
+    27,
+    284,
+    35
+   ],
+   [
+    29,
+    362,
+    41
+   ],
+   [
+    30,
+    412,
+    48
+   ],
+   [
+    32,
+    432,
+    48
+   ],
+   [
+    33,
+    460,
+    51
+   ],
+   [
+    35,
+    478,
+    54
+   ],
+   [
+    36,
+    502,
+    56
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 13352,
+  "timeout": true,
+  "heap_reached": 38,
+  "seconds": 125.033,
+  "code": ".163",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "2815290",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.492731732058665
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    8,
+    10,
+    2
+   ],
+   [
+    13,
+    12,
+    3
+   ],
+   [
+    19,
+    36,
+    8
+   ],
+   [
+    25,
+    44,
+    8
+   ],
+   [
+    28,
+    70,
+    13
+   ],
+   [
+    29,
+    90,
+    16
+   ],
+   [
+    34,
+    394,
+    60
+   ],
+   [
+    37,
+    1442,
+    203
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10894,
+  "timeout": true,
+  "heap_reached": 39,
+  "seconds": 122.126,
+  "code": ".164",
+  "group": "partial",
+  "sub": "final",
+  "rare": "333838",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.3295549516934406
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    10,
+    12,
+    3
+   ],
+   [
+    11,
+    16,
+    3
+   ],
+   [
+    16,
+    46,
+    10
+   ],
+   [
+    17,
+    54,
+    11
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 14172,
+  "timeout": true,
+  "heap_reached": 18,
+  "seconds": 162.975,
+  "code": ".166",
+  "group": "partial",
+  "sub": "final",
+  "rare": "176",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.21242766777442304
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    6,
+    10,
+    2
+   ],
+   [
+    9,
+    12,
+    3
+   ],
+   [
+    14,
+    34,
+    9
+   ],
+   [
+    15,
+    42,
+    10
+   ],
+   [
+    16,
+    186,
+    26
+   ],
+   [
+    17,
+    214,
+    30
+   ],
+   [
+    18,
+    244,
+    36
+   ],
+   [
+    21,
+    262,
+    37
+   ],
+   [
+    22,
+    298,
+    41
+   ],
+   [
+    23,
+    304,
+    41
+   ],
+   [
+    24,
+    318,
+    41
+   ],
+   [
+    25,
+    324,
+    43
+   ],
+   [
+    26,
+    342,
+    48
+   ],
+   [
+    27,
+    402,
+    58
+   ],
+   [
+    28,
+    406,
+    58
+   ],
+   [
+    30,
+    1864,
+    171
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 3688,
+  "timeout": true,
+  "heap_reached": 30,
+  "seconds": 124.68,
+  "code": ".167",
+  "group": "partial",
+  "sub": "final",
+  "rare": "60",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.2676976658621349
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    13,
+    10,
+    2
+   ],
+   [
+    14,
+    28,
+    5
+   ],
+   [
+    16,
+    80,
+    13
+   ],
+   [
+    21,
+    182,
+    36
+   ],
+   [
+    23,
+    234,
+    54
+   ],
+   [
+    24,
+    242,
+    54
+   ],
+   [
+    28,
+    306,
+    61
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 8758,
+  "timeout": true,
+  "heap_reached": 29,
+  "seconds": 123.095,
+  "code": ".172",
+  "group": "partial",
+  "sub": "final",
+  "rare": "2352",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.49382222832147293
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    10,
+    10,
+    2
+   ],
+   [
+    11,
+    28,
+    5
+   ],
+   [
+    12,
+    82,
+    15
+   ],
+   [
+    13,
+    142,
+    24
+   ],
+   [
+    14,
+    320,
+    42
+   ],
+   [
+    19,
+    368,
+    48
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 9222,
+  "timeout": true,
+  "heap_reached": 20,
+  "seconds": 128.377,
+  "code": ".174",
+  "group": "partial",
+  "sub": "final",
+  "rare": "57",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.12332162131727639
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    13,
+    12,
+    3
+   ],
+   [
+    18,
+    24,
+    5
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 15408,
+  "timeout": true,
+  "heap_reached": 44,
+  "seconds": 165.268,
+  "code": ".204",
+  "group": "partial",
+  "sub": "final",
+  "rare": "2245",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4975399236961852
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    14,
+    4
+   ],
+   [
+    8,
+    20,
+    5
+   ],
+   [
+    10,
+    34,
+    8
+   ],
+   [
+    11,
+    164,
+    31
+   ],
+   [
+    12,
+    200,
+    37
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 8410,
+  "timeout": true,
+  "heap_reached": 14,
+  "seconds": null,
+  "code": ".205",
+  "group": "partial",
+  "sub": "final",
+  "rare": "112",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.27553070609468
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    15,
+    12,
+    3
+   ],
+   [
+    16,
+    24,
+    5
+   ],
+   [
+    26,
+    48,
+    7
+   ],
+   [
+    31,
+    352,
+    47
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10112,
+  "timeout": true,
+  "heap_reached": 33,
+  "seconds": 122.323,
+  "code": ".206",
+  "group": "partial",
+  "sub": "final",
+  "rare": "10339",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4220051455675397
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    9,
+    14,
+    4
+   ],
+   [
+    10,
+    32,
+    8
+   ],
+   [
+    11,
+    60,
+    14
+   ],
+   [
+    12,
+    144,
+    30
+   ],
+   [
+    13,
+    272,
+    55
+   ],
+   [
+    14,
+    2176,
+    487
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 12648,
+  "timeout": true,
+  "heap_reached": 15,
+  "seconds": 123.895,
+  "code": ".207",
+  "group": "partial",
+  "sub": "final",
+  "rare": "155",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.21288623738967363
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    9,
+    12,
+    3
+   ],
+   [
+    12,
+    24,
+    5
+   ],
+   [
+    14,
+    48,
+    7
+   ],
+   [
+    17,
+    80,
+    10
+   ],
+   [
+    19,
+    304,
+    45
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 22520,
+  "timeout": true,
+  "heap_reached": 21,
+  "seconds": 126.715,
+  "code": ".224",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1634005",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6865467280556001
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    12,
+    28,
+    5
+   ],
+   [
+    13,
+    82,
+    13
+   ],
+   [
+    14,
+    104,
+    17
+   ],
+   [
+    20,
+    276,
+    32
+   ],
+   [
+    21,
+    640,
+    60
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 18008,
+  "timeout": true,
+  "heap_reached": 22,
+  "seconds": 168.062,
+  "code": ".244",
+  "group": "partial",
+  "sub": "final",
+  "rare": "65367",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6540716609198536
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    26,
+    5
+   ],
+   [
+    17,
+    42,
+    6
+   ],
+   [
+    22,
+    78,
+    9
+   ],
+   [
+    23,
+    118,
+    15
+   ],
+   [
+    24,
+    426,
+    35
+   ],
+   [
+    30,
+    618,
+    45
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 11370,
+  "timeout": true,
+  "heap_reached": 33,
+  "seconds": 128.335,
+  "code": ".245",
+  "group": "partial",
+  "sub": "final",
+  "rare": "151",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.13986876056949005
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    8,
+    12,
+    3
+   ],
+   [
+    12,
+    36,
+    7
+   ],
+   [
+    13,
+    176,
+    28
+   ],
+   [
+    15,
+    220,
+    35
+   ],
+   [
+    16,
+    460,
+    59
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 23556,
+  "timeout": true,
+  "heap_reached": 18,
+  "seconds": null,
+  "code": ".264",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1992",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5284149958043164
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    5,
+    12,
+    3
+   ],
+   [
+    7,
+    16,
+    4
+   ],
+   [
+    9,
+    20,
+    4
+   ],
+   [
+    10,
+    36,
+    6
+   ],
+   [
+    13,
+    72,
+    14
+   ],
+   [
+    14,
+    184,
+    29
+   ],
+   [
+    18,
+    216,
+    36
+   ],
+   [
+    19,
+    280,
+    40
+   ],
+   [
+    23,
+    412,
+    58
+   ],
+   [
+    25,
+    624,
+    87
+   ],
+   [
+    28,
+    648,
+    90
+   ],
+   [
+    29,
+    738,
+    106
+   ],
+   [
+    31,
+    754,
+    107
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 4562,
+  "timeout": true,
+  "heap_reached": 32,
+  "seconds": 122.291,
+  "code": ".314",
+  "group": "partial",
+  "sub": "final",
+  "rare": "180149",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5550742052571559
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    9,
+    12,
+    3
+   ],
+   [
+    10,
+    28,
+    5
+   ],
+   [
+    11,
+    48,
+    7
+   ],
+   [
+    12,
+    144,
+    20
+   ],
+   [
+    13,
+    256,
+    30
+   ],
+   [
+    14,
+    704,
+    83
+   ],
+   [
+    15,
+    1120,
+    130
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 25656,
+  "timeout": true,
+  "heap_reached": 16,
+  "seconds": 131.9,
+  "code": ".324",
+  "group": "partial",
+  "sub": "final",
+  "rare": "126",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.2505160231842782
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    10,
+    12,
+    3
+   ],
+   [
+    13,
+    24,
+    5
+   ],
+   [
+    16,
+    48,
+    7
+   ],
+   [
+    18,
+    124,
+    23
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 13488,
+  "timeout": true,
+  "heap_reached": 19,
+  "seconds": 122.195,
+  "code": ".334",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "3226764",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6197064769873444
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    8,
+    28,
+    5
+   ],
+   [
+    9,
+    80,
+    13
+   ],
+   [
+    10,
+    248,
+    35
+   ],
+   [
+    11,
+    488,
+    68
+   ],
+   [
+    12,
+    1144,
+    148
+   ],
+   [
+    13,
+    2328,
+    304
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 22316,
+  "timeout": true,
+  "heap_reached": 14,
+  "seconds": 127.062,
+  "code": ".336",
+  "group": "partial",
+  "sub": "final",
+  "rare": "223",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4384790689979795
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    13,
+    12,
+    3
+   ],
+   [
+    22,
+    16,
+    3
+   ],
+   [
+    25,
+    44,
+    11
+   ],
+   [
+    27,
+    56,
+    15
+   ],
+   [
+    28,
+    128,
+    30
+   ],
+   [
+    29,
+    134,
+    32
+   ],
+   [
+    30,
+    218,
+    38
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 6668,
+  "timeout": true,
+  "heap_reached": 31,
+  "seconds": 120.916,
+  "code": ".342",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 101355471",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.7043912579112414
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    10,
+    28,
+    5
+   ],
+   [
+    11,
+    74,
+    12
+   ],
+   [
+    15,
+    96,
+    14
+   ],
+   [
+    16,
+    228,
+    30
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 8378,
+  "timeout": true,
+  "heap_reached": 17,
+  "seconds": 126.417,
+  "code": ".344",
+  "group": "partial",
+  "sub": "final",
+  "rare": "8679",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5604903377431012
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    10,
+    12,
+    3
+   ],
+   [
+    11,
+    16,
+    4
+   ],
+   [
+    15,
+    32,
+    7
+   ],
+   [
+    16,
+    40,
+    8
+   ],
+   [
+    17,
+    80,
+    14
+   ],
+   [
+    18,
+    88,
+    15
+   ],
+   [
+    20,
+    120,
+    18
+   ],
+   [
+    21,
+    168,
+    27
+   ],
+   [
+    22,
+    192,
+    30
+   ],
+   [
+    23,
+    252,
+    38
+   ],
+   [
+    24,
+    1066,
+    141
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 3914,
+  "timeout": true,
+  "heap_reached": 25,
+  "error": "Used 11 MB of memory.",
+  "seconds": 38.663,
+  "code": ".346",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 105245964",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5082131869208333
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    8,
+    12,
+    3
+   ],
+   [
+    13,
+    24,
+    5
+   ],
+   [
+    15,
+    48,
+    7
+   ],
+   [
+    18,
+    96,
+    12
+   ],
+   [
+    20,
+    304,
+    38
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 25648,
+  "timeout": true,
+  "heap_reached": 22,
+  "seconds": null,
+  "code": ".36",
+  "group": "partial",
+  "sub": "final",
+  "rare": "516",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.20670906486411114
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    12,
+    28,
+    5
+   ],
+   [
+    17,
+    3886,
+    473
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 24346,
+  "timeout": true,
+  "heap_reached": 18,
+  "seconds": 138.132,
+  "code": ".362",
+  "group": "partial",
+  "sub": "final",
+  "rare": "529",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5201917899952072
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    9,
+    12,
+    3
+   ],
+   [
+    22,
+    28,
+    5
+   ],
+   [
+    26,
+    56,
+    7
+   ],
+   [
+    33,
+    64,
+    10
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 7688,
+  "timeout": true,
+  "heap_reached": 34,
+  "seconds": 120.591,
+  "code": ".364",
+  "group": "partial",
+  "sub": "final",
+  "rare": "977",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.0
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    8,
+    12,
+    3
+   ],
+   [
+    13,
+    16,
+    3
+   ],
+   [
+    15,
+    28,
+    4
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 8560,
+  "timeout": true,
+  "heap_reached": 17,
+  "seconds": 122.384,
+  "code": ".366",
+  "group": "partial",
+  "sub": "final",
+  "rare": "827",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.12346200716377002
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    8,
+    24,
+    5
+   ],
+   [
+    9,
+    48,
+    7
+   ],
+   [
+    11,
+    128,
+    21
+   ],
+   [
+    12,
+    288,
+    37
+   ],
+   [
+    13,
+    1760,
+    215
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 44848,
+  "timeout": true,
+  "heap_reached": 14,
+  "seconds": 143.678,
+  "code": ".371",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1498349",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.7623329394352291
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    6,
+    12,
+    3
+   ],
+   [
+    25,
+    24,
+    5
+   ],
+   [
+    28,
+    146,
+    33
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 13858,
+  "timeout": true,
+  "heap_reached": 30,
+  "seconds": 123.039,
+  "code": ".374",
+  "group": "partial",
+  "sub": "final",
+  "rare": "246",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.13527646592855924
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    11,
+    18,
+    4
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 11000,
+  "timeout": true,
+  "heap_reached": 12,
+  "seconds": 130.441,
+  "code": ".404",
+  "group": "partial",
+  "sub": "final",
+  "rare": "369",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.28059106586817584
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    8,
+    10,
+    2
+   ],
+   [
+    11,
+    12,
+    2
+   ],
+   [
+    18,
+    16,
+    3
+   ],
+   [
+    28,
+    24,
+    3
+   ],
+   [
+    75,
+    40,
+    3
+   ],
+   [
+    181,
+    72,
+    3
+   ],
+   [
+    402,
+    136,
+    3
+   ],
+   [
+    939,
+    264,
+    3
+   ],
+   [
+    2078,
+    520,
+    3
+   ],
+   [
+    5447,
+    1032,
+    3
+   ],
+   [
+    17283,
+    2056,
+    3
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 2056,
+  "timeout": true,
+  "heap_reached": 17283,
+  "seconds": 120.007,
+  "code": ".414",
+  "group": "open",
+  "sub": null,
+  "rare": "\u2265 111088039",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5900545326611718
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    18,
+    4
+   ],
+   [
+    10,
+    32,
+    8
+   ],
+   [
+    11,
+    48,
+    9
+   ],
+   [
+    16,
+    52,
+    10
+   ],
+   [
+    17,
+    60,
+    12
+   ],
+   [
+    18,
+    62,
+    12
+   ],
+   [
+    19,
+    178,
+    29
+   ],
+   [
+    20,
+    190,
+    29
+   ],
+   [
+    25,
+    250,
+    41
+   ],
+   [
+    26,
+    618,
+    88
+   ],
+   [
+    31,
+    622,
+    89
+   ],
+   [
+    34,
+    758,
+    103
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 7878,
+  "timeout": true,
+  "heap_reached": 35,
+  "seconds": 132.57,
+  "code": ".416",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1014",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.08223284911771724
+ },
+ {
+  "growth": [
+   [
+    3,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    11,
+    18,
+    4
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 11000,
+  "timeout": true,
+  "heap_reached": 12,
+  "seconds": 120.898,
+  "code": ".444",
+  "group": "partial",
+  "sub": "final",
+  "rare": "364",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.22971832258748276
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    7,
+    12,
+    2
+   ],
+   [
+    9,
+    30,
+    5
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 17982,
+  "timeout": true,
+  "heap_reached": 11,
+  "seconds": 165.655,
+  "code": ".564",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1687",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.1219044249062695
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    11,
+    24,
+    5
+   ],
+   [
+    12,
+    48,
+    7
+   ],
+   [
+    15,
+    96,
+    12
+   ],
+   [
+    16,
+    304,
+    38
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 28184,
+  "timeout": true,
+  "heap_reached": 17,
+  "seconds": null,
+  "code": ".6",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1584",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.3426560797884593
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    11,
+    12,
+    3
+   ],
+   [
+    27,
+    28,
+    5
+   ],
+   [
+    31,
+    56,
+    7
+   ],
+   [
+    38,
+    96,
+    12
+   ],
+   [
+    46,
+    368,
+    27
+   ],
+   [
+    47,
+    1504,
+    89
+   ],
+   [
+    48,
+    1512,
+    92
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 25904,
+  "timeout": true,
+  "heap_reached": 51,
+  "seconds": null,
+  "code": ".604",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "35329942",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.38205072551275227
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    7,
+    18,
+    4
+   ],
+   [
+    8,
+    28,
+    5
+   ],
+   [
+    10,
+    44,
+    5
+   ],
+   [
+    11,
+    516,
+    52
+   ],
+   [
+    12,
+    764,
+    89
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10862,
+  "timeout": true,
+  "heap_reached": 13,
+  "seconds": 122.779,
+  "code": ".606",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "183792",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.6482707625739126
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    7,
+    28,
+    5
+   ],
+   [
+    10,
+    44,
+    8
+   ],
+   [
+    11,
+    62,
+    11
+   ],
+   [
+    12,
+    122,
+    17
+   ],
+   [
+    13,
+    346,
+    37
+   ],
+   [
+    14,
+    2248,
+    207
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 38786,
+  "timeout": true,
+  "heap_reached": 15,
+  "seconds": 133.801,
+  "code": ".64",
+  "group": "partial",
+  "sub": "final",
+  "rare": "488",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.2956452348794906
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    28,
+    5
+   ],
+   [
+    10,
+    74,
+    12
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 14220,
+  "timeout": true,
+  "heap_reached": 15,
+  "seconds": 126.205,
+  "code": ".74",
+  "group": "partial",
+  "sub": "final",
+  "rare": "1386",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.47297160032826513
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    4,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    9,
+    18,
+    4
+   ],
+   [
+    16,
+    34,
+    5
+   ],
+   [
+    20,
+    42,
+    7
+   ],
+   [
+    21,
+    78,
+    12
+   ],
+   [
+    28,
+    90,
+    14
+   ],
+   [
+    29,
+    102,
+    16
+   ],
+   [
+    31,
+    118,
+    17
+   ],
+   [
+    33,
+    130,
+    18
+   ],
+   [
+    34,
+    162,
+    21
+   ],
+   [
+    37,
+    166,
+    22
+   ],
+   [
+    38,
+    174,
+    23
+   ],
+   [
+    42,
+    186,
+    25
+   ],
+   [
+    43,
+    374,
+    43
+   ],
+   [
+    44,
+    458,
+    51
+   ],
+   [
+    47,
+    466,
+    52
+   ],
+   [
+    50,
+    482,
+    52
+   ],
+   [
+    53,
+    614,
+    61
+   ],
+   [
+    58,
+    662,
+    66
+   ],
+   [
+    65,
+    674,
+    68
+   ],
+   [
+    66,
+    686,
+    70
+   ],
+   [
+    67,
+    850,
+    77
+   ],
+   [
+    68,
+    906,
+    79
+   ],
+   [
+    69,
+    930,
+    81
+   ],
+   [
+    73,
+    934,
+    82
+   ],
+   [
+    76,
+    942,
+    83
+   ],
+   [
+    78,
+    954,
+    83
+   ],
+   [
+    82,
+    970,
+    83
+   ],
+   [
+    93,
+    1018,
+    85
+   ],
+   [
+    110,
+    1082,
+    87
+   ],
+   [
+    123,
+    1098,
+    89
+   ],
+   [
+    134,
+    1106,
+    90
+   ],
+   [
+    139,
+    1110,
+    91
+   ],
+   [
+    277,
+    1174,
+    91
+   ],
+   [
+    661,
+    1302,
+    91
+   ],
+   [
+    1822,
+    1558,
+    91
+   ],
+   [
+    5757,
+    2070,
+    91
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 2070,
+  "timeout": true,
+  "heap_reached": 5757,
+  "seconds": 124.544,
+  "code": ".744",
+  "group": "partial",
+  "sub": "final",
+  "rare": "876",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.34903831188337864
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    11,
+    34,
+    9
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10210,
+  "timeout": true,
+  "heap_reached": 12,
+  "seconds": 152.349,
+  "code": ".76",
+  "group": "partial",
+  "sub": "final",
+  "rare": "219248",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.48546392354666096
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    7,
+    12,
+    2
+   ],
+   [
+    11,
+    16,
+    3
+   ],
+   [
+    15,
+    24,
+    3
+   ],
+   [
+    38,
+    40,
+    3
+   ],
+   [
+    141,
+    72,
+    3
+   ],
+   [
+    315,
+    136,
+    3
+   ],
+   [
+    658,
+    264,
+    3
+   ],
+   [
+    1336,
+    520,
+    3
+   ],
+   [
+    3058,
+    1032,
+    3
+   ],
+   [
+    6488,
+    2056,
+    3
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 2056,
+  "timeout": true,
+  "heap_reached": 14967,
+  "error": "Used 11 MB of memory.",
+  "seconds": 128.002,
+  "code": ".764",
+  "group": "partial",
+  "sub": "final",
+  "rare": "12078",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.259230644807144
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    9,
+    12,
+    2
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 6260,
+  "timeout": true,
+  "heap_reached": 10,
+  "seconds": null,
+  "code": ".774",
+  "group": "partial",
+  "sub": "final",
+  "rare": "352",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.16707358136649278
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    4,
+    10,
+    2
+   ],
+   [
+    5,
+    18,
+    4
+   ],
+   [
+    10,
+    24,
+    5
+   ],
+   [
+    14,
+    32,
+    5
+   ],
+   [
+    34,
+    48,
+    5
+   ],
+   [
+    301,
+    80,
+    5
+   ],
+   [
+    653,
+    144,
+    5
+   ],
+   [
+    1362,
+    272,
+    5
+   ],
+   [
+    2860,
+    528,
+    5
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 528,
+  "timeout": true,
+  "heap_reached": 2860,
+  "seconds": 120.008,
+  "code": ".776",
+  "group": "partial",
+  "sub": "final",
+  "rare": "503",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.35893481441584413
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    10,
+    12,
+    3
+   ],
+   [
+    27,
+    24,
+    5
+   ],
+   [
+    34,
+    32,
+    8
+   ],
+   [
+    37,
+    64,
+    10
+   ],
+   [
+    43,
+    80,
+    15
+   ],
+   [
+    51,
+    96,
+    20
+   ],
+   [
+    52,
+    104,
+    21
+   ],
+   [
+    59,
+    124,
+    24
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 4892,
+  "timeout": true,
+  "heap_reached": 60,
+  "seconds": 138.387,
+  "code": "4.004",
+  "group": "partial",
+  "sub": "final",
+  "rare": "8914",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.5472161332006333
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    13,
+    18,
+    2
+   ],
+   [
+    79,
+    34,
+    2
+   ],
+   [
+    198,
+    66,
+    2
+   ],
+   [
+    508,
+    130,
+    2
+   ],
+   [
+    1118,
+    258,
+    2
+   ],
+   [
+    2401,
+    514,
+    2
+   ],
+   [
+    9499,
+    1026,
+    2
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 1026,
+  "timeout": true,
+  "heap_reached": 9499,
+  "seconds": 120.009,
+  "code": "4.007",
+  "group": "partial",
+  "sub": "final",
+  "rare": "2259",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4505987514653588
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    5,
+    10,
+    2
+   ],
+   [
+    6,
+    28,
+    5
+   ],
+   [
+    7,
+    108,
+    16
+   ],
+   [
+    8,
+    152,
+    22
+   ],
+   [
+    9,
+    194,
+    31
+   ],
+   [
+    10,
+    414,
+    51
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 24926,
+  "timeout": true,
+  "heap_reached": 11,
+  "seconds": 144.923,
+  "code": "4.026",
+  "group": "partial",
+  "sub": "growing",
+  "rare": "611925",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.3550140133699954
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    5,
+    6,
+    2
+   ],
+   [
+    9,
+    10,
+    2
+   ],
+   [
+    11,
+    28,
+    5
+   ],
+   [
+    13,
+    42,
+    8
+   ],
+   [
+    14,
+    46,
+    8
+   ],
+   [
+    17,
+    82,
+    10
+   ],
+   [
+    18,
+    158,
+    13
+   ],
+   [
+    19,
+    502,
+    34
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 28994,
+  "timeout": true,
+  "heap_reached": 21,
+  "seconds": 143.475,
+  "code": "4.044",
+  "group": "partial",
+  "sub": "final",
+  "rare": "184",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.020286516254219386
+ },
+ {
+  "growth": [
+   [
+    2,
+    2,
+    1
+   ],
+   [
+    3,
+    6,
+    2
+   ],
+   [
+    7,
+    10,
+    2
+   ],
+   [
+    10,
+    26,
+    5
+   ],
+   [
+    13,
+    50,
+    6
+   ],
+   [
+    15,
+    178,
+    18
+   ],
+   [
+    16,
+    338,
+    33
+   ],
+   [
+    17,
+    644,
+    61
+   ],
+   [
+    18,
+    876,
+    82
+   ],
+   [
+    19,
+    1098,
+    99
+   ],
+   [
+    20,
+    1114,
+    100
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 11326,
+  "timeout": true,
+  "heap_reached": 21,
+  "seconds": 123.982,
+  "code": "4.045",
+  "group": "partial",
+  "sub": "final",
+  "rare": "34",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.0697153126572258
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    7,
+    12,
+    3
+   ],
+   [
+    12,
+    28,
+    5
+   ],
+   [
+    13,
+    64,
+    11
+   ],
+   [
+    14,
+    128,
+    18
+   ],
+   [
+    15,
+    272,
+    31
+   ],
+   [
+    17,
+    10696,
+    1134
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 10696,
+  "timeout": true,
+  "heap_reached": 17,
+  "seconds": null,
+  "code": "4.324",
+  "group": "partial",
+  "sub": "final",
+  "rare": "271",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.1555351257835736
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    3,
+    10,
+    2
+   ],
+   [
+    4,
+    28,
+    5
+   ],
+   [
+    5,
+    112,
+    16
+   ],
+   [
+    6,
+    672,
+    85
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 18264,
+  "timeout": true,
+  "heap_reached": 7,
+  "seconds": 130.117,
+  "code": "4.327",
+  "group": "partial",
+  "sub": "final",
+  "rare": "7111",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.4358144851271589
+ },
+ {
+  "growth": [
+   [
+    1,
+    2,
+    1
+   ],
+   [
+    2,
+    6,
+    2
+   ],
+   [
+    3,
+    10,
+    2
+   ],
+   [
+    7,
+    16,
+    3
+   ],
+   [
+    9,
+    28,
+    7
+   ],
+   [
+    15,
+    32,
+    8
+   ],
+   [
+    16,
+    42,
+    9
+   ],
+   [
+    17,
+    92,
+    17
+   ],
+   [
+    21,
+    178,
+    45
+   ],
+   [
+    27,
+    198,
+    49
+   ],
+   [
+    29,
+    202,
+    50
+   ]
+  ],
+  "solved": false,
+  "Q_max_tried": 21462,
+  "timeout": true,
+  "heap_reached": 33,
+  "seconds": 130.032,
+  "code": "4.367",
+  "group": "partial",
+  "sub": "final",
+  "rare": "142",
+  "normal_period": null,
+  "normal_preperiod": null,
+  "line_share": 0.14441455563307606
+ }
+]

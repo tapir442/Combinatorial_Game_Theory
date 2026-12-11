@@ -1,0 +1,95 @@
+code     group    misère quotient                                      normal play                   
+.156     solved   |Q| = 34, |P| = 2, tame, heap 11489, per 349         p = 349, pre = 3,479
+.644     solved   |Q| = 172, |P| = 7, wild, heap 11099, per 442        p = 442, pre = 3,256
+.054     solved   time limit; Q_h stable to h = 14: |Q_h| = 12         p = 10,015,179, pre = 193,235,616
+.055     solved   time limit; Q_h stable to h = 36: |Q_h| = 746        p = 148, pre = 259
+.104     solved   time limit; Q_h stable to h = 21: |Q_h| = 188        p = 11,770,282, pre = 197,769,598
+.106     solved   time limit; Q_h stable to h = 21: |Q_h| = 2692       p = 328,226,140,474, pre = 465,384,263,797
+.127     solved   time limit; Q_h stable to h = 13: |Q_h| = 532        p = 4, pre = 46,578
+.16      solved   time limit; Q_h stable to h = 18: |Q_h| = 4578       p = 149,459, pre = 105,351
+.165     solved   time limit; Q_h stable to h = 14: |Q_h| = 72         p = 1,550, pre = 5,181
+.354     solved   time limit; Q_h stable to h = 4: |Q_h| = 14          p = 1,180, pre = 10,061,916
+.356     solved   time limit; Q_h stable to h = 21: |Q_h| = 256        p = 142, pre = 7,315
+.376     solved   time limit; Q_h stable to h = 19: |Q_h| = 1504       p = 4, pre = 2,268,248
+.45      solved   time limit; Q_h stable to h = 26: |Q_h| = 550        p = 20, pre = 498
+.454     solved   time limit; Q_h stable to h = 40: |Q_h| = 2242       p = 60,620,715, pre = 160,949,019
+.56      solved   time limit; Q_h stable to h = 22778: |Q_h| = 130     p = 144, pre = 326,640
+4.064    solved   time limit; Q_h stable to h = 236: |Q_h| = 144       p = 16,132, pre = 94,272
+4.344    solved   time limit; Q_h stable to h = 14: |Q_h| = 60         p = 51, pre = 998
+4.364    solved   time limit; Q_h stable to h = 85: |Q_h| = 2352       p = 62, pre = 11,687
+4.404    solved   time limit; Q_h stable to h = 44: |Q_h| = 128        p = 145, pre = 6,872,964,789
+4.406    solved   time limit; Q_h stable to h = 10: |Q_h| = 212        p = 44, pre = 294,097
+.004     partial  time limit; Q_h stable to h = 60: |Q_h| = 64         rare 184854
+.005     partial  time limit; Q_h stable to h = 17: |Q_h| = 18         rare 126651
+.006     partial  time limit; Q_h stable to h = 19: |Q_h| = 48         rare 512008
+.007     partial  time limit; Q_h stable to h = 43: |Q_h| = 864        rare 22476
+.014     partial  time limit; Q_h stable to h = 28: |Q_h| = 566        rare 2037
+.015     partial  time limit; Q_h stable to h = 20: |Q_h| = 84         rare 237
+.016     partial  time limit; Q_h stable to h = 19: |Q_h| = 360        rare 21442
+.034     partial  time limit; Q_h stable to h = 17: |Q_h| = 136        rare 1079
+.064     partial  time limit; Q_h stable to h = 24: |Q_h| = 3060       rare 7666
+.114     partial  time limit; Q_h stable to h = 23: |Q_h| = 164        rare 994228
+.125     partial  time limit; Q_h stable to h = 44: |Q_h| = 48         rare 144558481
+.126     partial  time limit; Q_h stable to h = 20: |Q_h| = 168        rare 20444
+.14      partial  time limit; Q_h stable to h = 20: |Q_h| = 96         rare 1896
+.142     partial  time limit; Q_h stable to h = 41: |Q_h| = 2720       rare 1357
+.143     partial  time limit; Q_h stable to h = 20: |Q_h| = 208        rare 9417
+.146     partial  time limit; Q_h stable to h = 31: |Q_h| = 1774       rare 5817
+.161     partial  time limit; Q_h stable to h = 20: |Q_h| = 304        rare 489
+.162     partial  time limit; Q_h stable to h = 30: |Q_h| = 1878       rare 107427420
+.163     partial  time limit; Q_h stable to h = 36: |Q_h| = 502        rare 2815290
+.164     partial  time limit; Q_h stable to h = 37: |Q_h| = 1442       rare 333838
+.166     partial  time limit; Q_h stable to h = 17: |Q_h| = 54         rare 176
+.167     partial  time limit; Q_h stable to h = 30: |Q_h| = 1864       rare 60
+.172     partial  time limit; Q_h stable to h = 28: |Q_h| = 306        rare 2352
+.174     partial  time limit; Q_h stable to h = 19: |Q_h| = 368        rare 57
+.204     partial  time limit; Q_h stable to h = 18: |Q_h| = 24         rare 2245
+.205     partial  time limit; Q_h stable to h = 12: |Q_h| = 200        rare 112
+.206     partial  time limit; Q_h stable to h = 31: |Q_h| = 352        rare 10339
+.207     partial  time limit; Q_h stable to h = 14: |Q_h| = 2176       rare 155
+.224     partial  time limit; Q_h stable to h = 19: |Q_h| = 304        rare 1634005
+.244     partial  time limit; Q_h stable to h = 21: |Q_h| = 640        rare 65367
+.245     partial  time limit; Q_h stable to h = 30: |Q_h| = 618        rare 151
+.264     partial  time limit; Q_h stable to h = 16: |Q_h| = 460        rare 1992
+.314     partial  time limit; Q_h stable to h = 31: |Q_h| = 754        rare 180149
+.324     partial  time limit; Q_h stable to h = 15: |Q_h| = 1120       rare 126
+.334     partial  time limit; Q_h stable to h = 18: |Q_h| = 124        rare 3226764
+.336     partial  time limit; Q_h stable to h = 13: |Q_h| = 2328       rare 223
+.344     partial  time limit; Q_h stable to h = 16: |Q_h| = 228        rare 8679
+.36      partial  time limit; Q_h stable to h = 20: |Q_h| = 304        rare 516
+.362     partial  time limit; Q_h stable to h = 17: |Q_h| = 3886       rare 529
+.364     partial  time limit; Q_h stable to h = 33: |Q_h| = 64         rare 977
+.366     partial  time limit; Q_h stable to h = 15: |Q_h| = 28         rare 827
+.371     partial  time limit; Q_h stable to h = 13: |Q_h| = 1760       rare 1498349
+.374     partial  time limit; Q_h stable to h = 28: |Q_h| = 146        rare 246
+.404     partial  time limit; Q_h stable to h = 11: |Q_h| = 18         rare 369
+.416     partial  time limit; Q_h stable to h = 34: |Q_h| = 758        rare 1014
+.444     partial  time limit; Q_h stable to h = 11: |Q_h| = 18         rare 364
+.564     partial  time limit; Q_h stable to h = 9: |Q_h| = 30          rare 1687
+.6       partial  time limit; Q_h stable to h = 16: |Q_h| = 304        rare 1584
+.604     partial  time limit; Q_h stable to h = 48: |Q_h| = 1512       rare 35329942
+.606     partial  time limit; Q_h stable to h = 12: |Q_h| = 764        rare 183792
+.64      partial  time limit; Q_h stable to h = 14: |Q_h| = 2248       rare 488
+.74      partial  time limit; Q_h stable to h = 10: |Q_h| = 74         rare 1386
+.744     partial  time limit; Q_h stable to h = 5757: |Q_h| = 2070     rare 876
+.76      partial  time limit; Q_h stable to h = 11: |Q_h| = 34         rare 219248
+.764     partial  time limit; Q_h stable to h = 6488: |Q_h| = 2056     rare 12078
+.774     partial  time limit; Q_h stable to h = 9: |Q_h| = 12          rare 352
+.776     partial  time limit; Q_h stable to h = 2860: |Q_h| = 528      rare 503
+4.004    partial  time limit; Q_h stable to h = 59: |Q_h| = 124        rare 8914
+4.007    partial  time limit; Q_h stable to h = 9499: |Q_h| = 1026     rare 2259
+4.026    partial  time limit; Q_h stable to h = 10: |Q_h| = 414        rare 611925
+4.044    partial  time limit; Q_h stable to h = 19: |Q_h| = 502        rare 184
+4.045    partial  time limit; Q_h stable to h = 20: |Q_h| = 1114       rare 34
+4.324    partial  time limit; Q_h stable to h = 17: |Q_h| = 10696      rare 271
+4.327    partial  time limit; Q_h stable to h = 6: |Q_h| = 672         rare 7111
+4.367    partial  time limit; Q_h stable to h = 29: |Q_h| = 202        rare 142
+.024     open     time limit; Q_h stable to h = 16: |Q_h| = 184        rare ≥ 102458500
+.026     open     time limit; Q_h stable to h = 14: |Q_h| = 48         rare ≥ 103557172
+.06      open     time limit; Q_h stable to h = 15: |Q_h| = 48         rare ≥ 114600346
+.135     open     time limit; Q_h stable to h = 44: |Q_h| = 48         rare ≥ 110956554
+.136     open     time limit; Q_h stable to h = 38: |Q_h| = 1804       rare ≥ 114329631
+.342     open     time limit; Q_h stable to h = 30: |Q_h| = 218        rare ≥ 101355471
+.346     open     time limit; Q_h stable to h = 24: |Q_h| = 1066       rare ≥ 105245964
+.414     open     time limit; Q_h stable to h = 17283: |Q_h| = 2056    rare ≥ 111088039
+

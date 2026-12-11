@@ -1,0 +1,123 @@
+
+
+--- Presentation Changing at Heap 1 ---
+
+Tried: |Q| = 2, |P| = 1; Success!
+
+
+=== Presentation Changed at Heap 1 ===
+
+(Q,P) = T1
+
+|Q| = 2; |P| = 1
+
+Phi = 1 a 
+
+--- Presentation Changing at Heap 2 ---
+
+Tried: |Q| = 6, |P| = 2; Success!
+
+
+=== Presentation Changed at Heap 2 ===
+
+(Q,P) = T2
+
+|Q| = 6; |P| = 2
+
+Phi = 1 a b 
+
+--- Presentation Changing at Heap 3 ---
+
+Tried: |Q| = 10, |P| = 2; Success!
+
+
+=== Presentation Changed at Heap 3 ===
+
+(Q,P) = T3
+
+|Q| = 10; |P| = 2
+
+Phi = 1 a b c 
+
+--- Presentation Changing at Heap 4 ---
+
+Tried: |Q| = 12, |P| = 3; Failure = [1,2,2,2,4]
+Tried: |Q| = 28, |P| = 5; Success!
+
+
+=== Presentation Changed at Heap 4 ===
+
+Q = <a,b,c,d | a2=1,b4=b2,bc2=b,c3=c,b2d=ab3,d2=1>; P = {a,b2,c2,ad,bcd}
+
+|Q| = 28; |P| = 5
+
+Phi = 1 a b c d 
+
+--- Presentation Changing at Heap 5 ---
+
+Tried: |Q| = 80, |P| = 12; Failure = [1,2,2,2,2,5]
+Tried: |Q| = 88, |P| = 13; Failure = [1,3,3,4,4,5]
+Tried: |Q| = 100, |P| = 15; Failure = [1,3,3,3,4,4,5]
+Tried: |Q| = 112, |P| = 16; Success!
+
+
+=== Presentation Changed at Heap 5 ===
+
+Q = <a,b,c,d,e | a2=1,b5=b3,b2c2=b2,bc3=bc,c4=c2,b3d=ab4,bd2=b,d3=d,b3e=ab3,b2e2=b4,c2e2=e2,d2e2=e2,e3=ae2>; P = {a,b2,b4,c2,ad,bcd,ad2,c2d2,abe,ab2ce,ac2e,abde,abc2de,ac3d2e,e2,bcde2}
+
+|Q| = 112; |P| = 16
+
+Phi = 1 a b c d e 
+
+--- Presentation Changing at Heap 6 ---
+
+Tried: |Q| = 324, |P| = 41; Failure = [1,2,3,4,4,6]
+Tried: |Q| = 384, |P| = 49; Failure = [4,4,4,6]
+Tried: |Q| = 372, |P| = 46; Failure = [2,3,3,5,5,6]
+Tried: |Q| = 424, |P| = 51; Failure = [1,3,4,4,5,5,6]
+Tried: |Q| = 320, |P| = 40; Failure = [1,2,5,5,5,6]
+Tried: |Q| = 336, |P| = 43; Failure = [2,5,5,5,5,6]
+Tried: |Q| = 368, |P| = 45; Failure = [2,3,3,3,3,6,6,6]
+Tried: |Q| = 424, |P| = 55; Failure = [1,3,3,3,3,3,6,6,6]
+Tried: |Q| = 420, |P| = 51; Failure = [1,3,4,4,5,5,6,6,6]
+Tried: |Q| = 584, |P| = 70; Failure = [1,3,4,4,4,4,5,5,6,6,6]
+Tried: |Q| = 600, |P| = 76; Failure = [1,4,4,4,4,4,5,5,6,6,6]
+Tried: |Q| = 580, |P| = 74; Failure = [1,2,4,4,5,5,5,6,6,6]
+Tried: |Q| = 660, |P| = 83; Failure = [1,3,3,5,6,6,6,6]
+Tried: |Q| = 672, |P| = 85; Success!
+
+
+=== Presentation Changed at Heap 6 ===
+
+Q = <a,b,c,d,e,f | a2=1,b5=b3,b2c2=b2,c6=c4,b3d=ab4,bc4d=bc2d,b2d2=b2,c4d2=c2d2,bcd3=bc3d,c2d3=c4d,bd5=bd3,cd5=cd3,d6=d4,b3e=ab3,b2e2=b4,bc5e2=bc3e2,c5de2=c3de2,d3e2=c2de2,c2e3=ac4e2,bcde3=abcde2,e4=ae3,b2f=ab2d,bc2df=abc2d2,c4df=ac2d2,c2d2f=ac4d,bd3f=abd4,cd3f=acd4,d4ef=ad5e,c3de2f=ac3d2e2,c4f2=c4,d4f2=ad5f,bc3e2f2=bc3e2,bf4=bf2,c3f4=c3f2,df4=df2,e2f4=e2f2,f5=f3>; P = {a,b2,b4,c2,c4,ad,bcd,bc3d,ad2,c2d2,ad3,ad4,ad5,abe,ab2ce,ac2e,ac4e,abde,abc2de,abd2e,ac3d2e,abd3e,abd4e,e2,c2e2,c4e2,bcde2,bc3de2,d2e2,c2d2e2,ae3,ad2e3,acf,bc2f,bc4f,ac2df,abcd2f,d3f,d5f,bef,abc3ef,abc5ef,bdef,c3def,bd2ef,ace2f,bc2e2f,bc4e2f,ac2de2f,abcd2e2f,abe3f,de3f,f2,c2f2,bcdf2,ad2f2,abef2,ac2ef2,abdef2,abd2ef2,e2f2,c2e2f2,bcde2f2,d2e2f2,ae3f2,ad2e3f2,af3,abcf3,ac3f3,cdf3,abcd2f3,d3f3,bef3,bc2ef3,bdef3,ac2def3,bd2ef3,ace2f3,ac3e2f3,acd2e2f3,abe3f3,de3f3,abd2e3f3,f4,c2f4}
+
+|Q| = 672; |P| = 85
+
+Phi = 1 a b c d e f 
+
+--- Presentation Changing at Heap 7 ---
+
+Tried: |Q| = 2136, |P| = 246; Failure = [1,2,2,3,3,7]
+Tried: |Q| = 4648, |P| = 521; Failure = [1,2,2,2,2,2,3,5,7]
+Tried: |Q| = 4618, |P| = 511; Failure = [1,3,3,3,3,4,4,5,7]
+Tried: |Q| = 5946, |P| = 664; Failure = [1,2,2,2,2,3,4,4,4,5,5,7]
+Tried: |Q| = 7666, |P| = 853; Failure = [2,2,2,2,2,2,3,4,5,5,5,7]
+Tried: |Q| = 8578, |P| = 961; Failure = [1,2,4,4,4,5,5,5,7]
+Tried: |Q| = 10878, |P| = 1208; Failure = [2,2,2,2,2,2,2,3,5,5,5,5,7]
+Tried: |Q| = 12846, |P| = 1437; Failure = [2,4,4,4,5,5,5,5,7]
+Tried: |Q| = 18264, |P| = 2059; Failure = [1,2,2,2,2,3,5,5,5,5,5,7]
+
+
+Timeout!
+
+=== Performance Data ===
+
+      130.117 sec
+        0.223 sec c-verifying
+        0.011 sec p-verifying
+        0.162 sec n-verifying
+        0.000 sec certifying
+       79.188 sec recalibrating
+
+Used 11 MB of memory.
+

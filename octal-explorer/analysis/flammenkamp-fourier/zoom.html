@@ -1,0 +1,34 @@
+<style>
+  body { max-width: 62rem; font-family: "DejaVu Sans", system-ui, sans-serif; line-height: 1.5; color: #191919; }
+  img { max-width: 100%; cursor: zoom-in; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #ddd; padding: 2px 8px; }
+  code { background: #f4f4f4; } pre { background: #f4f4f4; padding: 8px; overflow-x: auto; }
+  #zoom { display: none; position: fixed; inset: 0; background: rgba(25,25,25,0.92); z-index: 10;
+          overflow: auto; cursor: zoom-out; }
+  #zoom img { display: block; margin: auto; max-width: 98vw; max-height: 96vh; cursor: zoom-in;
+              background: #fff; position: relative; top: 2vh; }
+  #zoom.full img { max-width: none; max-height: none; cursor: zoom-out; top: 0; }
+  #zoom .hint { position: fixed; bottom: 8px; right: 14px; color: #ccc; font-size: 12px; }
+</style>
+<script>
+// click a figure: shown fitted to the window; click it again: full resolution (scroll to pan);
+// click outside the image or press Esc: close
+document.addEventListener("DOMContentLoaded", () => {
+  const z = document.createElement("div");
+  z.id = "zoom";
+  z.innerHTML = '<img alt=""><div class="hint">click: full resolution · Esc / click outside: close</div>';
+  document.body.appendChild(z);
+  const zi = z.querySelector("img");
+  document.querySelectorAll("a > img").forEach(img => {
+    img.parentElement.addEventListener("click", e => {
+      e.preventDefault();
+      zi.src = img.parentElement.getAttribute("href");
+      z.classList.remove("full");
+      z.style.display = "block";
+    });
+  });
+  zi.addEventListener("click", e => { e.stopPropagation(); z.classList.toggle("full"); });
+  z.addEventListener("click", () => { z.style.display = "none"; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") z.style.display = "none"; });
+});
+</script>

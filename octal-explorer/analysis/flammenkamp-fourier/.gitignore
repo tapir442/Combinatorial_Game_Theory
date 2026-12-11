@@ -1,0 +1,3 @@
+data/*.npy
+compute_game
+__pycache__/
