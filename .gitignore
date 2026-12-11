@@ -14,3 +14,4 @@ literature/*.pdf
 
 # research proposals: kept locally, not in git
 proposals/
+misere-quotients/literature/*.pdf
