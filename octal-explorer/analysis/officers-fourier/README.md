@@ -190,12 +190,53 @@ f₁−f₀, and an empty control channel.  12 channels × (cos, sin) = 24 multi
 3 DSP slices at one value per 8 clocks.  Data: 95 sub-blocks/s × 12 × 20 bytes ≈ 23 KB/s
 (UART 2 Mbaud ≈ 200 KB/s), 2 GB per day.
 
+## Demodulation on the board: one day of records (`board_demod.py`)
+
+`demod_day.sh` (branch `fpga-demod`, worktree `octal-demod-wt`) ran the long run with
+`demod.sv` on from 2026-12-11 10:04 to 2026-12-12 06:47.  The record file
+`fpga/build/demod/demod-33987000050000.bin` (2.4 GB, in the worktree) has 7,065,216 records.
+The first is partial, and the last one is garbage from the UART desync that ended the
+session (seq jump, flags 71).  The 7,065,214 kept sub-blocks of 2¹⁸ cover
+n = 33,987,000,270,848 … 35,839,103,729,663 (1.85·10¹² values) without a gap.
+`board_demod.py` builds triangular 2²⁰ windows from (S₁, S₂) and compares them with the first
+2·10⁹ values demodulated at the *same* 48-bit words (cache
+`data/demod_base_2e9_board.npz`, 12 min once).  Output: `results/board_demod.txt`,
+`board_demod_sf.png`, `board_demod_series.png`.
+
+- **Amplitudes unchanged** after a 17,000× larger n.  f₀ 27.444 (2·10⁹: 27.454), f₁ 9.148
+  (9.138), f₀+2D 6.886 (6.879), D 1.555 (1.555), …, all within 0.01.  They are also constant
+  within the day (first vs last 10 %: 27.445 / 27.444).  The control channel f₀+D/2 is 0.106
+  in both ranges.
+- **The phases do a random walk**, with no sign of a bound.  The structure function
+  SF(τ) = var(φ(t+τ) − φ(t)) grows like τ (slope 1.00–1.11) from 5·10⁵ to 2·10⁹, and keeps
+  growing to 10¹¹ (0.82–0.93).  A simulated random walk of the same length and with the
+  same detrending gives 1.00 / 1.00 / 0.92 ± 0.08 / 0.70 ± 0.31 in the four ranges, so the
+  flattening at large lags is the finite record, not saturation.  At short lags SF is the
+  same in both ranges (f₀: 0.074 vs 0.076 rad² at τ = 2¹⁹; 3.17 vs 3.19 at 1.2·10⁷).  The
+  phase diffusion is stationary: D_φ(f₀) ≈ 2.7·10⁻⁷ rad² per heap, D_φ(D) ≈ 2.8·10⁻⁷,
+  D_φ(f₁) ≈ 8·10⁻⁷.  So each line is a Lorentzian of FWHM D_φ/2π (f₀: 4.3·10⁻⁸;
+  coherence length ~7·10⁶ heaps), not a sharp quasi-periodic line.  Over the day the f₀
+  phase wanders by ±400 rad around a linear fit.
+- **Frequencies the same.**  The fit gives f₀ = 0.30359163479 (board) vs 0.30359163437
+  (2·10⁹).  The difference, 4·10⁻¹⁰, is well within the 2·10⁹ fit's uncertainty for this
+  random walk (√(6D_φ/5N)/2π ≈ 2·10⁻⁹; board ≈ 7·10⁻¹¹).  D: 8.2383·10⁻⁵ vs 8.2386·10⁻⁵
+  (also within).
+- **All combination lines are phase-locked** to f₀, f₁ and D.  We compute
+  ψ = arg(line) − Σ cᵢ arg(base), corrected for the word rounding, per window.  It is
+  constant: R = |mean e^{iψ}| is 1.000 (1−2f₀, f₁−f₀), 0.996–0.989 (f₀±D, f₀±2D, 2D,
+  1−2f₀−D), and 0.85 for the weak f₀+D.  **The locking constant ψ₀ is the same in both
+  ranges to ≤ 0.006 rad** (e.g. f₀+2D −1.923 / −1.927, 1−2f₀ −2.257 / −2.256, f₁−f₀
+  −0.404 / −0.404).  The control channel gives R = 0.01 / 0.000.  So the spectrum is
+  *three* independent random-walk phases (f₀, f₁, D), and every other line is an exact,
+  rigid combination of them, with fixed phase offsets that hold from n < 2·10⁹ to
+  n ≈ 3.6·10¹³.
+
 ## Open questions
 
-- Is f₀ the same at larger n, and does its phase wander stay bounded (an exact
-  quasi-periodic structure) or diffuse (a random walk)?  The FPGA run (n ≈ 2.8·10¹³) could
-  answer this.  It would need to stream a demodulated sum Σ G(n) e^{−2πi f₀ n} per block
-  instead of the values.
+- ~~Is f₀ the same at larger n, and does its phase wander stay bounded?~~  Answered
+  above: same frequency and amplitude, and an unbounded, stationary phase diffusion.  New:
+  are the three phase walks of f₀, f₁, D independent or correlated?  And what in the
+  dynamics fixes the locking constants ψ₀?
 - Where does the period 3.2939 come from in the mex/XOR dynamics of `.6`?  A first check is
   whether G(n) mod small powers of 2, or the positions of the common values, follow a
   Sturmian (rotation by f₀) pattern.
