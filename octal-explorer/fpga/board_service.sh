@@ -7,7 +7,14 @@
 #                                                (that would end the other session)
 #   * board does not answer 'I'               -> program it over JTAG (volatile, never the
 #                                                flash), then ask again; retry later on failure
-#   * run_board.py --no-check --total 0       -> continues from build/board-state.bin
+#   * run_board.py --no-check --total 0 --demod-cycle $DEMOD_CYCLE --demod-anchor $DEMOD_ANCHOR
+#                                             -> continues from build/board-state.bin; from heap
+#                                                DEMOD_ANCHOR on, 3 days without and 1 day with
+#                                                demodulation, repeating (a day = 2160 blocks),
+#                                                one record file per demodulation day
+#   Programming loads $BIT, the bitstream with 'Z' (demodulation) that passed the board check
+#   and ran the demodulation day 2026-12-11 (built from fpga-demod 6a9dd83); without that
+#   file, vivado/officers.runs/impl_1's bitstream (then the demodulation stays off).
 #     - stopped by the service (SIGINT)       -> it finishes its block, saves, we exit
 #     - exit 3 (err: speculation failed)      -> stop for good (the state file is kept)
 #     - exit 5 (period confirmed)             -> stop for good (see the log)
@@ -18,6 +25,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 PORT=${PORT:-/dev/serial/by-id/usb-Digilent_Digilent_USB_Device_210292BF7051-if01-port0}
 RETRY=${RETRY:-300}
 VIVADO_SETTINGS=${VIVADO_SETTINGS:-/mnt/researches/2026.1/Vivado/settings64.sh}
+BIT=${BIT:-$here/build/officers-demod-2026-12-11.bit}
+DEMOD_CYCLE=${DEMOD_CYCLE:-3:1}
+DEMOD_ANCHOR=${DEMOD_ANCHOR:-40555000050000}   # heap where the cycle started (2026-12-14)
 log=$here/build/board-run.log
 mkdir -p "$here/build"
 
@@ -40,6 +50,7 @@ program() {
         set +u
         source "$VIVADO_SETTINGS" >/dev/null || { echo "ERROR: cannot source $VIVADO_SETTINGS"; exit 1; }
         export LD_LIBRARY_PATH=$here/build/compat:${LD_LIBRARY_PATH:-}
+        if [ -f "$BIT" ]; then export OFFICERS_BIT=$BIT; fi
         cd "$here" && vivado -mode batch -nojournal -nolog -source program.tcl
     ) > "$here/build/board-program.log" 2>&1
     local rc=$?
@@ -70,7 +81,8 @@ while :; do
     [ $stopping = 1 ] && exit 0
     say "starting run_board.py"
     # tee ignores SIGINT, so run_board.py can still print and save after the service stops it
-    python3 -u "$here/run_board.py" --port "$PORT" --no-check --total 0 2>&1 |
+    python3 -u "$here/run_board.py" --port "$PORT" --no-check --total 0 \
+        --demod-cycle "$DEMOD_CYCLE" --demod-anchor "$DEMOD_ANCHOR" 2>&1 |
         (trap '' INT TERM; exec tee -a "$log")
     rc=${PIPESTATUS[0]}
     [ $stopping = 1 ] && { say "stopped (run_board.py exit $rc)"; exit 0; }

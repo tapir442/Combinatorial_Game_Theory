@@ -308,7 +308,18 @@ service-install`) runs `fpga/board_service.sh`. That script keeps the run going:
   never programs the board, since that would end the other session.
 * If the board does not answer (e.g. after a power cycle), it programs it over
   JTAG.
-* It runs `run_board.py --no-check --total 0` from the state file.
+* It runs `run_board.py --no-check --total 0 --demod-cycle 3:1 --demod-anchor N` from
+  the state file. From heap N = 40,555,000,050,000 (2026-12-14) the run computes 3 days
+  without demodulation and then 1 day with it, repeating. A day is 2,160 blocks
+  (2.16·10¹² values, ~24.3 h); the cycle is counted in heaps, so restarts and downtime do
+  not shift it. Each demodulation day writes its own record file
+  `fpga/build/demod/demod-<n>.bin` (~2.4 GB; a restart within the day starts a new file).
+  The first one starts at n = 47,035,000,050,000 (about 2026-12-17 midday).
+* When it programs the board, it loads `$BIT` = `fpga/build/officers-demod-2026-12-11.bit`
+  (git-ignored: the fpga-demod build 6a9dd83 that passed the board check and ran the
+  demodulation day; `program.tcl` takes it from `OFFICERS_BIT`). Without that file it
+  loads the `vivado/` bitstream, and the demodulation stays off: `run_board.py` probes
+  for `Z` with the harmless "off" command first.
 * After an error or an unplugged board, it retries in 5 minutes.
 * After `err` (exit 3), it stops for good.
 

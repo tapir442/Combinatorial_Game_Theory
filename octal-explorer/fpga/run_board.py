@@ -47,8 +47,10 @@ checkpoint is set).  A period of the *speculated* values is a candidate: it beco
 theorem only with the values verified (octal --rare) and the periodicity theorem.
 The 7-segment display shows the highest nim-value so far.  The values are the
 speculation (no new rare values), which Grossman's computation confirms up to 1.4e14.
-Demodulation (--demod, only with a bitstream that has 'Z': an older one takes the 'Z'
-payload's bytes as commands, e.g. a stray 'C' or 'L'): at the start of a session the
+Demodulation (--demod: always; --demod-cycle A:B: A days without, B days with, repeating,
+counted in blocks from --demod-anchor; bitstreams with 'Z' only, probed first with the
+harmless 'Z' off -- an older bitstream would run a real 'Z' payload's bytes as commands,
+e.g. a stray 'C' or 'L'): when it switches on (at a block boundary) the
 board gets 12 frequency words and the phases for its next heap (demod_model.py); every
 sub-block of 2^18 computed values then gives a record of complex sums per channel, sent
 inside the 'C' replies.  The records go to build/demod/demod-<n0>.bin (header and raw
@@ -217,12 +219,61 @@ def demod_config(fd, n, words, hlog=18):
 
 
 def demod_off(fd):
-    """'Z' with j0 = 0xFFFFFFFF: no more records."""
+    """'Z' with j0 = 0xFFFFFFFF: no more records.  True if the board has 'Z' (it answers 'y').
+    Also the safe probe for 'Z': a bitstream without it returns to IDLE on the unknown 'Z'
+    and on each payload byte (0xFF, 0x00: no command), so it is harmless there -- unlike
+    demod_config(), whose payload bytes an older bitstream would run as commands."""
     os.write(fd, b"Z" + struct.pack("<I", 0xFFFFFFFF) + bytes(12 * dmm.NCH))
     try:
-        read_exact(fd, 1, 2)
+        return read_exact(fd, 1, 2) == b"y"
     except TimeoutError:
-        pass
+        return False
+
+
+def demod_cycle_arg(v):
+    """'A:B' -> (A, B), A >= 0, B >= 1."""
+    a, b = (int(x) for x in v.split(":"))
+    if a < 0 or b < 1:
+        raise argparse.ArgumentTypeError(f"{v}: need A:B with A >= 0, B >= 1")
+    return a, b
+
+
+def demod_due(args, n):
+    """Is the block that starts at heap n demodulated?  --demod: always.  --demod-cycle A:B:
+    from --demod-anchor on, A days without and B days with demodulation, repeating; a day is
+    --day-blocks blocks, counted in heaps, so the cycle survives restarts and downtime."""
+    if args.demod:
+        return True
+    if not args.demod_cycle or n < args.demod_anchor:
+        return False
+    a, b = args.demod_cycle
+    return (n - args.demod_anchor) // (args.day_blocks * int(args.block)) % (a + b) >= a
+
+
+class DemodSession:
+    """Demodulation from heap n on: configures the board, appends its records to
+    build/demod/demod-<n>.bin (one file per demodulation day, or per session within one)."""
+
+    def __init__(self, fd, n, words):
+        self.fd, self.n0, self.recs = fd, n, 0
+        if not demod_config(fd, n, words):
+            raise RuntimeError("the board did not acknowledge 'Z'")
+        os.makedirs(DEMOD_DIR, exist_ok=True)
+        self.path = os.path.join(DEMOD_DIR, f"demod-{n}.bin")
+        self.f = open(self.path, "ab")
+        if self.f.tell() == 0:
+            self.f.write(dmm.file_header(n, n % (1 << 18), 18, words))
+        print(f"demodulation on: {len(words)} channels from n = {n:,}, records to {self.path}", flush=True)
+
+    def record(self, raw):
+        self.f.write(raw)
+        self.recs += 1
+
+    def close(self, n):
+        demod_off(self.fd)
+        self.f.close()
+        print(f"demodulation off at n = {n:,}: {self.recs:,} records from n = {self.n0:,} "
+              f"in {self.path}", flush=True)
 
 
 def parse_record(raw):
@@ -323,6 +374,13 @@ def main():
     ap.add_argument("--fresh", action="store_true", help="--no-check: ignore the state file, start at --n0")
     ap.add_argument("--resume", metavar="FILE", help="--no-check: start from this state file")
     ap.add_argument("--demod", action="store_true", help="configure the demodulation (bitstreams with 'Z' only; off by default because an older bitstream would run the payload bytes as commands)")
+    ap.add_argument("--demod-cycle", type=demod_cycle_arg, metavar="A:B",
+                    help="--no-check: A days without, then B days with demodulation, repeating "
+                    "(bitstreams with 'Z'; probed safely first)")
+    ap.add_argument("--demod-anchor", type=int, default=0,
+                    help="--demod-cycle: heap where the first A days start (default %(default)s)")
+    ap.add_argument("--day-blocks", type=int, default=2160,
+                    help="--demod-cycle: blocks per day (default %(default)s = 2.16e12 values at 1e9)")
     ap.add_argument("--demod-test", type=int, default=3 * 2**18 + 12345,
                     help="check mode with --demod: values run with the demodulation on (0 = skip)")
     args = ap.parse_args()
@@ -562,22 +620,20 @@ def long_run(args):
         latch(fd)
         n_c = n0
         print(f"period search: checkpoint at n = {n_c:,} (fingerprint {ref:016x})", flush=True)
-    # demodulation: records of this session to build/demod/demod-<n0>.bin
-    on_record = None
-    if args.demod:
-        words = dmm.default_words()
-        if demod_config(fd, n0, words):
-            os.makedirs(DEMOD_DIR, exist_ok=True)
-            dpath = os.path.join(DEMOD_DIR, f"demod-{n0}.bin")
-            dfile = open(dpath, "ab")
-            if dfile.tell() == 0:
-                dfile.write(dmm.file_header(n0, n0 % (1 << 18), 18, words))
-
-            def on_record(raw):
-                dfile.write(raw)
-            print(f"demodulation: {len(words)} channels from n = {n0:,}, records to {dpath}", flush=True)
-        else:
+    # demodulation (--demod, --demod-cycle): first the safe probe, which also turns off a
+    # demodulation left on by an earlier session; then on/off per block, see demod_due()
+    words = dmm.default_words()
+    dm = None
+    has_z = bool(args.demod or args.demod_cycle)
+    if has_z:
+        has_z = demod_off(fd)
+        if not has_z:
             print("demodulation: the board has no 'Z' (older bitstream); off")
+        elif args.demod_cycle:
+            a, b = args.demod_cycle
+            span = args.day_blocks * block
+            print(f"demodulation cycle: {a} days without, {b} with (a day = {args.day_blocks} blocks = "
+                  f"{span:.3g} values), from n = {args.demod_anchor:,}", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
     if args.checkpoint:
         os.makedirs(args.checkpoint, exist_ok=True)
@@ -599,9 +655,15 @@ def long_run(args):
             k = block if total == 0 else min(block, n0 + total - n)
             if confirm:
                 k = min(k, confirm[0] - n)               # end a block exactly at n + p
-            crc, cycles, last, err, bmax, at = run_block(fd, k, on_record)
-            if on_record:
-                dfile.flush()
+            want = has_z and demod_due(args, n)
+            if want and dm is None:
+                dm = DemodSession(fd, n, words)
+            elif dm is not None and not want:
+                dm.close(n)
+                dm = None
+            crc, cycles, last, err, bmax, at = run_block(fd, k, dm.record if dm else None)
+            if dm:
+                dm.f.flush()
             if bmax > gmax:
                 gmax, gmax_n = bmax, n + at
                 print(f"new maximum: G({gmax_n:,}) = {bmax}", flush=True)
@@ -628,6 +690,8 @@ def long_run(args):
     except KeyboardInterrupt:
         sys.exit(f"\naborted; the state file holds n = {n:,}.  A 'C' command in flight still finishes on "
                  f"the board (LED 0 goes off, at most {block / (mhz / fold * 1e6):.0f} s).")
+    if dm:
+        dm.close(n)
     print(f"stopped at n = {n:,}; state saved to {args.state}; maximum so far G({gmax_n:,}) = {gmax}")
 
 
