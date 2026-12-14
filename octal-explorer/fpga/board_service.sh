@@ -3,6 +3,8 @@
 #
 # Loop:
 #   * no board on $PORT (or no permission)    -> retry in $RETRY s (default 300)
+#   * port in use by another process (exit 6) -> retry in $RETRY s; never program then
+#                                                (that would end the other session)
 #   * board does not answer 'I'               -> program it over JTAG (volatile, never the
 #                                                flash), then ask again; retry later on failure
 #   * run_board.py --no-check --total 0       -> continues from build/board-state.bin
@@ -56,7 +58,12 @@ while :; do
     if [ ! -r "$PORT" ] || [ ! -w "$PORT" ]; then
         say "no read/write permission for $PORT (see the udev rule in docs/fpga.md)"; pause; continue
     fi
-    if ! info; then
+    info; rc=$?
+    if [ "$rc" = 6 ]; then
+        [ $stopping = 1 ] && exit 0
+        say "port in use by another process: not touching the board"; pause; continue
+    fi
+    if [ "$rc" != 0 ]; then
         [ $stopping = 1 ] && exit 0
         if ! program || ! info; then pause; continue; fi
     fi
@@ -69,6 +76,7 @@ while :; do
     [ $stopping = 1 ] && { say "stopped (run_board.py exit $rc)"; exit 0; }
     if [ "$rc" = 3 ]; then say "speculation failed (err): not restarting"; exit 3; fi
     if [ "$rc" = 5 ]; then say "period confirmed: not restarting"; exit 5; fi
+    if [ "$rc" = 6 ]; then say "port in use by another process"; pause; continue; fi
     say "run_board.py exited with $rc"
     pause
 done

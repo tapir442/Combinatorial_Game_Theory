@@ -47,15 +47,23 @@ checkpoint is set).  A period of the *speculated* values is a candidate: it beco
 theorem only with the values verified (octal --rare) and the periodicity theorem.
 The 7-segment display shows the highest nim-value so far.  The values are the
 speculation (no new rare values), which Grossman's computation confirms up to 1.4e14.
-Demodulation (boards with 'Z'; --no-demod turns it off): at the start of a session the
+Demodulation (--demod, only with a bitstream that has 'Z': an older one takes the 'Z'
+payload's bytes as commands, e.g. a stray 'C' or 'L'): at the start of a session the
 board gets 12 frequency words and the phases for its next heap (demod_model.py); every
 sub-block of 2^18 computed values then gives a record of complex sums per channel, sent
 inside the 'C' replies.  The records go to build/demod/demod-<n0>.bin (header and raw
 records, see demod_model.read_records()).  In check mode the board's records are compared
-with demod_model.sums() over octal's values (--demod-test values).
+with demod_model.sums() over octal's values (--demod-test values, with --demod).
 Protocol: see nexys_a7_top.sv.  Needs read/write access to the port (group dialout).
+One process at a time: open_port() takes an exclusive flock on the port (released by the
+kernel when the process ends, however it ends; TIOCEXCL is not used because it can outlive
+the process on the tty and lock out the service).  If another process holds it, the run exits with 6 before sending or flushing anything (a second
+opener's flush and reads used to take bytes out of the running session's stream:
+2026-12-12, a manual service start 4 s into a block ended the demodulation day).
 """
 import argparse
+import errno
+import fcntl
 import os
 import re
 import signal
@@ -108,8 +116,24 @@ def window_fp(win):
     return h
 
 
+PORT_BUSY = 6                                   # exit status: another process has the port
+
+
 def open_port(path, baud=2_000_000):
-    fd = os.open(path, os.O_RDWR | os.O_NOCTTY)
+    """Open the board's serial port, exclusively: a second process that opens it would
+    flush and read the running session's bytes.  Exit PORT_BUSY if it is in use."""
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_NOCTTY)
+    except OSError as e:
+        if e.errno == errno.EBUSY:               # someone else set TIOCEXCL on it
+            print(f"{path}: in use by another process (exclusive); not touching it", file=sys.stderr)
+            sys.exit(PORT_BUSY)
+        raise
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"{path}: in use by another process (locked); not touching it", file=sys.stderr)
+        sys.exit(PORT_BUSY)
     a = termios.tcgetattr(fd)
     speed = getattr(termios, f"B{baud}")
     a[0] = 0                                    # iflag: raw
@@ -298,9 +322,9 @@ def main():
                     "at the end, and continued from at the start (default %(default)s)")
     ap.add_argument("--fresh", action="store_true", help="--no-check: ignore the state file, start at --n0")
     ap.add_argument("--resume", metavar="FILE", help="--no-check: start from this state file")
-    ap.add_argument("--no-demod", action="store_true", help="do not configure the demodulation")
+    ap.add_argument("--demod", action="store_true", help="configure the demodulation (bitstreams with 'Z' only; off by default because an older bitstream would run the payload bytes as commands)")
     ap.add_argument("--demod-test", type=int, default=3 * 2**18 + 12345,
-                    help="check mode: values run with the demodulation on (0 = skip)")
+                    help="check mode with --demod: values run with the demodulation on (0 = skip)")
     args = ap.parse_args()
     if args.info:
         fd = open_port(args.port)
@@ -426,7 +450,7 @@ def main():
                 sys.exit(1)
 
     # demodulation: configure at the board's next heap, run, compare every record
-    if args.demod_test and not args.no_demod:
+    if args.demod_test and args.demod:
         nb = args.n0 + args.stream + args.crc + args.resume_test
         k = args.demod_test
         words = dmm.default_words()
@@ -540,7 +564,7 @@ def long_run(args):
         print(f"period search: checkpoint at n = {n_c:,} (fingerprint {ref:016x})", flush=True)
     # demodulation: records of this session to build/demod/demod-<n0>.bin
     on_record = None
-    if not args.no_demod:
+    if args.demod:
         words = dmm.default_words()
         if demod_config(fd, n0, words):
             os.makedirs(DEMOD_DIR, exist_ok=True)

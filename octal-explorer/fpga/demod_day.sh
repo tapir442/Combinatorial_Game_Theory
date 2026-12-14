@@ -9,7 +9,7 @@ P=/dev/serial/by-id/usb-Digilent_Digilent_USB_Device_210292BF7051-if01-port0
 log=$M/build/board-run.log
 trap '' INT                     # SIGINT goes to run_board.py: it finishes the block and saves
 echo "$(date '+%F %T') demodulation day: starting run_board.py (fpga-demod worktree)" | tee -a "$log"
-(trap - INT; exec python3 -u "$W/run_board.py" --port "$P" --no-check --total 2.16e12 --state "$M/build/board-state.bin") 2>&1 | tee -a "$log"
+(trap - INT; exec python3 -u "$W/run_board.py" --port "$P" --no-check --demod --total 2.16e12 --state "$M/build/board-state.bin") 2>&1 | tee -a "$log"
 rc=${PIPESTATUS[0]}
 python3 - "$W" "$P" <<'PY'
 import importlib.util, os, sys, termios, time
