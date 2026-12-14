@@ -304,11 +304,28 @@ a second one aborts. `--checkpoint DIR` keeps a copy per block.
 service-install`) runs `fpga/board_service.sh`. That script keeps the run going:
 
 * If no board is present, it retries every 5 minutes.
+* If another process has the port (exit 6, see below), it retries in 5 minutes and
+  never programs the board, since that would end the other session.
 * If the board does not answer (e.g. after a power cycle), it programs it over
   JTAG.
 * It runs `run_board.py --no-check --total 0` from the state file.
 * After an error or an unplugged board, it retries in 5 minutes.
 * After `err` (exit 3), it stops for good.
+
+**Demodulation is opt-in** (`--demod`; `demod_day.sh` passes it). Only use it with a
+bitstream that has `Z`. An older one ignores the unknown `Z` but then runs the 148 payload
+bytes (frequency words and phases) as commands, and a stray `C` or `L` among them would start
+a block or a load. The service runs without `--demod`.
+
+**One process per port.** `run_board.py` takes an exclusive `flock` on the serial port
+before it flushes or sends anything, and exits with 6 if another process holds it. The
+kernel drops the lock when the process ends, even after SIGKILL. Without the lock a second
+opener's flush and reads took bytes out of the running session's stream. On 2026-12-12 a
+manual `systemctl --user start officers-board` 4 s into a block of the demodulation day
+cost 509 bytes (records 7,065,215–216), and the session ended on the misaligned reply.
+Also, the service saw "no answer" and reprogrammed the FPGA. `TIOCEXCL` is not used,
+because it can stay set on the tty after the process ends and then lock out every later
+run.
 
 `systemctl --user stop officers-board` sends SIGINT, so the block finishes and the
 state is saved. Output goes to the journal and to `fpga/build/board-run.log`. The

@@ -28,6 +28,7 @@ set_param general.maxThreads 8
 proc run {args} { puts [exec env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH {*}$args] }
 run $octal .6 -n 100000 -p --rare -q > "$gen/values-table.txt"
 run /usr/bin/python3 "$here/gen_folded.py" --values "$gen/values-table.txt" --fold $fold -o $gen
+run /usr/bin/python3 "$here/demod_model.py" table "$gen/demod_table.hex"
 
 create_project -in_memory -part xc7a100tcsg324-1
 set_property target_language Verilog [current_project]
@@ -40,9 +41,10 @@ generate_target all [get_ips ddr2_mig]
 synth_ip [get_ips ddr2_mig]
 
 read_verilog -sv [list "$gen/officers_folded.sv" \
-    "$here/ffs256.sv" "$here/uart.sv" "$here/window_fp.sv" \
+    "$here/ffs256.sv" "$here/uart.sv" "$here/window_fp.sv" "$here/demod.sv" \
     "$here/check_pkg.sv" "$here/check_group_lr.sv" "$here/check_stream.sv" "$here/check_cluster.sv" \
     "$here/check_top.sv" "$here/check_deep.sv" "$here/check_ddr.sv" "$here/nexys_a7_top.sv"]
+read_mem "$gen/demod_table.hex"
 read_xdc "$here/nexys_a7.xdc"
 read_xdc "$here/check.xdc"
 

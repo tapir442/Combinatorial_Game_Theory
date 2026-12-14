@@ -47,9 +47,23 @@ checkpoint is set).  A period of the *speculated* values is a candidate: it beco
 theorem only with the values verified (octal --rare) and the periodicity theorem.
 The 7-segment display shows the highest nim-value so far.  The values are the
 speculation (no new rare values), which Grossman's computation confirms up to 1.4e14.
+Demodulation (--demod, only with a bitstream that has 'Z': an older one takes the 'Z'
+payload's bytes as commands, e.g. a stray 'C' or 'L'): at the start of a session the
+board gets 12 frequency words and the phases for its next heap (demod_model.py); every
+sub-block of 2^18 computed values then gives a record of complex sums per channel, sent
+inside the 'C' replies.  The records go to build/demod/demod-<n0>.bin (header and raw
+records, see demod_model.read_records()).  In check mode the board's records are compared
+with demod_model.sums() over octal's values (--demod-test values, with --demod).
 Protocol: see nexys_a7_top.sv.  Needs read/write access to the port (group dialout).
+One process at a time: open_port() takes an exclusive flock on the port (released by the
+kernel when the process ends, however it ends; TIOCEXCL is not used because it can outlive
+the process on the tty and lock out the service).  If another process holds it, the run exits with 6 before sending or flushing anything (a second
+opener's flush and reads used to take bytes out of the running session's stream:
+2026-12-12, a manual service start 4 s into a block ended the demodulation day).
 """
 import argparse
+import errno
+import fcntl
 import os
 import re
 import signal
@@ -61,6 +75,11 @@ import time
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import demod_model as dmm  # noqa: E402
+
+DEMOD_DIR = os.path.join(HERE, "build", "demod")
+Z_REC = 4 + 1 + dmm.NCH * 28            # a 'z' record after its tag: seq flags sums
 
 
 # state / checkpoint file (OFC3): magic, next heap n, depth, maximum so far and the heap
@@ -97,8 +116,24 @@ def window_fp(win):
     return h
 
 
+PORT_BUSY = 6                                   # exit status: another process has the port
+
+
 def open_port(path, baud=2_000_000):
-    fd = os.open(path, os.O_RDWR | os.O_NOCTTY)
+    """Open the board's serial port, exclusively: a second process that opens it would
+    flush and read the running session's bytes.  Exit PORT_BUSY if it is in use."""
+    try:
+        fd = os.open(path, os.O_RDWR | os.O_NOCTTY)
+    except OSError as e:
+        if e.errno == errno.EBUSY:               # someone else set TIOCEXCL on it
+            print(f"{path}: in use by another process (exclusive); not touching it", file=sys.stderr)
+            sys.exit(PORT_BUSY)
+        raise
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"{path}: in use by another process (locked); not touching it", file=sys.stderr)
+        sys.exit(PORT_BUSY)
     a = termios.tcgetattr(fd)
     speed = getattr(termios, f"B{baud}")
     a[0] = 0                                    # iflag: raw
@@ -149,13 +184,59 @@ def set_display_max(fd, g):
         print("note: the board has no 'M' (older bitstream); its display shows the window's maximum")
 
 
-def run_block(fd, k):
-    """'C' k: (crc, cycles, last, err, max, at)."""
+def run_block(fd, k, on_record=None):
+    """'C' k: (crc, cycles, last, err, max, at).  Demodulation records ('z') that come
+    before the 'c' go to on_record(raw bytes after the tag)."""
     os.write(fd, b"C" + struct.pack("<I", k))
-    r = read_exact(fd, C_LEN, 60 + k / 1e6)
+    while True:
+        tag = read_exact(fd, 1, 60 + k / 1e6)
+        if tag == b"z":
+            raw = read_exact(fd, Z_REC, 5)
+            if on_record:
+                on_record(raw)
+            continue
+        r = tag + read_exact(fd, C_LEN - 1, 5)
+        break
     tag, *rest = struct.unpack(C_FMT, r)
     assert tag == b"c", r
     return rest
+
+
+def demod_config(fd, n, words, hlog=18):
+    """'Z': demodulate from heap n (the board's next computed value) at the frequency
+    words; True if the board has 'Z'."""
+    msg = b"Z" + struct.pack("<I", n % (1 << hlog))
+    for w in words:
+        p = dmm.phase0(n, w)
+        msg += w.to_bytes(6, "little") + p.to_bytes(6, "little")
+    os.write(fd, msg)
+    try:
+        return read_exact(fd, 1, 2) == b"y"
+    except TimeoutError:
+        return False
+
+
+def demod_off(fd):
+    """'Z' with j0 = 0xFFFFFFFF: no more records."""
+    os.write(fd, b"Z" + struct.pack("<I", 0xFFFFFFFF) + bytes(12 * dmm.NCH))
+    try:
+        read_exact(fd, 1, 2)
+    except TimeoutError:
+        pass
+
+
+def parse_record(raw):
+    """(seq, flags, [(s1re, s1im, s2re, s2im)] per channel)."""
+    seq, flags = struct.unpack_from("<IB", raw)
+    out, off = [], 5
+    for _ in range(dmm.NCH):
+        a = int.from_bytes(raw[off:off + 6], "little", signed=True)
+        b = int.from_bytes(raw[off + 6:off + 12], "little", signed=True)
+        c = int.from_bytes(raw[off + 12:off + 20], "little", signed=True)
+        d = int.from_bytes(raw[off + 20:off + 28], "little", signed=True)
+        out.append((a, b, c, d))
+        off += 28
+    return seq, flags, out
 
 
 def period_status(fd, timeout=2):
@@ -241,6 +322,9 @@ def main():
                     "at the end, and continued from at the start (default %(default)s)")
     ap.add_argument("--fresh", action="store_true", help="--no-check: ignore the state file, start at --n0")
     ap.add_argument("--resume", metavar="FILE", help="--no-check: start from this state file")
+    ap.add_argument("--demod", action="store_true", help="configure the demodulation (bitstreams with 'Z' only; off by default because an older bitstream would run the payload bytes as commands)")
+    ap.add_argument("--demod-test", type=int, default=3 * 2**18 + 12345,
+                    help="check mode with --demod: values run with the demodulation on (0 = skip)")
     args = ap.parse_args()
     if args.info:
         fd = open_port(args.port)
@@ -263,7 +347,7 @@ def main():
           f"-> {mhz / fold:.2f} M values/s")
     preload = depth + 2
 
-    total = args.n0 + args.stream + args.crc + args.resume_test
+    total = args.n0 + args.stream + args.crc + args.resume_test + args.demod_test + 1
     t = time.time()
     G = octal_values(total)
     print(f"octal --rare: {total} values in {time.time() - t:.1f} s")
@@ -365,6 +449,34 @@ def main():
             if not (ok and ok2):
                 sys.exit(1)
 
+    # demodulation: configure at the board's next heap, run, compare every record
+    if args.demod_test and args.demod:
+        nb = args.n0 + args.stream + args.crc + args.resume_test
+        k = args.demod_test
+        words = dmm.default_words()
+        if not demod_config(fd, nb, words):
+            print("demodulation: the board has no 'Z' (older bitstream); skipped")
+        else:
+            raws = []
+            t = time.time()
+            try:
+                crc = run_block(fd, k, raws.append)[0]
+                run_block(fd, 1, raws.append)            # a record completed at the very end
+            finally:
+                demod_off(fd)                            # never leave it on for an older host
+            ref = dmm.sums(G[nb:nb + k + 1], nb, words, 18, nb % (1 << 18))
+            got = [parse_record(r) for r in raws]
+            ok = (crc == zlib.crc32(struct.pack(f"<{k}H", *G[nb:nb + k])) and len(got) == len(ref)
+                  and all(g[0] == r[0] and g[1] == 0 and g[2] == r[1] for g, r in zip(got, ref)))
+            print(f"demodulation: {k} values from n = {nb}: {len(got)} records (model {len(ref)}) in "
+                  f"{time.time() - t:.1f} s -> {'OK' if ok else 'MISMATCH'}")
+            if not ok:
+                for g, r in zip(got, ref):
+                    if g[0] != r[0] or g[1] or g[2] != r[1]:
+                        print(f"  record {g[0]} (model {r[0]}), flags {g[1]}: first sums {g[2][0]} vs {r[1][0]}")
+                        break
+                sys.exit(1)
+
 
 def board_info(fd):
     os.write(fd, b"I")
@@ -450,6 +562,22 @@ def long_run(args):
         latch(fd)
         n_c = n0
         print(f"period search: checkpoint at n = {n_c:,} (fingerprint {ref:016x})", flush=True)
+    # demodulation: records of this session to build/demod/demod-<n0>.bin
+    on_record = None
+    if args.demod:
+        words = dmm.default_words()
+        if demod_config(fd, n0, words):
+            os.makedirs(DEMOD_DIR, exist_ok=True)
+            dpath = os.path.join(DEMOD_DIR, f"demod-{n0}.bin")
+            dfile = open(dpath, "ab")
+            if dfile.tell() == 0:
+                dfile.write(dmm.file_header(n0, n0 % (1 << 18), 18, words))
+
+            def on_record(raw):
+                dfile.write(raw)
+            print(f"demodulation: {len(words)} channels from n = {n0:,}, records to {dpath}", flush=True)
+        else:
+            print("demodulation: the board has no 'Z' (older bitstream); off")
     os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
     if args.checkpoint:
         os.makedirs(args.checkpoint, exist_ok=True)
@@ -471,7 +599,9 @@ def long_run(args):
             k = block if total == 0 else min(block, n0 + total - n)
             if confirm:
                 k = min(k, confirm[0] - n)               # end a block exactly at n + p
-            crc, cycles, last, err, bmax, at = run_block(fd, k)
+            crc, cycles, last, err, bmax, at = run_block(fd, k, on_record)
+            if on_record:
+                dfile.flush()
             if bmax > gmax:
                 gmax, gmax_n = bmax, n + at
                 print(f"new maximum: G({gmax_n:,}) = {bmax}", flush=True)
