@@ -1,0 +1,186 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,enumitem}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{nosep,leftmargin=1.3em}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\mex}{\operatorname{mex}}
+\title{Graph theory and octal games\\[2pt]\large a condensed literature survey}
+\author{octal-explorer notes}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+Graph theory and octal games meet in two ways. (i) The Sprague--Grundy
+function \emph{is} a graph invariant of the game digraph. (ii) Many octal games
+are vertex-deletion games on graphs, restricted to paths; the general graph game
+is then studied on trees, stars and other classes.
+This note condenses the results of the 27 items in \texttt{refs.bib}.
+Local copies of 21 of them are in \texttt{literature/} (git-ignored).
+Statements marked $^\dagger$ come from citations in other papers, not from a
+copy read here.
+\end{abstract}
+
+\section{The game graph: Grundy functions and kernels}
+\begin{itemize}
+\item Grundy \cite{Grundy1939} defined $g(v)=\mex\{g(w): v\to w\}$ on an acyclic
+digraph. The P-positions are exactly the set $\{g=0\}$, which is the unique
+\emph{kernel} (an independent and absorbing set) of the game digraph.
+\item Fraenkel \cite{Fraenkel1997} uses game tools for draws on cyclic digraphs.
+In $O(|E|)$ time he splits $V$ into three sets: one in every kernel, one in no
+kernel, and one where the kernels vary. Every kernel is the unique kernel of the
+first part plus a kernel of the third part. (Deciding whether a kernel exists is
+NP-complete; counting kernels is \#P-complete even when all cycles are even.)
+\end{itemize}
+
+\section{Octal games as graph games on paths}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Graph game & Move & On $P_n$ \\ \midrule
+Node Kayles \cite{Schaefer1978} & pick $v$, delete $N[v]$ & .137 (Dawson's chess) \\
+Arc Kayles \cite{Schaefer1978} & pick an edge, delete both ends & .07 (Dawson's Kayles) \\
+Grim \cite{Adams2016} & delete $v$; isolated vertices vanish & \textbf{.6 (Officers)} \\
+0.33 on graphs \cite{Beaudou2018} & remove 1 or 2 adjacent vertices, stay connected & 0.33 \\
+CSG$(L)$ \cite{DaillyMoncelParreau2018} & remove connected $H$, $|H|\in L$, stay connected & subtraction game $L$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{itemize}
+\item \textbf{Octal games on graphs} \cite{Beaudou2018}. Read code $0.u_1u_2\ldots$
+with $u_i=b_1+2b_2+4b_3$: one may remove a set $X$ of $i$ vertices inducing a
+\emph{connected} subgraph of a component $H$. The move may empty $H$ iff $b_1$,
+leave it nonempty and connected iff $b_2$, and disconnect it iff $b_3$. On a
+path this is the usual octal game. Arc Kayles $=0.07$ and Grim $=0.6$.
+\emph{Node Kayles is not of this form}: it removes stars $K_{1,d}$, never a
+$P_4$.
+\item Huggan--Stevens \cite{HugganStevens2016}: Arc Kayles on $G$ equals Node
+Kayles on the line graph $L(G)$.
+\end{itemize}
+
+\section{Grundy values and periodicity on graph families}
+The common technique is to split a graph into a small core with long paths
+attached. One then shows that path lengths can be reduced modulo a period
+(``$S+S'$ is a P-position'' arguments), and finishes with a finite table.
+
+\paragraph{0.33 \cite{Beaudou2018}.}
+$\G(P_n)=\G(C_n)=n\bmod 3$. For subdivided stars,
+$\G(S_{\ell_1,\ldots,\ell_k})=\G(S_{\ell_1\bmod 3,\ldots,\ell_k\bmod 3})$,
+because a $P_3$ can be attached at a leaf or at the centre without changing
+$\G$. This gives a complete table. Subdivided bistars are solved via 8
+equivalence classes and a composition table. \emph{Caterpillars and general
+trees resist} this method.
+
+\paragraph{Connected subtraction games \cite{DaillyMoncelParreau2018}.}
+\textbf{Theorem.} For finite $L$, any graph $G$ and vertex $u$, the sequence
+$n\mapsto\G(G\text{ with }P_n\text{ attached at }u)$ is ultimately periodic.
+For CSG$(\{1..N\})$ the values on $S_{1,k,\ell}$ are explicit (period $N{+}1$,
+with exceptions when the legs are $\equiv N$). For CSG$(\{1,2,3\})$ the legs of
+subdivided stars reduce mod 4, and for CSG$(\{1,2,4\})$ they reduce mod 3.
+\emph{Splitting is not allowed in CSG}; that is what makes the induction work.
+
+\paragraph{Arc Kayles = 0.07 \cite{HugganStevens2016,DaillyGledelHeinrich2018}.}
+On paths the preperiod is 53 and the period 34 (in their indexing). On
+equimatchable graphs the value is the parity of the maximal-matching size.
+Cycles and wheels reduce to paths. There is an automatic periodicity check for
+three-ray stars $S_{f,g,n}$ with two rays fixed. Weighted Arc Kayles (counters on
+vertices) is solved on trees of depth $\le 2$, and its outcome is ultimately
+2-periodic when all weights but one are fixed. \textbf{The Grundy values of Arc
+Kayles (hence also of Node Kayles) are unbounded} \cite{DaillyGledelHeinrich2018}.
+Subdivided stars with three legs are still open \cite{BurkeDaillyOijid2025}.
+
+\paragraph{Node Kayles = .137.}
+Guy--Smith \cite{GuySmith1956}$^\dagger$: period 34 on paths. Fleischer--Trippen
+\cite{FleischerTrippen2006}$^\dagger$: polynomial on stars of bounded degree.
+Level-regular trees $T(a_1,\ldots,a_d)$ \cite{Songsuwan2026}: all trees of depth
+$\le2$ are solved; $\G\le d+1$; only the parity of $a_d$ matters (leaf-pair
+lemma); there is a twin lemma for isomorphic pairs; and $\G(T(1,2k,s))=1$.
+\emph{Finite-window criterion}: if a tree with a pendant path of length $h$ is
+34-periodic on a finite window of $h$, it is 34-periodic for all larger $h$.
+In this setting periodicity is equivalent to bounded Grundy values. Compound
+Node Kayles on paths \cite{GuignardSopena2009}: 9 of Conway's 10 non-disjunctive
+compounds are solved; misère disjunctive play is still open.
+
+\paragraph{Grim = 0.6 = Officers on graphs \cite{Adams2016}.}
+\begin{itemize}
+\item Vertex weights do not change outcomes (a blow-up gives the same result).
+\item $K_n$ is N iff $n$ is even. $K_{1,n}$ is N. $K_{m,n}$ with $m,n>1$ is N iff
+$m+n$ is odd. Complete multipartite graphs with parts $\ge2$ (and $t>2$ parts)
+are P iff $|V|$ is even.
+\item \emph{Mirror strategy}: if $\sigma\in\mathrm{Aut}(G)$ is an involution
+without fixed points and with $v\,\sigma(v)\notin E$ for all $v$, then $G$ is P.
+Hence odd paths are N.
+\item $\G(P_n)=\G_{.6}(n)$ (Officers). $\G(C_n)=1$ if $\G(P_{n-1})=0$ and $0$
+otherwise. $W_n$ is N iff $P_{n-2}$ is N.
+\item P-paths up to $10^7$: $n\in\{4,12,20,30,46,72,98,124,150,176,314,408\}$.
+Lacko and Lacki (unpublished)$^\dagger$ report none in $[10^7,10^8]$. Checked here with
+\texttt{octal .6 --rare -n 1e7}: the same list (plus the trivial 0 and 1).
+\end{itemize}
+
+\paragraph{Partition games \cite{DaillyDucheneLarssonParis2020}.}
+These are ``break without take'' games: split one heap into $k$ parts with
+$k+1\in$ the rule set. They prove periodicity or \emph{arithmetic} periodicity
+for several infinite families, plus a computational test (in the spirit of the
+octal periodicity theorem) that settles further games.
+
+\section{Computational complexity}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Node Kayles & PSPACE-complete \cite{Schaefer1978}$^\dagger$. $O(n^{a+2})$ for
+asteroidal number $a$; $O(n^3)$ on cocomparability and circular-arc graphs;
+$O(n^{1.631})$ on cographs \cite{BodlaenderKratsch2000}. Exact algorithm
+$O(1.6031^n)$, and $O(1.4423^n)$ on trees, by counting ``K-sets''
+\cite{BodlaenderKratschTimmer2012}. FPT in vertex cover and modular width;
+$2\,nd(G)$-vertex kernel \cite{Kobayashi2020}. \textbf{Trees: open.} \\[2pt]
+Arc Kayles & Open from 1978 to 2026. FPT in the number of rounds
+\cite{LampisMitsou2013}. $O^*(1.1893^{\tau^2+6.34\tau})$ in vertex cover $\tau$;
+XP in neighbourhood diversity; $O(1.4143^n)$ on trees \cite{Hanaka2022}.
+Deciding whether a symmetry strategy applies is GI-hard
+\cite{BurkeDaillyOijid2025}. \textbf{PSPACE-complete} (Bonnet, preprint
+Sep./Oct.\ 2026) \cite{Bonnet2026}: a gadget built from $K_{a,b}$ with pendant
+vertices has Grundy value depending only on $(a,b)$, and the reduction is from
+Pos CNF / Maker--Breaker. Still open: trees, bounded degree, planar graphs (the
+same holds for Node Kayles). \\[2pt]
+CSG$(S)$ & PSPACE-complete for finite $S\not\ni1$, even on bipartite graphs of
+any even girth. CSG$(\{k\})$, $k\ge2$, is PSPACE-complete on split graphs.
+Non-Disconnecting Arc Kayles $=$ CSG$(\{2\})$ has a quadratic kernel in the
+feedback edge number and is polynomial on clique trees and some threshold
+graphs \cite{BurkeDaillyOijid2025}. \\[2pt]
+Partizan variants & PArcK (a generalization of Domineering) is PSPACE-complete
+on planar graphs of degree $\le3$ \cite{TennenhouseYoshiwatari2026}. Misère
+partizan Arc Kayles is PSPACE-complete on planar graphs and grids
+\cite{BurkeEtAl2025}. PArcK temperature is unbounded, even on trees
+\cite{HuntemannMcKayTennenhouse2026}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What this means for Officers}
+\begin{itemize}
+\item Grim is the graph version of .6, and its path sequence is exactly the
+Officers sequence \cite{Adams2016,Grossman2017}. Every Grim result on a graph
+built from long paths (cycles, wheels, spiders, caterpillars) inherits the open
+periodicity question of Officers.
+\item The appended-path periodicity theorem \cite{DaillyMoncelParreau2018} is
+proved only for non-splitting games (CSG). For Grim, deleting a vertex on an
+attached path leaves a free path, i.e.\ an Officers heap, so the sequence
+$h\mapsto\G(G\cdot_u P_h)$ is coupled to $\G_{.6}$. A periodicity statement for
+$G\cdot_u P_h$ would essentially be one for Officers.
+\item Possible computations with the existing code: Grim on spiders $S_{a,b,c}$
+and on cycles with pendant paths, and checking whether $h\mapsto\G(S_{a,b,h})$
+follows the rare-value structure of Officers (Grossman's ``rare values'').
+Nothing in the literature found here does this.
+\end{itemize}
+
+\small
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
