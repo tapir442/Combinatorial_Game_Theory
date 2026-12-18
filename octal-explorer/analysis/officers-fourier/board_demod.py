@@ -20,7 +20,8 @@ amplitude (mean |sum| / hop), first vs last 10 %, fitted frequency, residual pha
 and for the strong lines the phase structure function
     SF(tau) = var(phi(t + tau) - phi(t))   (the mean increment, i.e. the linear drift, removed)
 For a phase doing a random walk SF grows like tau; for a bounded wander it levels off at
-2 var(phi).  Writes results/board_demod.txt, results/board_demod_*.png.
+2 var(phi).  Writes results/board_demod-<n0>.txt and results/board_demod-<n0>_*.png, <n0> from
+the record file name demod-<n0>.bin, so each day keeps its own results.
 """
 import sys
 import time
@@ -35,7 +36,7 @@ REC = Path("/home/tapir/research-disk/octal-demod-wt/octal-explorer/fpga/build/d
            "demod-33987000050000.bin")
 G2E9 = HERE / "data" / "officers_2000000000.npy"
 CACHE = HERE / "data" / "demod_base_2e9_board.npz"
-OUT = HERE / "results" / "board_demod.txt"
+RES = HERE / "results"
 A = (1 << 17) - 1
 NAMES = ["f0", "f1", "D", "2D", "f0+D", "f0-D", "f0+2D", "f0-2D", "1-2f0", "1-2f0-D", "f1-f0", "off"]
 WIN = 1 << 20
@@ -107,6 +108,7 @@ def main():
     txt = []
     say = lambda s="": (print(s, flush=True), txt.append(s))
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else REC
+    tag = "board_demod-" + path.stem.removeprefix("demod-")
     t = time.time()
     n1, hlog, words, zs, zu, info = read_records(path)
     h0 = 1 << hlog
@@ -251,7 +253,7 @@ def main():
     ax.legend(fontsize=8)
     ax.grid(True, which="both", alpha=0.3)
     fig.tight_layout()
-    fig.savefig(HERE / "results" / "board_demod_sf.png", dpi=120)
+    fig.savefig(RES / f"{tag}_sf.png", dpi=120)
 
     fig, axs = plt.subplots(3, 1, figsize=(10, 8), sharex=True)
     nn = (n1 + (np.arange(len(res["f0"]["phb"])) + 1) * HOP) / 1e12
@@ -270,10 +272,11 @@ def main():
         a.legend(fontsize=8, loc="upper right")
         a.grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(HERE / "results" / "board_demod_series.png", dpi=120)
+    fig.savefig(RES / f"{tag}_series.png", dpi=120)
 
-    OUT.write_text("\n".join(txt) + "\n")
-    print(f"-> {OUT}")
+    out = RES / f"{tag}.txt"
+    out.write_text("\n".join(txt) + "\n")
+    print(f"-> {out}")
 
 
 if __name__ == "__main__":

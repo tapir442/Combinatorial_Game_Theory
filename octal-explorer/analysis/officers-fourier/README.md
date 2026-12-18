@@ -190,7 +190,7 @@ f₁−f₀, and an empty control channel.  12 channels × (cos, sin) = 24 multi
 3 DSP slices at one value per 8 clocks.  Data: 95 sub-blocks/s × 12 × 20 bytes ≈ 23 KB/s
 (UART 2 Mbaud ≈ 200 KB/s), 2 GB per day.
 
-## Demodulation on the board: one day of records (`board_demod.py`)
+## Demodulation on the board: the first day of records (`board_demod.py`)
 
 `demod_day.sh` (branch `fpga-demod`, worktree `octal-demod-wt`) ran the long run with
 `demod.sv` on from 2026-12-11 10:04 to 2026-12-12 06:47.  The record file
@@ -200,8 +200,8 @@ session (seq jump, flags 71).  The 7,065,214 kept sub-blocks of 2¹⁸ cover
 n = 33,987,000,270,848 … 35,839,103,729,663 (1.85·10¹² values) without a gap.
 `board_demod.py` builds triangular 2²⁰ windows from (S₁, S₂) and compares them with the first
 2·10⁹ values demodulated at the *same* 48-bit words (cache
-`data/demod_base_2e9_board.npz`, 12 min once).  Output: `results/board_demod.txt`,
-`board_demod_sf.png`, `board_demod_series.png`.
+`data/demod_base_2e9_board.npz`, 12 min once).  Output, named after the record file:
+`results/board_demod-33987000050000.txt`, `…_sf.png`, `…_series.png`.
 
 - **Amplitudes unchanged** after a 17,000× larger n.  f₀ 27.444 (2·10⁹: 27.454), f₁ 9.148
   (9.138), f₀+2D 6.886 (6.879), D 1.555 (1.555), …, all within 0.01.  They are also constant
@@ -230,6 +230,31 @@ n = 33,987,000,270,848 … 35,839,103,729,663 (1.85·10¹² values) without a ga
   *three* independent random-walk phases (f₀, f₁, D), and every other line is an exact,
   rigid combination of them, with fixed phase offsets that hold from n < 2·10⁹ to
   n ≈ 3.6·10¹³.
+
+## Demodulation on the board: the second day (2026-12-17/18)
+
+Since 2026-12-14 the long run demodulates one day in four (`run_board.py --demod-cycle 3:1
+--demod-anchor 40555000050000`, a day = 2160 blocks).  The first such day ran complete:
+n = 47,035,000,050,000 … 49,195,000,050,000, all 2160 blocks err = 0 at 25.00 M values/s,
+8,239,746 records in `fpga/build/demod/demod-47035000050000.bin` (2.8 GB), no sequence
+break (the port lock holds).  8,239,745 full sub-blocks, 2.16·10¹² values.  Results:
+`results/board_demod-47035000050000.txt`, `…_sf.png`, `…_series.png`.  Everything
+repeats the first day, 1.3·10¹³ heaps later:
+
+- **Amplitudes** identical to three digits (f₀ 27.444, f₁ 9.148, D 1.555, f₀+2D 6.886),
+  constant within the day, control 0.106.
+- **Phase diffusion** the same to ≤ 2 %: D_φ(f₀) 2.74·10⁻⁷ (first day 2.70·10⁻⁷),
+  D_φ(f₁) 8.51·10⁻⁷ (8.41), D_φ(D) 2.87·10⁻⁷ (2.84), f₀+2D 1.18·10⁻⁶ (1.18).
+  SF slopes 1.09–1.11 / 0.99–1.02 / 0.87–1.02 in the first three lag ranges (random walk:
+  1.00 / 1.00 / 0.94 ± 0.08); the 10¹¹–10¹² range scatters (−0.5 … 0.74), as the
+  simulated walk does (0.78 ± 0.28).
+- **Frequencies**: f₀ fit 0.30359163476 (first day 0.30359163479), D 8.23835·10⁻⁵
+  (8.23834·10⁻⁵): no drift beyond the phase walk.
+- **Locking constants** ψ₀ again equal to the 2·10⁹ values within 0.006 rad, R unchanged
+  (0.85 for f₀+D, 0.989–1.000 for the rest, control 0.000).
+
+So the picture of three stationary random-walk phases with rigidly locked combination lines
+now holds at n ≈ 4.9·10¹³.
 
 ## Open questions
 
