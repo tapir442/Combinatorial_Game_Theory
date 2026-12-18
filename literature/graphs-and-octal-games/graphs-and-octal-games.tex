@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,enumitem}
-\usepackage{xcolor}
+\usepackage{xcolor,graphicx}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \setlist{nosep,leftmargin=1.3em}
@@ -178,6 +178,33 @@ and on cycles with pendant paths, and checking whether $h\mapsto\G(S_{a,b,h})$
 follows the rare-value structure of Officers (Grossman's ``rare values'').
 Nothing in the literature found here does this.
 \end{itemize}
+
+\clearpage
+\section{Reading order (citation tree)}
+The figure on the next page shows who builds on whom within this list. An arrow $a\to b$ means
+$b$ cites $a$. Only direct links are drawn: the 105 citations found in the
+reference lists are reduced to the 37 that are not implied by a chain. Two
+assumptions were made. Beaudou et al.\ cite Dailly--Moncel--Parreau as
+forthcoming, so that link is reversed to follow the order of the work. For the
+six items without a local copy (dashed boxes), the links into them are
+assumed: Guy--Smith and Winning Ways build on Grundy, and Fleischer--Trippen on
+Bodlaender--Kratsch. Colours: blue foundations and octal periodicity, orange
+Node Kayles, green Arc Kayles, yellow octal and subtraction games on graphs,
+purple partizan variants.
+
+The numbering is a reading order in which every paper comes after everything it
+cites. It goes theme by theme and pulls in prerequisites just before they are
+needed. ``after $i,j$'' lists the direct prerequisites.
+
+{\small
+\input{reading-order}
+}
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.95\textheight,keepaspectratio]{citation-tree.pdf}
+\end{center}
+\clearpage
 
 \small
 \nocite{*}
