@@ -256,7 +256,65 @@ repeats the first day, 1.3·10¹³ heaps later:
 So the picture of three stationary random-walk phases with rigidly locked combination lines
 now holds at n ≈ 4.9·10¹³.
 
+## Demodulation on the board: the third day (2026-12-21/22)
+
+The second day of the 3:1 cycle, n = 55,675,000,050,000 … 57,835,000,050,000, ran complete:
+- All 2160 blocks have err = 0 at 25.00 M values/s, and the run max stays 388.
+- The file `fpga/build/demod/demod-55675000050000.bin` (2.8 GB) has 8,239,746 records
+  with no sequence break and all flags 0.
+- A clean reboot of the PC on 2026-12-21 07:51 came 432 blocks before the day began; the
+  run resumed from its saved state without loss.
+- Results: `results/board_demod-55675000050000.txt`, `…_sf.png`, `…_series.png`.
+
+Again everything repeats, now at n ≈ 5.8·10¹³:
+
+- **Amplitudes** identical to three digits for the third time (f₀ 27.444, f₁ 9.148,
+  D 1.555, f₀+2D 6.886, control 0.106), constant from the first to the last 10 % of the day.
+- **Phase diffusion** within 3 % of the earlier days:
+
+  | Line | Day 1 | Day 2 | Day 3 |
+  |---|---|---|---|
+  | D_φ(f₀) | 2.70·10⁻⁷ | 2.74·10⁻⁷ | 2.66·10⁻⁷ |
+  | D_φ(f₁) | 8.41·10⁻⁷ | 8.51·10⁻⁷ | 8.59·10⁻⁷ |
+  | D_φ(D) | 2.84·10⁻⁷ | 2.87·10⁻⁷ | 2.83·10⁻⁷ |
+  | D_φ(f₀+2D) | 1.18·10⁻⁶ | 1.18·10⁻⁶ | 1.17·10⁻⁶ |
+
+  The SF slopes are 1.09–1.11, 0.99–1.01 and 0.93–1.05 in the first three lag ranges. The
+  10¹¹–10¹² range scatters again (0.36–1.04), within the simulated walk's 0.78 ± 0.28.
+- **Frequencies over the three days** (linear fit of the unwrapped phase over each day):
+
+  | Fit | Day 1 | Day 2 | Day 3 | Spread |
+  |---|---|---|---|---|
+  | f₀ | 0.3035916347916 | 0.3035916347628 | 0.3035916347879 | 2.9·10⁻¹⁴ |
+  | f₁ | 0.3098544734393 | 0.3098544735640 | 0.3098544732538 | 3.1·10⁻¹⁰ |
+  | D | 8.238340·10⁻⁵ | 8.238346·10⁻⁵ | 8.238332·10⁻⁵ | 1.4·10⁻¹⁰ |
+  | f₀+2D | 0.3037564015871 | 0.3037564016905 | 0.3037564014283 | 2.6·10⁻¹⁰ |
+
+  For a free phase random walk, the slope of a day-long fit scatters by
+  √(1.2·D_φ/T)/2π ≈ 6·10⁻¹¹ (T = 2.16·10¹²). f₁, D and f₀+2D scatter about that much (2–5×
+  more), so they show no drift beyond the walk.
+
+  **The f₀ fits are suspect.** They agree to 3·10⁻¹⁴, about 2000× tighter than that, but
+  the f₀ phase cannot be that rigid:
+  - 1−2f₀ is locked to −2·f₀ with R = 1.000, so its fit should be 1 − 2·f₀(fit) and just
+    as reproducible.
+  - Instead its fits (0.3928167303645 / 0.3928167304359 / 0.3928167303825) spread by
+    7·10⁻¹¹, and on day 1 it misses 1 − 2·f₀(fit) by 5·10⁻¹¹.
+  - So the f₀ value of `track()` is probably biased, not a real stability of f₀. To be
+    checked (see the open questions).
+- **Locking constants** ψ₀ equal to the 2·10⁹ values within 0.006 rad again; R unchanged
+  (0.852 for f₀+D, 0.989–1.000 for the rest, control 0.001).
+
+Three demod days spread over 2.4·10¹³ heaps (n = 3.4·10¹³ to 5.8·10¹³) are statistically
+the same.
+
 ## Open questions
+
+- Why do the day-long f₀ fits of `track()` agree across the demod days to 3·10⁻¹⁴, while
+  the locked line 1−2f₀ (which should follow f₀ exactly) scatters by 7·10⁻¹¹ like a free
+  walk? This suggests a bias in the f₀ fit. Checks: compare the unwrapped f₀ phase with
+  −½ of the 1−2f₀ phase window by window, refit both on half-days, and run `track()` on
+  simulated walks.
 
 - ~~Is f₀ the same at larger n, and does its phase wander stay bounded?~~  Answered
   above: same frequency and amplitude, and an unbounded, stationary phase diffusion.  New:
