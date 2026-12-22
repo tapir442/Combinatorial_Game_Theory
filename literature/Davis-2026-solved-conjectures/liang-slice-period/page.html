@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f9f8">
+<title>Liang’s slice-period conjecture | Solved conjectures</title>
+<meta name="description" content="False: the 0.3102 three-heap slice with a fixed heap of size two has least bulk diagonal period four, not five.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://itsdavis.com/solved-conjectures/results/liang-slice-period/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Solved conjectures">
+<meta property="og:title" content="Liang’s slice-period conjecture | Solved conjectures">
+<meta property="og:description" content="False: the 0.3102 three-heap slice with a fixed heap of size two has least bulk diagonal period four, not five.">
+<meta property="og:url" content="https://itsdavis.com/solved-conjectures/results/liang-slice-period/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liang’s slice-period conjecture | Solved conjectures">
+<meta name="twitter:description" content="False: the 0.3102 three-heap slice with a fixed heap of size two has least bulk diagonal period four, not five.">
+<link rel="icon" type="image/svg+xml" href="/solved-conjectures/assets/favicon.svg">
+<link rel="stylesheet" href="/solved-conjectures/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Liang’s slice-period conjecture | Solved conjectures", "description": "False: the 0.3102 three-heap slice with a fixed heap of size two has least bulk diagonal period four, not five.", "url": "https://itsdavis.com/solved-conjectures/results/liang-slice-period/", "isPartOf": {"@type": "WebSite", "name": "Solved conjectures", "url": "https://itsdavis.com/solved-conjectures/"}, "breadcrumb": {"@type": "BreadcrumbList", "@id": "https://itsdavis.com/solved-conjectures/results/liang-slice-period/#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All results", "item": "https://itsdavis.com/solved-conjectures/"}, {"@type": "ListItem", "position": 2, "name": "Liang’s slice-period conjecture", "item": "https://itsdavis.com/solved-conjectures/results/liang-slice-period/"}]}}</script>
+<script src="/solved-conjectures/assets/site.js" defer></script>
+<meta property="og:image" content="https://itsdavis.com/assets/conjectures-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Solved conjectures, with illustrated playing cards beside the title.">
+<meta name="twitter:image" content="https://itsdavis.com/assets/conjectures-preview.jpg">
+<meta name="twitter:image:alt" content="Solved conjectures, with illustrated playing cards beside the title.">
+<link id="website-reader-style" rel="stylesheet" href="/solved-conjectures/assets/reader-7241b3daa2a32703.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/solved-conjectures/assets/reader-fonts/newsreader-common.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/solved-conjectures/assets/reader-fonts/geist-common.woff2">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"287c27ac1db04cc9989a0190d7f38ead"}'></script>
+</head>
+<body class="detail-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/solved-conjectures/"><img src="/solved-conjectures/assets/favicon.svg" alt="" width="28" height="28"><span>Solved conjectures</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="portfolio-home" href="https://itsdavis.com/">Home</a>
+      <a href="/solved-conjectures/">Results</a>
+      <a href="/solved-conjectures/docs/verification/">Verification</a>
+      <a href="/solved-conjectures/docs/lean-status/">Lean status</a>
+      <a href="https://github.com/1337isnot1337/solved-conjectures">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/solved-conjectures/">All results</a><span aria-hidden="true">/</span><a href="/solved-conjectures/results/liang-slice-period/">Liang’s slice-period conjecture</a></nav>
+<header class="article-header"><h1 id="liangs-slice-period-conjecture">Liang’s slice-period conjecture</h1><p class="article-meta"><span class="status" data-status="full">Lean: formalized stated result</span><a href="/solved-conjectures/docs/lean-status/">Exact checked scope</a></p><details class="scope-details"><summary>What Lean checks</summary><p>Lean proves the fixed-heap-two slice formula, the period-five failure and the least periods 4 and 5. The all-three-heap supplement is not formalized. Lean scope and receipt.</p></details></header>
+<div class="article-layout"><aside class="article-sidebar"><nav class="article-nav" aria-label="Result pages"><h2>Result</h2><ul><li><a href="/solved-conjectures/results/liang-slice-period/" aria-current="page">Result overview</a></li><li><a href="/solved-conjectures/results/liang-slice-period/proof/">Proof</a></li></ul></nav><nav class="article-nav" aria-label="Supporting notes"><h2>Supporting notes</h2><ul><li><a href="/solved-conjectures/results/liang-slice-period/audit/">Audit and reproduction</a></li><li><a href="/solved-conjectures/results/liang-slice-period/three-heaps/">The three-heap structure behind Liang’s slice-period conjecture</a></li></ul></nav><nav class="page-toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc-level-2"><a href="#lean-verification">Lean verification</a></li><li class="toc-level-2"><a href="#prove2me-submissions">Prove2Me submissions</a></li></ul></nav></aside><article class="prose"><p><strong>Status:</strong> false. In 0.3102, Liang’s Conjecture 4.3 requires eventual diagonal period five in every three-heap slice. In the fixed-heap-two slice, the actual least bulk diagonal period is four. The outcome at gap two repeats P, P, N, N indefinitely, so arbitrarily large positions contradict period five. An exact recurrence transfer proves the entire slice formula, not just the checked finite instances.</p>
+<p>This does not refute the weaker possibility of algebraic periodicity with other periods; in fact this slice has least periods five (edge) and four (bulk). The slice theorem is Lean-verified; the all-three-heap supplement is not.</p>
+<p><a href="/solved-conjectures/results/liang-slice-period/proof/">Proof</a> · <a href="/solved-conjectures/results/liang-slice-period/audit/">Audit</a> · <a href="https://github.com/1337isnot1337/solved-conjectures/blob/main/results/liang-slice-period/check.py">Exact checker</a> · <a href="https://github.com/1337isnot1337/solved-conjectures/blob/main/results/liang-slice-period/check_independent.cpp">Independent check</a> · <a href="/solved-conjectures/results/liang-slice-period/three-heaps/">All three-heap slices</a> · <a href="#lean-verification">Lean scope</a></p>
+<h2 id="lean-verification">Lean verification</h2>
+<p><a href="https://github.com/1337isnot1337/solved-conjectures/blob/main/lean/Conjectures/LiangSlicePeriod.lean">LiangSlicePeriod.lean</a> proves the exact statement of the written proof as <code>LiangSlicePeriod.bulk_formula_and_failure</code>, the least periods 4 and 5 as <code>exact_periods</code>, and <code>not_diagonalPeriod_five : ¬ DiagonalPeriod 5</code>. The definitions are those of the Prove2Me mission (<a href="https://github.com/1337isnot1337/solved-conjectures/blob/main/integrations/prove2me/Definitions/Def_Prove2MeLiang03102.lean">Def_Prove2MeLiang03102.lean</a>), copied without change. The proof checks a packed outcome table on a 3 × 32 × 32 box with <code>decide +kernel</code> and extends it by shift lemmas; it does not follow the written transfer argument. Contributed by <a href="https://github.com/Jaaaayden"><span class="citation" data-cites="Jaaaayden">@Jaaaayden</span></a>; the proof was found by Claude Opus 5.5. <a href="https://github.com/1337isnot1337/solved-conjectures/blob/7ab4f7d87840/results/liang-slice-period/verification/receipt.json">Receipt</a></p>
+<h2 id="prove2me-submissions">Prove2Me submissions</h2>
+<ul>
+<li><a href="https://github.com/1337isnot1337/solved-conjectures/blob/main/integrations/prove2me/missions/liang-slice-period/goal.lean">Exact bulk losing positions and arbitrarily late violations of period five</a> · <a href="https://github.com/1337isnot1337/solved-conjectures/blob/main/integrations/mission-proofs/formalpedia/Solutions/hex_38/hex_67/Sol_Prove2MeLiang03102_bulk_formula_and_failure.lean">Lean proof</a> · <a href="https://prove2.me/submissions/7c455e44-1d3a-4078-824c-15092495a6fb"><span class="citation" data-cites="N3thunt3r69">@N3thunt3r69</span></a> · 2026-12-18. Cites the repository’s argument for the slice, treating the first heap separately.</li>
+</ul>
+<p>The fixed slice is the scope of this goal.</p>
+<p>The <a href="https://github.com/1337isnot1337/solved-conjectures/tree/main/integrations/mission-proofs">proof archive</a> records the sources and verification scope.</p>
+</article></div>
+<details class="page-width" data-citation-note><summary>Citation and sources</summary><p>OpenAI Codex helped me build and test the desk. If you use the site code, please credit OpenAI Codex and Cinna Davis. I’m 1337isnot1337 on <a href="https://github.com/1337isnot1337">GitHub</a> and <a href="https://x.com/1337isnot1337">X</a>. If you use my work, please cite <a href="https://itsdavis.com/">https://itsdavis.com/</a> and the page or repo you used. For a proof or experiment, please link to the original and credit the authors listed there.</p><p><a href="https://itsdavis.com/solved-conjectures/results/liang-slice-period/">Page link</a></p></details>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Curated by OpenAI Codex and <a href="https://itsdavis.com/">Cinna Davis</a>. External contributions are credited individually.</p>
+    <nav aria-label="Footer navigation"><a href="https://github.com/1337isnot1337/solved-conjectures/blob/main/results/liang-slice-period/README.md">View source</a><a href="/solved-conjectures/catalogue/#primary-sources">Primary sources</a><a href="/solved-conjectures/history/">History</a><a href="https://github.com/1337isnot1337/solved-conjectures/commit/0ca80ff12b1819c0212ade528dedc3a66a0399cb">Source 0ca80ff</a></nav>
+  </div>
+</footer>
+</body>
+</html>

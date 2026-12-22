@@ -82,3 +82,89 @@ Also checked:
   additive Euclid; the game of Flatten). The page gives no dates, so none of them were
   downloaded today.
 - **No new misère-quotient papers**, so no new symlinks in misere-quotients/literature/.
+
+## 2026-12-22 (new or updated since 2026-12-11)
+
+- **The budgetary hierarchy of partizan octal games**, Kai Liang.
+  [arXiv 2612.33204](https://arxiv.org/abs/2612.33204) (20 Dec 2026),
+  [local](Liang-2026-Budgetary-hierarchy-of-partizan-octal-games.pdf).
+  - **Summary:** The paper studies the normal-play outcomes of two-digit partizan octal games.
+    A *budget* is an integer weight on each heap size, and the sign of the total decides the
+    winner. A budget with one positive and one negative value on two heap sizes already
+    rules out deciding the outcomes by a finite automaton. Of the 2556 nontrivial two-digit
+    games, 68 have a complete budget (all heap sizes), 22 a proper almost budget (a cofinite
+    set) and 167 a proper partial budget (two heap sizes). The outcomes of the first two
+    classes are characterised completely. The paper also gives a structure theorem for
+    budget supports, a misère analogue and open problems. The counts are finite
+    computations, and whether the classification is exhaustive is open.
+  - **Bears on:** **Proposals 1 and 4**, as the partizan counterpart to the limits of the
+    automaton approach (Liang 2026, already here), and **Proposal 2** through the misère
+    section (symlinked into misere-quotients/literature/).
+- **Quadratic periods and preperiods in subtraction games with one varying move** (v2,
+  accepted in MILANG J. Math. Appl.), Ruiqi Zhao, Qi Zhang and Zhihao Shi.
+  [arXiv 2611.28065](https://arxiv.org/abs/2611.28065) (v1 11 Nov, v2 20 Dec 2026),
+  [local](Zhao-Zhang-Shi-2026-Quadratic-periods-and-preperiods-subtraction-games-one-varying-move.pdf).
+  - **Summary:** The paper studies subtraction games with three fixed moves and a varying
+    fourth move x. For {4, 5, 10, x} with x = 43 + 15k, the least period is x + 19 (the same
+    for the SG values and the outcomes), the SG preperiod grows quadratically and the outcome
+    preperiod is x − 1. For {3, 7, 10, x} with x = 99 + 90k, the common period grows
+    quadratically, the SG preperiod is the period − 19, and the outcomes are purely periodic.
+    Both families contradict Zhang's linearity conjectures. The proof is a finite check of
+    the mex recurrence on row configurations.
+  - **Bears on:** **Proposal 1.** These families have long, exactly known preperiods and
+    periods, hard test cases for octal `--check` and the period detector.
+- **A new combinatorial game, LinkStones: definition and properties**, Hiromi Oginuma and
+  Masato Shinoda. [arXiv 2612.31793](https://arxiv.org/abs/2612.31793) (19 Dec 2026),
+  [local](Oginuma-Shinoda-2026-LinkStones-a-new-combinatorial-game.pdf).
+  - **Summary:** In this impartial placement game, a player places one or more stones adjacent
+    to stones already placed. The paper gives weak solutions on rectangular boards with at
+    most 3 rows, periodic winning patterns on circular and toroidal boards (via the selective
+    sum), and the winner on hypercubes Q1–Q5. On trees, the second player wins exactly when
+    the tree has a perfect matching. It is the English version of their IPSJ GPW 2025 paper.
+  - **Bears on:** **Proposal 6** (placement games); the perfect-matching criterion relates to
+    the matching-structure results (Hanaka et al. 2022).
+- **Counterexamples to the 3/7-conjecture for the isolation game**, Brian Hearn, Pedram
+  Noohi and Cameron Strachan. [arXiv 2612.22705](https://arxiv.org/abs/2612.22705)
+  (14 Dec 2026), [local](Hearn-Noohi-Strachan-2026-Counterexamples-to-3-7-conjecture-isolation-game.pdf).
+  - **Summary:** In the isolation game, Dominator and Staller choose vertices until
+    G − N[S] has no edges. Dominator wants the game short and Staller wants it long. The
+    paper gives trees on which the game lasts at least 10n/23 moves and forests without K2
+    components on which it lasts at least 27n/62, refuting both 3/7 conjectures.
+  - **Bears on:** marginal. This is a domination game (game length), not CGT values.
+- **Updated: Quaternary games with infinite misère quotients** (v3), Kai Liang.
+  [arXiv 2611.29198](https://arxiv.org/abs/2611.29198) (v3 19 Dec 2026). The local file was
+  replaced with v3 (14 pp., v2 had 13; the misère-quotients symlink follows it).
+  - **What changed:** a longer introduction, and a complete written proof of the two-heap
+    outcome of 0.3102 (Thm 3.1: o⁻(x, y) = P iff |y − x| ≡ 0, 3 mod 5, for x, y ≥ 3). The
+    0.3122 and 0.3123 proofs are spelled out (slice-wise algebraic periodicity, verified to
+    variable heaps ≤ 150 with t1 = t2 = 7, plus hierarchical induction).
+  - **Notes added (Dec 2026), citing web results by Cinna Davis (itsdavis.com,
+    "solved-conjectures"):**
+    - The misère quotient of **0.3312 is infinite**, which settles the last of the four
+      wild quaternary games (Open Problem 6.1). There is an exact rule for all positions of
+      at most three heaps.
+    - The bulk of the 0.3123 slice o(1, 2, x, y) has been determined (Open Problem 6.2).
+    - Conjecture 4.3 is false: the 0.3102 three-heap slice with fixed heap 2 has least
+      period 5 at the edge and 4 in the bulk.
+  - It also cites a. daab, *Wildness depth in four quaternary games* (manuscript 2026). It
+    does not cite Levinstein's Zenodo note on Conjecture 4.1 (0.3122), which is already here.
+  - **Bears on:** **Proposal 2**, directly. With these notes, all four wild quaternary games
+    left open by Plambeck–Siegel have infinite quotients (0.3312 rests on Davis's web
+    write-up only). The daab manuscript was not found.
+  - **Davis sources saved:** literature/Davis-2026-solved-conjectures/ (symlinked into
+    misere-quotients/literature/). It holds the three result pages and the proofs, audits and
+    checkers (Python, C++) from github.com/1337isnot1337/solved-conjectures (MIT) at a fixed
+    commit (see SOURCE.md); the code has not been run here. The 0.3312 proof (PROOF.md)
+    writes three heaps as gap coordinates (a, d, e). These coordinates are periodic beyond
+    the thresholds (19, 15, 8) with periods (6, 3, 3), and a finite check of the recurrence
+    on the 29·22·15 box gives every outcome with at most three heaps. Infinitude: with
+    h_j = 21 + 6j, the context (h_i, h_i) separates (h_i + 1) from (h_j + 1), N against P.
+    The full quotient is not classified. The 0.3102 slice-period result is formalized in
+    Lean; the 0.3312 and 0.3123 results are not.
+- **Updated: Jin, Presburger definability** (v3, 20 Dec): reformatted in the LMCS style,
+  mathematical content unchanged. Local copy not replaced.
+
+Also checked:
+- **Integers, Volume 26 games section:** still G1–G6, nothing new.
+- **Misère quotients:** Liang v3 (replaced) and Liang budgetary (new symlink) in
+  misere-quotients/literature/.
