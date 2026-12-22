@@ -194,7 +194,7 @@ f₁−f₀, and an empty control channel.  12 channels × (cos, sin) = 24 multi
 
 `demod_day.sh` (branch `fpga-demod`, worktree `octal-demod-wt`) ran the long run with
 `demod.sv` on from 2026-12-11 10:04 to 2026-12-12 06:47.  The record file
-`fpga/build/demod/demod-33987000050000.bin` (2.4 GB, in the worktree) has 7,065,216 records.
+`fpga/build/demod/demod-33987000050000.bin` (2.4 GB; in the worktree until 2026-12-22, now in the main checkout next to the cycle days) has 7,065,216 records.
 The first is partial, and the last one is garbage from the UART desync that ended the
 session (seq jump, flags 71).  The 7,065,214 kept sub-blocks of 2¹⁸ cover
 n = 33,987,000,270,848 … 35,839,103,729,663 (1.85·10¹² values) without a gap.

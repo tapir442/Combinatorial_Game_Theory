@@ -32,8 +32,7 @@ import numpy as np
 from sim_board_demod import base_sums, noise_floor, window_sums
 
 HERE = Path(__file__).parent
-REC = Path("/home/tapir/research-disk/octal-demod-wt/octal-explorer/fpga/build/demod/"
-           "demod-33987000050000.bin")
+REC = HERE.parents[1] / "fpga" / "build" / "demod" / "demod-33987000050000.bin"
 G2E9 = HERE / "data" / "officers_2000000000.npy"
 CACHE = HERE / "data" / "demod_base_2e9_board.npz"
 RES = HERE / "results"
