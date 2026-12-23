@@ -285,23 +285,31 @@ Again everything repeats, now at n ≈ 5.8·10¹³:
 
   | Fit | Day 1 | Day 2 | Day 3 | Spread |
   |---|---|---|---|---|
-  | f₀ | 0.3035916347916 | 0.3035916347628 | 0.3035916347879 | 2.9·10⁻¹⁴ |
+  | f₀ | 0.3035916347916 | 0.3035916347628 | 0.3035916347879 | 2.9·10⁻¹¹ |
   | f₁ | 0.3098544734393 | 0.3098544735640 | 0.3098544732538 | 3.1·10⁻¹⁰ |
   | D | 8.238340·10⁻⁵ | 8.238346·10⁻⁵ | 8.238332·10⁻⁵ | 1.4·10⁻¹⁰ |
   | f₀+2D | 0.3037564015871 | 0.3037564016905 | 0.3037564014283 | 2.6·10⁻¹⁰ |
 
   For a free phase random walk, the slope of a day-long fit scatters by
-  √(1.2·D_φ/T)/2π ≈ 6·10⁻¹¹ (T = 2.16·10¹²). f₁, D and f₀+2D scatter about that much (2–5×
-  more), so they show no drift beyond the walk.
+  √(1.2·D_φ/T)/2π ≈ 6·10⁻¹¹ for f₀ and D, and 1.1·10⁻¹⁰ for f₁ (T = 2.16·10¹²). The
+  observed spreads (f₀ 2.9·10⁻¹¹, D 1.4·10⁻¹⁰, f₁ 3.1·10⁻¹⁰) are of that order, and the
+  half-day fits differ by the same amount (f₀ about 6·10⁻¹¹). So there is no drift beyond
+  the walk. The residual phase curves of the three days are unrelated: their correlations
+  of −0.47 to +0.53 are typical for detrended walks.
 
-  **The f₀ fits are suspect.** They agree to 3·10⁻¹⁴, about 2000× tighter than that, but
-  the f₀ phase cannot be that rigid:
-  - 1−2f₀ is locked to −2·f₀ with R = 1.000, so its fit should be 1 − 2·f₀(fit) and just
-    as reproducible.
-  - Instead its fits (0.3928167303645 / 0.3928167304359 / 0.3928167303825) spread by
-    7·10⁻¹¹, and on day 1 it misses 1 − 2·f₀(fit) by 5·10⁻¹¹.
-  - So the f₀ value of `track()` is probably biased, not a real stability of f₀. To be
-    checked (see the open questions).
+  **Unwrapping slips on the noisier lines.**
+  - f₀, D and f₀−D never slip: the largest step per hop is 1.9 rad, with step sd 0.28,
+    0.30 and 0.44, and f₀−D matches f₀ − D to 10⁻¹⁷.
+  - Lines with larger step noise (sd 0.56–0.80) slip whole cycles in `np.unwrap`.
+    ψ = φ(line) − Σcᵢφ(baseᵢ) then drifts by exact multiples of 2π. Per day: 1−2f₀ about
+    90 slips (−597 rad = −95·2π on day 1), f₀−2D about 420, 2D and f₀+2D about 10, f₁−f₀
+    about 23.
+  - This biases the f_fit of those lines (1−2f₀ by −4…−5·10⁻¹¹, f₀−2D by +1.4…1.7·10⁻¹⁰,
+    f₀+2D by ≤ 3·10⁻¹²). It is why 1−2f₀(fit) ≠ 1 − 2·f₀(fit).
+  - It does not affect R and ψ₀, which use e^{iψ}. The added SF is
+    ≈ (2π)²·(slips/value) ≲ 2·10⁻¹⁰ per value, far below D_φ.
+  - Diagnosis script: compute wrapped steps arg(w[t+1]·w̄[t]), count |step| > 2.5, and
+    compare unwrapped ψ with its wrapped mean.
 - **Locking constants** ψ₀ equal to the 2·10⁹ values within 0.006 rad again; R unchanged
   (0.852 for f₀+D, 0.989–1.000 for the rest, control 0.001).
 
@@ -310,11 +318,6 @@ the same.
 
 ## Open questions
 
-- Why do the day-long f₀ fits of `track()` agree across the demod days to 3·10⁻¹⁴, while
-  the locked line 1−2f₀ (which should follow f₀ exactly) scatters by 7·10⁻¹¹ like a free
-  walk? This suggests a bias in the f₀ fit. Checks: compare the unwrapped f₀ phase with
-  −½ of the 1−2f₀ phase window by window, refit both on half-days, and run `track()` on
-  simulated walks.
 
 - ~~Is f₀ the same at larger n, and does its phase wander stay bounded?~~  Answered
   above: same frequency and amplitude, and an unbounded, stationary phase diffusion.  New:
