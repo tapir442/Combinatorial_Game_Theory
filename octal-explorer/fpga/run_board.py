@@ -48,7 +48,9 @@ theorem only with the values verified (octal --rare) and the periodicity theorem
 The 7-segment display shows the highest nim-value so far.  The values are the
 speculation (no new rare values), which Grossman's computation confirms up to 1.4e14.
 Demodulation (--demod: always; --demod-cycle A:B: A days without, B days with, repeating,
-counted in blocks from --demod-anchor; bitstreams with 'Z' only, probed first with the
+counted in blocks from --demod-anchor; --demod-from N: always from heap N on, overriding
+the cycle, with a new record file every --demod-file-values values counted from N; off
+while the disk of build/demod has less than --demod-min-free bytes free; bitstreams with 'Z' only, probed first with the
 harmless 'Z' off -- an older bitstream would run a real 'Z' payload's bytes as commands,
 e.g. a stray 'C' or 'L'): when it switches on (at a block boundary) the
 board gets 12 frequency words and the phases for its next heap (demod_model.py); every
@@ -68,6 +70,7 @@ import errno
 import fcntl
 import os
 import re
+import shutil
 import signal
 import struct
 import subprocess
@@ -244,10 +247,26 @@ def demod_due(args, n):
     --day-blocks blocks, counted in heaps, so the cycle survives restarts and downtime."""
     if args.demod:
         return True
+    if args.demod_from and n >= args.demod_from:
+        return True
     if not args.demod_cycle or n < args.demod_anchor:
         return False
     a, b = args.demod_cycle
     return (n - args.demod_anchor) // (args.day_blocks * int(args.block)) % (a + b) >= a
+
+
+def demod_segment(args, n):
+    """The record file a demodulated block at heap n belongs to: from --demod-from on, one per
+    --demod-file-values values (counted from --demod-from); before that None, i.e. one file
+    per demodulation session or day as before."""
+    if args.demod_from and n >= args.demod_from:
+        return (n - args.demod_from) // int(args.demod_file_values)
+    return None
+
+
+def disk_free(path):
+    os.makedirs(path, exist_ok=True)
+    return shutil.disk_usage(path).free
 
 
 class DemodSession:
@@ -379,6 +398,15 @@ def main():
                     "(bitstreams with 'Z'; probed safely first)")
     ap.add_argument("--demod-anchor", type=int, default=0,
                     help="--demod-cycle: heap where the first A days start (default %(default)s)")
+    ap.add_argument("--demod-from", type=int, default=0,
+                    help="--no-check: demodulation always on from this heap on (overrides "
+                    "--demod-cycle; 0 = never)")
+    ap.add_argument("--demod-file-values", type=float, default=2e12,
+                    help="--demod-from: a new record file every this many values, counted from "
+                    "--demod-from (default %(default)g; a multiple of --block)")
+    ap.add_argument("--demod-min-free", type=float, default=20e9,
+                    help="demodulation off while the disk of build/demod has less than this many "
+                    "bytes free; the run itself goes on (default %(default)g)")
     ap.add_argument("--day-blocks", type=int, default=2160,
                     help="--demod-cycle: blocks per day (default %(default)s = 2.16e12 values at 1e9)")
     ap.add_argument("--demod-test", type=int, default=3 * 2**18 + 12345,
@@ -623,8 +651,10 @@ def long_run(args):
     # demodulation (--demod, --demod-cycle): first the safe probe, which also turns off a
     # demodulation left on by an earlier session; then on/off per block, see demod_due()
     words = dmm.default_words()
-    dm = None
-    has_z = bool(args.demod or args.demod_cycle)
+    dm, dm_seg, low_disk = None, None, False
+    has_z = bool(args.demod or args.demod_cycle or args.demod_from)
+    if args.demod_from and int(args.demod_file_values) % block:
+        sys.exit("--demod-file-values must be a multiple of --block")
     if has_z:
         has_z = demod_off(fd)
         if not has_z:
@@ -634,6 +664,9 @@ def long_run(args):
             span = args.day_blocks * block
             print(f"demodulation cycle: {a} days without, {b} with (a day = {args.day_blocks} blocks = "
                   f"{span:.3g} values), from n = {args.demod_anchor:,}", flush=True)
+        if has_z and args.demod_from:
+            print(f"demodulation always on from n = {args.demod_from:,}, a record file every "
+                  f"{args.demod_file_values:.3g} values", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.state)), exist_ok=True)
     if args.checkpoint:
         os.makedirs(args.checkpoint, exist_ok=True)
@@ -656,11 +689,19 @@ def long_run(args):
             if confirm:
                 k = min(k, confirm[0] - n)               # end a block exactly at n + p
             want = has_z and demod_due(args, n)
-            if want and dm is None:
-                dm = DemodSession(fd, n, words)
-            elif dm is not None and not want:
+            if want and disk_free(DEMOD_DIR) < args.demod_min_free:
+                if not low_disk:
+                    print(f"demodulation: less than {args.demod_min_free:.3g} bytes free in {DEMOD_DIR}: "
+                          f"off until there is room again (the run goes on)", flush=True)
+                low_disk, want = True, False
+            elif want:
+                low_disk = False
+            seg = demod_segment(args, n) if want else None
+            if dm is not None and (not want or seg != dm_seg):
                 dm.close(n)
                 dm = None
+            if want and dm is None:
+                dm, dm_seg = DemodSession(fd, n, words), seg
             crc, cycles, last, err, bmax, at = run_block(fd, k, dm.record if dm else None)
             if dm:
                 dm.f.flush()

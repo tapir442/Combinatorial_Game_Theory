@@ -11,7 +11,9 @@
 #                                             -> continues from build/board-state.bin; from heap
 #                                                DEMOD_ANCHOR on, 3 days without and 1 day with
 #                                                demodulation, repeating (a day = 2160 blocks),
-#                                                one record file per demodulation day
+#                                                one record file per demodulation day;
+#                                                from heap DEMOD_FROM on always on, a record file
+#                                                every DEMOD_FILE_VALUES values (user, 2026-12-23)
 #   Programming loads $BIT, the bitstream with 'Z' (demodulation) that passed the board check
 #   and ran the demodulation day 2026-12-11 (built from fpga-demod 6a9dd83); without that
 #   file, vivado/officers.runs/impl_1's bitstream (then the demodulation stays off).
@@ -28,6 +30,8 @@ VIVADO_SETTINGS=${VIVADO_SETTINGS:-/mnt/researches/2026.1/Vivado/settings64.sh}
 BIT=${BIT:-$here/build/officers-demod-2026-12-11.bit}
 DEMOD_CYCLE=${DEMOD_CYCLE:-3:1}
 DEMOD_ANCHOR=${DEMOD_ANCHOR:-40555000050000}   # heap where the cycle started (2026-12-14)
+DEMOD_FROM=${DEMOD_FROM:-130000000050000}      # first block at n > 1.3e14: always on from there
+DEMOD_FILE_VALUES=${DEMOD_FILE_VALUES:-2e12}   # one record file per 2e12 values (2000 blocks)
 log=$here/build/board-run.log
 mkdir -p "$here/build"
 
@@ -82,7 +86,8 @@ while :; do
     say "starting run_board.py"
     # tee ignores SIGINT, so run_board.py can still print and save after the service stops it
     python3 -u "$here/run_board.py" --port "$PORT" --no-check --total 0 \
-        --demod-cycle "$DEMOD_CYCLE" --demod-anchor "$DEMOD_ANCHOR" 2>&1 |
+        --demod-cycle "$DEMOD_CYCLE" --demod-anchor "$DEMOD_ANCHOR" \
+        --demod-from "$DEMOD_FROM" --demod-file-values "$DEMOD_FILE_VALUES" 2>&1 |
         (trap '' INT TERM; exec tee -a "$log")
     rc=${PIPESTATUS[0]}
     [ $stopping = 1 ] && { say "stopped (run_board.py exit $rc)"; exit 0; }
