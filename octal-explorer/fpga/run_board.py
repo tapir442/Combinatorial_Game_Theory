@@ -49,8 +49,10 @@ The 7-segment display shows the highest nim-value so far.  The values are the
 speculation (no new rare values), which Grossman's computation confirms up to 1.4e14.
 Demodulation (--demod: always; --demod-cycle A:B: A days without, B days with, repeating,
 counted in blocks from --demod-anchor; --demod-from N: always from heap N on, overriding
-the cycle, with a new record file every --demod-file-values values counted from N; off
-while the disk of build/demod has less than --demod-min-free bytes free; bitstreams with 'Z' only, probed first with the
+the cycle, with a new record file every --demod-file-values values counted from N; while
+the disk of build/demod has less than --demod-min-free bytes free, the oldest record files
+are deleted (never the one being written; user, 2026-12-23), and only if none is left the
+demodulation goes off until there is room; bitstreams with 'Z' only, probed first with the
 harmless 'Z' off -- an older bitstream would run a real 'Z' payload's bytes as commands,
 e.g. a stray 'C' or 'L'): when it switches on (at a block boundary) the
 board gets 12 frequency words and the phases for its next heap (demod_model.py); every
@@ -269,6 +271,22 @@ def disk_free(path):
     return shutil.disk_usage(path).free
 
 
+def make_room(min_free, keep):
+    """Delete the oldest record files build/demod/demod-<n>.bin (by n) until min_free bytes are
+    free; never the file keep (the one being written).  True if there is enough room."""
+    while disk_free(DEMOD_DIR) < min_free:
+        old = sorted((int(m.group(1)), f) for f in os.listdir(DEMOD_DIR)
+                     if (m := re.fullmatch(r"demod-(\d+)\.bin", f))
+                     and os.path.join(DEMOD_DIR, f) != keep)
+        if not old:
+            return False
+        path = os.path.join(DEMOD_DIR, old[0][1])
+        size = os.path.getsize(path)
+        os.remove(path)
+        print(f"demodulation: deleted the oldest record file {path} ({size:,} bytes) for room", flush=True)
+    return True
+
+
 class DemodSession:
     """Demodulation from heap n on: configures the board, appends its records to
     build/demod/demod-<n>.bin (one file per demodulation day, or per session within one)."""
@@ -405,8 +423,9 @@ def main():
                     help="--demod-from: a new record file every this many values, counted from "
                     "--demod-from (default %(default)g; a multiple of --block)")
     ap.add_argument("--demod-min-free", type=float, default=20e9,
-                    help="demodulation off while the disk of build/demod has less than this many "
-                    "bytes free; the run itself goes on (default %(default)g)")
+                    help="keep this many bytes free on the disk of build/demod by deleting the oldest "
+                    "record files (never the current one); demodulation off only if none is left; "
+                    "the run itself goes on (default %(default)g)")
     ap.add_argument("--day-blocks", type=int, default=2160,
                     help="--demod-cycle: blocks per day (default %(default)s = 2.16e12 values at 1e9)")
     ap.add_argument("--demod-test", type=int, default=3 * 2**18 + 12345,
@@ -689,10 +708,11 @@ def long_run(args):
             if confirm:
                 k = min(k, confirm[0] - n)               # end a block exactly at n + p
             want = has_z and demod_due(args, n)
-            if want and disk_free(DEMOD_DIR) < args.demod_min_free:
+            if want and not make_room(args.demod_min_free, dm.path if dm else None):
                 if not low_disk:
-                    print(f"demodulation: less than {args.demod_min_free:.3g} bytes free in {DEMOD_DIR}: "
-                          f"off until there is room again (the run goes on)", flush=True)
+                    print(f"demodulation: less than {args.demod_min_free:.3g} bytes free in {DEMOD_DIR} "
+                          f"and no older record file left to delete: off until there is room again "
+                          f"(the run goes on)", flush=True)
                 low_disk, want = True, False
             elif want:
                 low_disk = False
